@@ -1,7 +1,7 @@
 """Rebuild the second-stage sequences with event-template tokens (phase 5).
 
     .venv/Scripts/python.exe -m experiments.build_template_variant \
-        --raw-dir "D:/Research Project/paper1-bilstm-transformer-attack-prediction/data/raw" \
+        --raw-dir data/raw/mordor_atomic \
         --data-root <extracted retrain_data.zip>
 
 The original builders (src/preprocessing/sequence_builder_{a,b}.py) are run unchanged

@@ -34,7 +34,8 @@ if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
 
-REPO_ROOT = Path(r"D:\Research Project\paper2-cross-granularity-mamba")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for src.paths
+from src.paths import REPO_ROOT
 STAGE1_PATH = REPO_ROOT / "data/processed/labels/paper2_label_mapping_research_judgement.json"
 OTRF_INDEX_PATH = REPO_ROOT / "data/processed/labels/otrf_metadata_index.json"
 OUTPUT_PATH = REPO_ROOT / "data/processed/labels/otrf_baseline_crosscheck_intermediate.json"

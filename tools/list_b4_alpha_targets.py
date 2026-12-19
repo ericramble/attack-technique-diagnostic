@@ -30,17 +30,16 @@ Phase 1.3 B4-α 開工前置 (路徑 D 開工依據)
 import json
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for src.paths
+from src.paths import MORDOR_RAW_DIR, PAPER1_REPO
 from collections import Counter
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
 
-MORDOR_PATH = Path(r"D:\Research Project\Mamba\mamba-ssm\data\raw\mordor")
-PAPER1_LABEL_MAPPING = Path(
-    r"D:\Research Project\paper1-bilstm-transformer-attack-prediction"
-    r"\data\processed\labels\label_mapping.json"
-)
+MORDOR_PATH = MORDOR_RAW_DIR
+PAPER1_LABEL_MAPPING = PAPER1_REPO / "data" / "processed" / "labels" / "label_mapping.json"
 
 # CAV-009 + CAV-010: 訓練 pool 排除規則
 EXCLUDE_PREFIXES = (

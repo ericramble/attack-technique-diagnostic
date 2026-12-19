@@ -39,7 +39,7 @@ python paper/diagnostic/check_manuscript.py # no hand-typed numbers, references 
 
 ## Raw data
 
-The raw event logs are not redistributed. They are available from the OTRF Security-Datasets repository (https://github.com/OTRF/Security-Datasets). Several scripts take the location of the raw recordings as an argument (`--raw-dir` or `--raw`); some default paths and test fixtures point to the authors' local folders and need to be changed.
+The raw event logs are not redistributed. They are available from the OTRF Security-Datasets repository (https://github.com/OTRF/Security-Datasets). Data locations are set in `src/paths.py`: place (or link) the 61 atomic recordings of the study pool in `data/raw/mordor_atomic/` and the full OTRF/Mordor JSON exports in `data/raw/mordor/`, or set the environment variables `ATOMIC_RAW_DIR` and `MORDOR_RAW_DIR`. Scripts that take `--raw-dir` or `--raw` accept the same folders. Tests that need raw data are skipped when it is absent.
 
 ## License
 

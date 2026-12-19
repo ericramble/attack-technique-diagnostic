@@ -19,13 +19,15 @@ import json
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for src.paths
+from src.paths import MORDOR_RAW_DIR
 from collections import defaultdict
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
 
-MORDOR_PATH = Path(r"D:\Research Project\Mamba\mamba-ssm\data\raw\mordor")
+MORDOR_PATH = MORDOR_RAW_DIR
 
 # ATT&CK technique ID 正規表達式
 # - 主技術: T1234

@@ -2,7 +2,7 @@
 (docs/diagnostic_study_plan.md 5.3 and section 7, items 11-14).
 
     .venv/Scripts/python.exe -m experiments.refine_labels \
-        --raw-dir "D:/Research Project/paper1-bilstm-transformer-attack-prediction/data/raw" \
+        --raw-dir data/raw/mordor_atomic \
         --data-root build/retrain_data_x
 
 Inputs: experiments/label_anchors.json (hand-written anchor table), the 61 raw files,

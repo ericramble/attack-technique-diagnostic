@@ -1,8 +1,8 @@
 {
  "inputs": {
-  "data": "D:\\Research Project\\paper2-cross-granularity-mamba\\build\\colab_upload\\retrain_data.zip",
-  "preds": "D:\\Research Project\\paper2-cross-granularity-mamba\\build\\retrain_results_x\\preds",
-  "runs": "D:\\Research Project\\paper2-cross-granularity-mamba\\build\\retrain_results_x\\out",
+  "data": "build\\colab_upload\\retrain_data.zip",
+  "preds": "build\\retrain_results_x\\preds",
+  "runs": "build\\retrain_results_x\\out",
   "epoch": 80
  },
  "strategy_A": {

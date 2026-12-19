@@ -30,23 +30,16 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for src.paths
+from src.paths import PAPER1_REPO, REPO_ROOT
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
 
-PAPER1_LABEL_MAPPING = Path(
-    r"D:\Research Project\paper1-bilstm-transformer-attack-prediction"
-    r"\data\processed\labels\label_mapping.json"
-)
-RESEARCH_JUDGEMENT_PATH = Path(
-    r"D:\Research Project\paper2-cross-granularity-mamba"
-    r"\data\processed\labels\paper2_label_mapping_research_judgement.json"
-)
-OUTPUT_PATH = Path(
-    r"D:\Research Project\paper2-cross-granularity-mamba"
-    r"\data\processed\labels\label_mapping.json"
-)
+PAPER1_LABEL_MAPPING = PAPER1_REPO / "data" / "processed" / "labels" / "label_mapping.json"
+RESEARCH_JUDGEMENT_PATH = REPO_ROOT / "data" / "processed" / "labels" / "paper2_label_mapping_research_judgement.json"
+OUTPUT_PATH = REPO_ROOT / "data" / "processed" / "labels" / "label_mapping.json"
 
 UPDATED_DATE = "2026-05-12"
 

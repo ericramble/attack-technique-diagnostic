@@ -3,7 +3,7 @@
 Strategy A sequences; never the label-audit judgments.
 
     <python> -m diagnostics.label_refine_survey \
-        --raw-dir "D:/Research Project/paper1-bilstm-transformer-attack-prediction/data/raw" \
+        --raw-dir data/raw/mordor_atomic \
         --data-root build/retrain_data_x
 
 Writes build/label_refine/survey/<file>.txt: every process-creation event (Sysmon 1)

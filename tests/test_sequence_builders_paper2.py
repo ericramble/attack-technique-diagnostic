@@ -2,22 +2,20 @@
 """A4 sequence_builders sanity test — import 成功 + 對 1 個 Mordor 樣本檔
 跑 build_sequences_processguid + build_sequences_hybrid 成功。
 
-Mordor 原始資料在 `D:/Research Project/Mamba/mamba-ssm/data/raw/mordor/`
+Mordor 原始資料在 `src/paths.py` 的 MORDOR_RAW_DIR (預設 data/raw/mordor，可用環境變數設定)
 (跨論文共用路徑, 不在論文 2 repo 內)。若該路徑不存在 (CI 環境 / 論文 1 / Mamba
 env 未掛載), test skip — 避免環境依賴錯誤。
 """
 from __future__ import annotations
 
 from pathlib import Path
+from src.paths import MORDOR_RAW_DIR
 
 import pandas as pd
 import pytest
 
 
-MORDOR_SAMPLE_PATH = Path(
-    r'D:/Research Project/Mamba/mamba-ssm/data/raw/mordor/'
-    r'cmd_lsass_memory_dumpert_syscalls_2020-10-1822561997.json'
-)
+MORDOR_SAMPLE_PATH = MORDOR_RAW_DIR / 'cmd_lsass_memory_dumpert_syscalls_2020-10-1822561997.json'
 
 
 # --------------------------------------------------------------------------- #

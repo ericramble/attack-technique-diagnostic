@@ -28,6 +28,8 @@ from __future__ import annotations
 import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for src.paths
+from src.paths import MORDOR_RAW_DIR
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +42,7 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
 
-MORDOR_DIR = Path(r'D:/Research Project/Mamba/mamba-ssm/data/raw/mordor')
+MORDOR_DIR = MORDOR_RAW_DIR
 
 # Step 1.3.24 任務指定 (OTRF flat v2 採 Step 1.3.23 修正後樣本)
 SAMPLES: List[Tuple[str, str]] = [

@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from src.paths import MORDOR_RAW_DIR
 
 import pytest
 
@@ -28,7 +29,7 @@ from src.preprocessing.schema_dispatcher import (
 )
 
 
-MORDOR_DIR = Path(r'D:/Research Project/Mamba/mamba-ssm/data/raw/mordor')
+MORDOR_DIR = MORDOR_RAW_DIR
 SAMPLES = {
     SCHEMA_NXLOG_HYBRID:    'covenant_psremoting_command_2020-08-06115603.json',
     # OTRF_flat_v2: 樣本從 cmd_lsass... 修正為 cmd_bitsadmin... (Step 1.3.23 修正)

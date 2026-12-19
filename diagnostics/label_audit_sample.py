@@ -2,7 +2,7 @@
 annotation workbook.
 
     <python with openpyxl> diagnostics/label_audit_sample.py --data-root <extracted retrain_data.zip> \
-        [--raw "D:/Research Project/Mamba/mamba-ssm/data/raw/mordor"]
+        [--raw data/raw/mordor]   (default: src/paths.py MORDOR_RAW_DIR)
 
 Sample (fixed by the protocol): Strategy A sequences, stratified by technique;
 10 per multi-source technique, 2 per single-source technique (all if fewer),
@@ -29,6 +29,7 @@ import pickle
 import random
 import re
 from pathlib import Path
+from src.paths import MORDOR_RAW_DIR
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -93,7 +94,7 @@ def describe(rec):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-root", required=True, type=Path)
-    ap.add_argument("--raw", default=r"D:/Research Project/Mamba/mamba-ssm/data/raw/mordor", type=Path)
+    ap.add_argument("--raw", default=MORDOR_RAW_DIR, type=Path)
     ap.add_argument("--sample-out", default=ROOT / "results" / "diagnostics" / "label_audit" / "sample.csv", type=Path)
     ap.add_argument("--workbook", default=ROOT / "build" / "label_audit" / "label_audit_workbook.xlsx", type=Path)
     a = ap.parse_args()

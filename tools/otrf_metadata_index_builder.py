@@ -39,6 +39,8 @@ import sys
 import urllib.request
 from collections import OrderedDict
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # repo root, for src.paths
+from src.paths import MORDOR_RAW_DIR, PAPER1_REPO, REPO_ROOT
 
 import yaml
 
@@ -51,15 +53,9 @@ GITHUB_API_LIST = (
     "https://api.github.com/repos/OTRF/Security-Datasets/contents/"
     "datasets/atomic/_metadata"
 )
-PAPER1_LABEL_MAPPING = Path(
-    r"D:\Research Project\paper1-bilstm-transformer-attack-prediction"
-    r"\data\processed\labels\label_mapping.json"
-)
-MORDOR_PATH = Path(r"D:\Research Project\Mamba\mamba-ssm\data\raw\mordor")
-OUTPUT_PATH = Path(
-    r"D:\Research Project\paper2-cross-granularity-mamba"
-    r"\data\processed\labels\otrf_metadata_index.json"
-)
+PAPER1_LABEL_MAPPING = PAPER1_REPO / "data" / "processed" / "labels" / "label_mapping.json"
+MORDOR_PATH = MORDOR_RAW_DIR
+OUTPUT_PATH = REPO_ROOT / "data" / "processed" / "labels" / "otrf_metadata_index.json"
 
 # CAV-009 + CAV-010 排除規則
 EXCLUDE_PREFIXES = ("caldera_", "empire_apt3_")

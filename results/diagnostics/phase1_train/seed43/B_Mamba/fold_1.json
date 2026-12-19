@@ -1,0 +1,17 @@
+{
+ "scenario": "B_Mamba",
+ "seed": 43,
+ "fold": 1,
+ "epoch": 80,
+ "n_train": 2885,
+ "n_classes_present": 32,
+ "loss_weighted": 0.7450115084648132,
+ "loss_unweighted": 0.9776142239570618,
+ "top1": 0.668630849220104,
+ "top3": 0.8395147313691508,
+ "macro_f1_present": 0.6312521223706438,
+ "macro_f1_evaluable12": 0.7300327199663436,
+ "n_evaluable_present": 11,
+ "device": "cuda",
+ "runtime_s": 0.9210386276245117
+}

@@ -1,0 +1,47 @@
+# ============================================================
+# Mamba 分支專用環境(與 baseline 凍結環境互斥,不可同時安裝)
+# ============================================================
+# 用途:重現論文 Mamba 同粒度 scout run(§5 上報結果,A_Mamba/B_Mamba)。
+# 此環境與 requirements.txt(baseline 凍結棧)互斥:baseline 用 sklearn==1.6.0
+# 嚴格鎖以保 fold-split bit-exact;Mamba kernel 需 torch 2.11 / CUDA 12.8 新環境,
+# 兩者無法並存。Mamba 結果不主張位元級重現(見下方 determinism 註)。
+#
+# 平台:Google Colab Pro T4,Python 3.12.13。
+#
+# --- 安裝步驟(mamba-ssm / causal-conv1d 需 source build,不可直接 pip install)---
+#   pip install -q ninja packaging wheel setuptools
+#   pip install --no-build-isolation causal-conv1d==1.6.2.post1 mamba-ssm==2.3.2.post1
+# 註:--no-build-isolation 為必要;直接 pip install 會失敗。建置約需 1h45m。
+# 安裝後須重啟 runtime。
+#
+# --- determinism 邊界 ---
+# Mamba 的 CUDA selective-scan kernel 非位元決定性,故 Mamba run 不納入
+# baseline 的 bit-exact 重現宣稱(此為 GPU kernel 性質,非結果品質問題)。
+#
+# --- sklearn 版本(scout run 實測)---
+# baseline 與 Mamba scout 均鎖 scikit-learn==1.6.0。scout run(2026-06-22)的逐 fold
+# metadata 由 sklearn.__version__ runtime 擷取,實測為 1.6.0;train_phase_4.py 啟動時
+# assert_sklearn_version() 強制 1.6.0,非此版本即 fail-fast。故無跨版本落差,fold-split
+# 與 baseline 位元一致。(先前草稿誤記 Colab 為 1.6.1,係另一個 2026-06-23 重置 session
+# 的預設值,非 06-22 scout 實跑環境;已更正。)
+#
+# --- 版本 provenance(誠實標註)---
+# 除 sklearn 外,非 sklearn 的版本快照取自 2026-07-11 跨粒度推論 build
+# (見 Drive wheels/manifest.json:cp312 / torch2.11.0+cu128 / cuda12.8 +
+# mamba_ssm-2.3.2.post1 / causal_conv1d-1.6.2.post1)。06-22 同粒度 scout 未單獨
+# 記錄這些版本(fold JSON 僅擷取 sklearn_version),惟該批 06-22 checkpoint 於此
+# 環境 strict-load 成功且 SAME 指標 |Δ|=0 逐位重現,故 mamba-ssm / causal-conv1d /
+# torch 視為相容。numpy / scipy / pandas 為 Colab 同期重建值,無機器記錄;因 Mamba
+# 結果不主張 bit-exact、且序列 pkl 已凍結 md5 驗證,這些版本不影響 §5 上報結果。
+# ============================================================
+
+# --- source-build(見上方安裝步驟,非一般 pip install)---
+mamba-ssm==2.3.2.post1
+causal-conv1d==1.6.2.post1
+
+# --- Colab 實測環境(pip 一般可裝)---
+torch==2.11.0+cu128
+numpy==2.0.2
+scipy==1.16.3
+scikit-learn==1.6.0
+pandas==2.2.2

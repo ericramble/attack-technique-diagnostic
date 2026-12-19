@@ -1,0 +1,41 @@
+audit_id,judgment,source,author_decided,reason
+3,無關,agreed,False,
+8,無關,agreed,False,
+9,無關,agreed,False,
+20,無關,agreed,False,
+35,無關,consensus,False,lsass.exe 為常駐系統程序，對網域控制站 (HFDC01) 135/49667 埠之連線屬正常 AD/RPC 背景通訊；且事件時間 (2019-05-07) 與 5/18 之 RDP 啟用指令明顯不符，兩人達成共識歸為無關。
+38,無關,consensus,False,由 svchost.exe (DcomLaunch) 以 -Embedding 啟動，緊接於 UWP 通訊背景程序 (HxTsr.exe) 之後，與 wsmprovhost.exe 無程序樹關聯且僅有一般 DLL 載入，屬 Windows 正常背景活動。
+41,無關,consensus,False,此 conhost.exe 由例行性群組原則更新程序 (gpupdate.exe) 啟動，且發生於 01:55，距離 wsmprovhost.exe 攻擊 (01:50) 已近五分鐘，與 WinRM 攻擊程序鏈無關。
+46,可能相關,agreed,False,
+51,無關,consensus,False,對照 file_context 可見 MonitoringHost.exe 每 5 秒透過 cscript.exe 執行 MonitorKnowledgeDiscovery.vbs，此 conhost.exe 為 Microsoft Monitoring Agent 例行監控背景活動，與排程工作修改無關。
+52,無關,agreed,False,
+55,無關,agreed,False,
+60,無關,agreed,False,
+62,無關,consensus,False,Sysmon.exe 為常駐監控服務（故無 EID 1），寫入 C:\Archive\CLIP-... 屬其內建之剪貼簿歸檔紀錄機制，與 mavinject.exe 對 notepad.exe 進行 DLL 注入無關。
+69,無關,agreed,False,
+70,無關,agreed,False,
+71,無關,agreed,False,
+74,相關,agreed,False,
+78,無關,consensus,True,【作者裁定】同學一認為時間與 launcher.vbs 啟動僅差 0.25 秒屬可能相關，同學二認為屬 IE 快取背景活動。經裁定：9 筆事件皆為 WinINET/IE 瀏覽紀錄快取更新 (History.IE5/container.dat)，與 VBS 執行無實質關聯，歸為無關。
+80,相關,agreed,False,
+86,無關,agreed,False,
+92,無關,agreed,False,
+99,無關,consensus,False,本機帳號查詢指令 (net user) 發生於 23:26:20，本筆 lsass.exe 活動發生於約 40 秒後 (23:27:00)，為配合 WmiPrvSE/sppsvc 及網域控制站 (172.18.38.5) 之例行 LDAP/Kerberos 驗證，屬正常系統活動。
+106,無關,consensus,False,Microsoft.ActiveDirectory.WebServices.exe 對本機 (::1) 389 埠連線與存取 Tcpip 參數皆發生於 RunAs 攻擊鏈 (20:43:35) 之前，屬網域控制站常駐 AD 服務，與權杖操作無關。
+113,可能相關,consensus,False,此 conhost.exe 位於 cmstp.exe -> dllhost.exe -> cmd.exe 之攻擊程序樹中，但其自身事件僅有主控台啟動與一般 DLL 載入，未包含 CMSTP 直接執行動作，依 codebook 定義歸為可能相關。
+117,相關,agreed,False,
+118,無關,agreed,False,
+119,相關,agreed,False,
+120,可能相關,consensus,True,【作者裁定】同學一因父程序命令列含 mshta 啟動之 PowerShell 指令而判相關，同學二認為 conhost.exe 本身無攻擊動作。經裁定：為與第 113 條保持一致標準，單純隨附之主控台程序無直接技術動作，歸為可能相關。
+136,無關,agreed,False,
+137,無關,agreed,False,
+139,無關,agreed,False,
+146,無關,agreed,False,
+149,無關,agreed,False,
+154,相關,agreed,False,
+155,無法判斷,consensus,True,【作者裁定】同學一因連線至 WinRM (5985 埠) 判可能相關，同學二因缺乏程序建立資訊判無法判斷。經裁定：缺少 EID 1 無法確認 svchost 所載服務，且連線早於 seclogon/cmd 攻擊逾一分鐘，現有日誌不足以判斷，歸為無法判斷。
+156,無關,agreed,False,
+161,無關,consensus,False,對照 file_context，System 的 EID 9 (06:57:47.133) 緊鄰 Azure Guest Agent 啟動 CollectGuestLogs.exe (06:57:47.135)，且 EID 11 為寫入 Azure 封包擷取 ETW 紀錄檔，屬雲端環境背景活動，與 services.exe 之 SMBExec 攻擊無關。
+164,無關,agreed,False,
+171,無關,agreed,False,
+172,相關,agreed,False,

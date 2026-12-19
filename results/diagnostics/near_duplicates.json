@@ -1,0 +1,307 @@
+{
+ "n_files": 61,
+ "n_pairs": 1830,
+ "near_duplicates": [
+  {
+   "file_a": "cmd_sam_copy_esentutl_2020-10-1900290001.json",
+   "file_b": "credential_dumping_sam_reg_cmd_save_cmd_sam_copy_esentutl_2020-10-1900290001.json",
+   "n_events_a": 782,
+   "n_events_b": 782,
+   "n_shared_events": 782,
+   "event_overlap": 1.0,
+   "template_jaccard_a": 1.0,
+   "same_fold_a": false,
+   "template_jaccard_b": 1.0,
+   "same_fold_b": true,
+   "sequences_with_shared_events_a": [
+    "a:133",
+    "a:134",
+    "a:135",
+    "a:136",
+    "a:137",
+    "a:138",
+    "a:203",
+    "a:206",
+    "a:217",
+    "a:218",
+    "a:233",
+    "a:234",
+    "a:241",
+    "a:243",
+    "a:245",
+    "a:248",
+    "a:283",
+    "a:288",
+    "a:297",
+    "a:298",
+    "a:304",
+    "a:305"
+   ],
+   "sequences_with_shared_events_b": [
+    "b:2661",
+    "b:2662",
+    "b:2663",
+    "b:2664",
+    "b:2665",
+    "b:2666",
+    "b:2667",
+    "b:2668",
+    "b:2669",
+    "b:2670",
+    "b:2671",
+    "b:2672",
+    "b:2673",
+    "b:2674",
+    "b:2675",
+    "b:2676",
+    "b:2677",
+    "b:2678",
+    "b:2679",
+    "b:2680",
+    "b:2681",
+    "b:2682",
+    "b:2683",
+    "b:2684",
+    "b:2685",
+    "b:2686",
+    "b:2700",
+    "b:2701"
+   ]
+  },
+  {
+   "file_a": "credential_access_lsass_memory_psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+   "file_b": "psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+   "n_events_a": 175,
+   "n_events_b": 175,
+   "n_shared_events": 175,
+   "event_overlap": 1.0,
+   "template_jaccard_a": 1.0,
+   "same_fold_a": false,
+   "template_jaccard_b": 1.0,
+   "same_fold_b": false,
+   "sequences_with_shared_events_a": [
+    "a:184",
+    "a:185",
+    "a:186",
+    "a:187",
+    "a:188",
+    "a:189",
+    "a:247",
+    "a:250",
+    "a:268",
+    "a:272",
+    "a:287",
+    "a:292"
+   ],
+   "sequences_with_shared_events_b": [
+    "b:2634",
+    "b:2635",
+    "b:2636",
+    "b:2637",
+    "b:2639",
+    "b:2640",
+    "b:2641",
+    "b:2642",
+    "b:2643",
+    "b:2644",
+    "b:2645",
+    "b:2646",
+    "b:2647",
+    "b:2648",
+    "b:2649",
+    "b:2650",
+    "b:2651",
+    "b:2652",
+    "b:2653",
+    "b:2654"
+   ]
+  }
+ ],
+ "partial_overlaps": [],
+ "top_template_jaccard": {
+  "a": [
+   {
+    "file_a": "cmd_sam_copy_esentutl_2020-10-1900290001.json",
+    "file_b": "credential_dumping_sam_reg_cmd_save_cmd_sam_copy_esentutl_2020-10-1900290001.json",
+    "template_jaccard_a": 1.0,
+    "event_overlap": 1.0
+   },
+   {
+    "file_a": "credential_access_lsass_memory_psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+    "file_b": "psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+    "template_jaccard_a": 1.0,
+    "event_overlap": 1.0
+   },
+   {
+    "file_a": "cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+    "file_b": "psh_powershell_httplistener_2020-11-0204130683.json",
+    "template_jaccard_a": 0.2222222222222222,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "cmd_netsh_fw_mod_open_ports_2020-10-2100191105.json",
+    "file_b": "psh_python_webserver_2020-10-2900161507.json",
+    "template_jaccard_a": 0.1875,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_mimikatz_sam_access_2020-09-22041117.json",
+    "file_b": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+    "template_jaccard_a": 0.1875,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "covenant_getdomaingroup_ldap_searchrequest_domain_admins_2020-09-22141005.json",
+    "file_b": "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod_2020-09-21001437.json",
+    "template_jaccard_a": 0.16666666666666666,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_mimikatz_sam_access_2020-09-22041117.json",
+    "file_b": "empire_shell_net_localgroup_administrators_2020-09-21191843.json",
+    "template_jaccard_a": 0.16666666666666666,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_shell_net_localgroup_administrators_2020-09-21191843.json",
+    "file_b": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+    "template_jaccard_a": 0.16666666666666666,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "psh_powershell_httplistener_2020-11-0204130683.json",
+    "file_b": "psh_windows_vault_web_credentials_2020-10-2819191483.json",
+    "template_jaccard_a": 0.16666666666666666,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json",
+    "file_b": "empire_smbexec_dcerpc_smb_svcctl_2020-09-20025716.json",
+    "template_jaccard_a": 0.16,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_shell_net_local_users_2020-09-21192606.json",
+    "file_b": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+    "template_jaccard_a": 0.15789473684210525,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_launcher_vbs_2020-09-04160940.json",
+    "file_b": "empire_psinject_PEinjection_2020-08-07143205.json",
+    "template_jaccard_a": 0.15625,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_psremoting_stager_2020-09-20170827.json",
+    "file_b": "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod_2020-09-21001437.json",
+    "template_jaccard_a": 0.15555555555555556,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "covenant_getdomaingroup_ldap_searchrequest_domain_admins_2020-09-22141005.json",
+    "file_b": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+    "template_jaccard_a": 0.15384615384615385,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "cmd_discover_iexplorer_version_registry_2020-10-2123281491.json",
+    "file_b": "cmd_userinitmprlogonscript_batch_2020-10-1922471810.json",
+    "template_jaccard_a": 0.14285714285714285,
+    "event_overlap": 0.0
+   }
+  ],
+  "b": [
+   {
+    "file_a": "cmd_sam_copy_esentutl_2020-10-1900290001.json",
+    "file_b": "credential_dumping_sam_reg_cmd_save_cmd_sam_copy_esentutl_2020-10-1900290001.json",
+    "template_jaccard_b": 1.0,
+    "event_overlap": 1.0
+   },
+   {
+    "file_a": "credential_access_lsass_memory_psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+    "file_b": "psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+    "template_jaccard_b": 1.0,
+    "event_overlap": 1.0
+   },
+   {
+    "file_a": "cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+    "file_b": "psh_powershell_httplistener_2020-11-0204130683.json",
+    "template_jaccard_b": 0.14285714285714285,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "psh_powershell_httplistener_2020-11-0204130683.json",
+    "file_b": "psh_windows_vault_web_credentials_2020-10-2819191483.json",
+    "template_jaccard_b": 0.1111111111111111,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "schtask_create_2020-12-1907003032.json",
+    "file_b": "schtask_modification_2020-12-1907505969.json",
+    "template_jaccard_b": 0.10526315789473684,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json",
+    "file_b": "empire_psremoting_stager_2020-09-20170827.json",
+    "template_jaccard_b": 0.08860759493670886,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "cmd_netsh_fw_mod_open_ports_2020-10-2100191105.json",
+    "file_b": "psh_python_webserver_2020-10-2900161507.json",
+    "template_jaccard_b": 0.08823529411764706,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_shell_net_local_users_2020-09-21192606.json",
+    "file_b": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+    "template_jaccard_b": 0.08571428571428572,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_launcher_sct_regsvr32_2020-07-21232741.json",
+    "file_b": "empire_persistence_registry_modification_run_keys_elevated_user_2020-07-22001847.json",
+    "template_jaccard_b": 0.0851063829787234,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "cmd_discover_iexplorer_version_registry_2020-10-2123281491.json",
+    "file_b": "cmd_userinitmprlogonscript_batch_2020-10-1922471810.json",
+    "template_jaccard_b": 0.08333333333333333,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_invoke_runas_2019-05-18204300.json",
+    "file_b": "empire_wdigest_downgrade_2019-05-18201922.json",
+    "template_jaccard_b": 0.08333333333333333,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_psremoting_stager_2020-09-20170827.json",
+    "file_b": "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod_2020-09-21001437.json",
+    "template_jaccard_b": 0.08235294117647059,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json",
+    "file_b": "empire_smbexec_dcerpc_smb_svcctl_2020-09-20025716.json",
+    "template_jaccard_b": 0.08080808080808081,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_shell_net_localgroup_administrators_2020-09-21191843.json",
+    "file_b": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+    "template_jaccard_b": 0.08,
+    "event_overlap": 0.0
+   },
+   {
+    "file_a": "empire_shell_net_local_users_2020-09-21192606.json",
+    "file_b": "empire_shell_net_localgroup_administrators_2020-09-21191843.json",
+    "template_jaccard_b": 0.07894736842105263,
+    "event_overlap": 0.0
+   }
+  ]
+ }
+}

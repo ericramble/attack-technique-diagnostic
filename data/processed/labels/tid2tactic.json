@@ -1,0 +1,59 @@
+{
+  "description": "確定性單一 TID→tactic 映射 (primary = ATT&CK 官方首列)。",
+  "provenance": "label_mapping.json 逐 TID 取值; 多 tactic 者以官方首列覆寫。",
+  "source_label_mapping": "data\\processed\\labels\\label_mapping.json",
+  "multi_tactic_conflicts_in_label_mapping": {
+    "T1055.001": [
+      "Defense Evasion",
+      "Privilege Escalation"
+    ],
+    "T1053.005": [
+      "Execution",
+      "Persistence"
+    ]
+  },
+  "official_first_listed_override": {
+    "T1055.001": "Defense Evasion",
+    "T1053.005": "Execution"
+  },
+  "tid2tactic": {
+    "T1003.001": "Credential Access",
+    "T1003.002": "Credential Access",
+    "T1003.003": "Credential Access",
+    "T1003.004": "Credential Access",
+    "T1018": "Discovery",
+    "T1021.001": "Lateral Movement",
+    "T1021.006": "Lateral Movement",
+    "T1037.001": "Persistence",
+    "T1047": "Execution",
+    "T1053.005": "Execution",
+    "T1055.001": "Defense Evasion",
+    "T1055.002": "Privilege Escalation",
+    "T1055.003": "Defense Evasion",
+    "T1056.002": "Collection",
+    "T1059.005": "Execution",
+    "T1069.001": "Discovery",
+    "T1069.002": "Discovery",
+    "T1071.001": "Command and Control",
+    "T1087.001": "Discovery",
+    "T1123": "Collection",
+    "T1134.002": "Privilege Escalation",
+    "T1190": "Initial Access",
+    "T1197": "Defense Evasion",
+    "T1218.002": "Defense Evasion",
+    "T1218.003": "Defense Evasion",
+    "T1218.004": "Defense Evasion",
+    "T1218.005": "Defense Evasion",
+    "T1218.010": "Defense Evasion",
+    "T1518": "Discovery",
+    "T1543.003": "Persistence",
+    "T1546.003": "Persistence",
+    "T1547.001": "Persistence",
+    "T1548.002": "Privilege Escalation",
+    "T1550.002": "Lateral Movement",
+    "T1555.004": "Credential Access",
+    "T1562.004": "Defense Evasion",
+    "T1569.002": "Execution",
+    "T1574.001": "Persistence"
+  }
+}

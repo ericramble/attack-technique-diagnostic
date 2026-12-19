@@ -1,0 +1,89 @@
+no,source_file,technique,ai_confidence,anchors,review_result,change,author_note
+1,cmd_bitsadmin_download_psh_script_2020-10-2302365189.json,T1197,high,"cmd: bitsadmin.exe /transfer @workstation5
+cmd: -s BITS @workstation5",正確,,bitsadmin /transfer 與實際執行下載的 BITS svchost 皆正確命中，樹內無無關背景程序。
+2,cmd_discover_iexplorer_version_registry_2020-10-2123281491.json,T1518,high,"cmd: Internet Explorer"" /v svcVersion @workstation5",正確,,reg query 查詢 Internet Explorer svcVersion 精準命中，無無關程序。
+3,cmd_dumping_ntds_dit_file_ntdsutil.json,T1003.003,high,cmd: ac i ntds @dc01,正確,,ntdsutil IFM 傾印 NTDS.dit 精準命中，排除操作員 cmd 與 VSS 系統服務副作用合理。
+4,cmd_dumping_ntds_dit_file_volume_shadow_copy.json,T1003.003,high,"guid: 3772-64b8-b003 @dc01
+cmd: vssadmin.exe create shadow @dc01
+cmd: reg save HKLM\SYSTEM @dc01",正確,,因複製 ntds.dit 屬 cmd 內建指令，錨定父層 cmd (3772) 並搭配 vssadmin、reg save 合理，程序樹乾淨。
+5,cmd_lsass_memory_dumpert_syscalls_2020-10-1822561997.json,T1003.001,high,guid: ff60-5f8c-2f04 @workstation5,正確,,錨定啟動者 cmd (ff60) 順利延伸抓到 Outflank-Dumpert.exe，排除目標 lsass 合理。
+6,cmd_mshta_javascript_getobject_sct_2020-10-2202214475.json,T1218.005,high,cmd: GetObject('script: @workstation5,正確,,mshta 執行遠端 .sct 並延伸抓到 calc.exe，排除 UWP Calculator 系統副作用合理。
+7,cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json,T1218.005,high,cmd: mshta vbscript:Execute @workstation5,正確,,mshta 內嵌 VBScript 啟動 powershell 與 conhost，完整涵蓋攻擊鏈且無雜訊。
+8,cmd_netsh_fw_mod_open_ports_2020-10-2100191105.json,T1562.004,high,cmd: netsh advfirewall firewall @workstation5,正確,,兩筆 netsh advfirewall 新增／刪除規則皆正確命中，無無關程序。
+9,cmd_psexec_lsa_secrets_dump_2020-10-1903305471.json,T1003.004,high,"cmd: PsExec.exe -accepteula -s reg save @workstation5
+cmd: PSEXESVC.exe @workstation5",正確,,PsExec.exe 與服務端 PSEXESVC.exe 雙錨點成功銜接 reg save 與 conhost，完整涵蓋攻擊鏈。
+10,cmd_sam_copy_esentutl_2020-10-1900290001.json,T1003.002,high,cmd: esentutl.exe /y /vss @workstation5,正確,,"esentutl /y /vss 複製 SAM 精準命中。【注意】與編號 23 檔名不同但時間戳、指令與序列數 (1/11, 1/14) 完全相同，建議於 L1 實驗前確認是否需去重。"
+11,cmd_seatbelt_group_user_2020-11-0216391814.json,T1087.001,high,"guid: 7a5f-5fa0-b74c @workstation5
+cmd: Seatbelt.exe -group=user @workstation5",正確,,父層 cmd (7a5f) 與 Seatbelt.exe -group=user 皆正確命中，無無關程序。
+12,cmd_service_mod_fax_2020-10-2120454410.json,T1543.003,high,"cmd: sc config Fax @workstation5
+cmd: sc start Fax @workstation5
+cmd: T1543.003 Test @workstation5",正確,,完整涵蓋 sc config 竄改 binPath、sc start、services 啟動之 powershell payload 與還原指令，程序樹乾淨。
+13,cmd_sharpview_pcre_net_2020-10-2920232423.json,T1018,high,cmd: SharpView.exe @workstation5,正確,,SharpView.exe Get-ObjectAcl 精準命中，無無關程序。
+14,cmd_userinitmprlogonscript_batch_2020-10-1922471810.json,T1037.001,high,cmd: UserInitMprLogonScript @workstation5,正確,,reg.exe 新增 UserInitMprLogonScript 機碼精準命中，排除父層測試殼層 cmd 合理。
+15,covenant_getdomaingroup_ldap_searchrequest_domain_admins_2020-09-22141005.json,T1069.002,high,guid: 3d7f-5f6a-b603 @workstation5,正確,,Covenant Grunt (3d7f) 於記憶體內執行 LDAP 查詢，錨定精準且無背景雜訊。
+16,covenant_installutil_2020-09-19211702.json,T1218.004,high,guid: 0266-5f65-540c @workstation5,正確,,Grunt (0266) 延伸完整抓到 cmd、conhost 與 InstallUtil /u GruntHTTP.dll，程序樹乾淨。
+17,covenant_lolbin_wuauclt_createremotethread_2020-10-12183248.json,T1055.003,high,guid: d7e5-5f84-0d01 @workstation5,正確,,Grunt (d7e5) 延伸抓到 cmd、wuauclt 載入 SimpleInjection.dll 與 CRT 目標 notepad.exe，攻擊鏈完整。
+18,covenant_persiststartup_2019-12-05044154.json,T1547.001,none,(無錨定：全部視為背景),無法判斷,,無錨定（保留 0 序列）。AI 說明日誌中無程序建立、4104 或 CRT，看不見寫入 Startup 的 Grunt。建議親自開啟 survey 檔確認是否確實無可歸因程序；若確認無，L1 實驗應排除此檔。
+19,covenant_persistwmi_2019-12-05044734.json,T1546.003,none,(無錨定：全部視為背景),無法判斷,,無錨定（保留 0 序列）。AI 說明無 Sysmon 1/4104 與 Grunt 程序，僅剩背景服務。建議開啟 survey 檔確認是否確實無可歸因程序；若確認無，L1 實驗應排除此檔。
+20,covenant_psremoting_command_2020-08-06115603.json,T1021.006,medium,"guid: 7d2a-5f2b-6003 @workstation5
+cmd: wsmprovhost.exe -Embedding @workstation6",正確,,跨主機雙端錨定完整：來源端 WORKSTATION5 Grunt (7d2a) 與目標端 WORKSTATION6 wsmprovhost 皆正確命中，無雜訊。
+21,covenant_psremoting_grunt_2019-12-05014931.json,T1021.006,medium,"guid: 624d-5de8-0000 @hr001
+cmd: sv o (New-Object IO.MemoryStream) @hr001
+guid: 5898-5de8-0000 @it001",正確,,目標端 HR001 (wsmprovhost + Deflate/base64 stager powershell) 明確命中；來源端 IT001 (5898) 係依 0.2 秒時間差推論，整體合理（若求極嚴謹可於 survey 檔覆核 5898）。
+22,credential_access_lsass_memory_psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json,T1003.001,high,guid: d445-5f8c-2c03 @workstation5,正確,,"powershell (d445) 延伸命中 rundll32 comsvcs.dll MiniDump。【注意】與編號 54 時間戳、主機與保留序列 (2/6, 2/10) 完全相同，建議於 L1 實驗前確認是否為重複資料集並去重。"
+23,credential_dumping_sam_reg_cmd_save_cmd_sam_copy_esentutl_2020-10-1900290001.json,T1003.002,high,cmd: esentutl.exe /y /vss @workstation5,正確,,"esentutl /y /vss 複製 SAM 精準命中。【注意】與編號 10 疑似為同一份原始資料（時間戳、指令與序列數 1/11, 1/14 完全一致），建議於 L1 實驗前確認是否去重。"
+24,empire_dllinjection_LoadLibrary_CreateRemoteThread_2020-07-22000048.json,T1055.001,high,guid: b239-5f17-5307 @workstation5,正確,,Empire agent (b239) 透過 Sysmon 8 CRT 傳播抓到注入目標 notepad (b9b5)，程序樹乾淨。
+25,empire_enable_rdp_2019-05-18203650.json,T1021.001,high,guid: 50b2-5ce0-0000 @wecserver,正確,,Empire agent (50b2) 延伸完整抓到啟用 RDP 的兩筆 reg.exe 與一筆 netsh.exe，排除 TermService 副作用合理。
+26,empire_invoke_runas_2019-05-18204300.json,T1134.002,high,guid: 50b2-5ce0-0000 @wecserver,正確,,Empire agent (50b2) 延伸抓到 cmd -> autoupdate.vbs -> wscript -> 提權後 Empire stager powershell，攻擊鏈完整。
+27,empire_launcher_sct_regsvr32_2020-07-21232741.json,T1218.010,high,cmd: launcher.sct @workstation5,正確,,regsvr32 執行 launcher.sct 延伸抓到 Empire stager powershell 與 conhost，程序樹乾淨。
+28,empire_launcher_vbs_2020-09-04160940.json,T1059.005,high,cmd: launcher.vbs @workstation5,正確,,wscript 執行 launcher.vbs 延伸抓到 Empire stager powershell、conhost 與 whoami，攻擊鏈完整。
+29,empire_mimikatz_extract_keys_2020-09-22033608.json,T1003.001,high,guid: a92a-5f69-7e02 @workstation5,正確,,Empire agent (a92a) 與子程序 whoami /user 正確命中，記憶體內執行 Mimikatz 排除目標 lsass 合理。
+30,empire_mimikatz_opth_2019-03-19131123.json,T1550.002,medium,guid: 2065-5c91-0000 @wecserver,正確,,Empire agent (2065) 延伸抓到 whoami /user 與 Pass-the-Hash 產生的 cmd.exe/conhost，程序樹乾淨。
+31,empire_mimikatz_sam_access_2020-09-22041117.json,T1003.002,medium,guid: a92a-5f69-7e02 @workstation5,正確,,跨檔驗證為同一已知 Empire agent (a92a，見編號 29、34、43)，延伸命中 whoami /user，可信度高。
+32,empire_persistence_registry_modification_run_keys_elevated_user_2020-07-22001847.json,T1547.001,medium,guid: b239-5f17-5307 @workstation5,正確,,跨檔驗證為同一已知 Empire agent (b239，見編號 24，相隔 18 分鐘)，記憶體內寫入 Run key 歸因合理。
+33,empire_persistence_registry_modification_run_keys_standard_user_2020-09-04030609.json,T1547.001,low,guid: e699-5f51-4601 @workstation5,正確,,經查原始事件，確由 e699-5f51-4601 (pid 5376) 於 07:06:21.311 透過 Sysmon 13 寫入 HKU\...\CurrentVersion\Debug (base64 payload) 與 Run\Updater 機碼；未納入的兩個 e68f 程序僅有結束 (Sysmon 5) 與 BAM 紀錄，未涉及 Run 機碼寫入，原錨定正確。
+34,empire_powerdump_sam_access_2020-09-22042230.json,T1003.002,high,guid: a92a-5f69-7e02 @workstation5,正確,,Empire agent (a92a) 延伸抓到三組編譯 C# 輔助模組的 csc.exe/cvtres.exe，攻擊樹完整無雜訊。
+35,empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json,T1569.002,high,"cmd: powershell -noP -sta -w 1 -enc @workstation6
+guid: 7dfc-5f67-de11 @workstation5",正確,,來源端 WORKSTATION5 agent (7dfc，與編號 37 相同 GUID) 與目標端 WORKSTATION6 服務啟動之 cmd -> powershell stager -> whoami 皆完整命中。
+36,empire_psinject_PEinjection_2020-08-07143205.json,T1055.002,high,"guid: 9de2-5f2d-2208 @workstation5
+guid: 9db9-5f2d-1a08 @workstation5",正確,,同時錨定注入來源 Empire agent (9de2) 與被注入且帶有 4104 stager 的 notepad (9db9)，程序樹乾淨。
+37,empire_psremoting_stager_2020-09-20170827.json,T1021.006,high,"guid: c4f4-5f67-a607 @workstation6
+guid: 7dfc-5f67-de11 @workstation5",正確,,來源端 WORKSTATION5 agent (7dfc) 與目標端 WORKSTATION6 wsmprovhost -> powershell stager -> whoami 雙端完整命中。
+38,empire_schtasks_creation_execution_elevated_user_2020-09-21175806.json,T1053.005,high,"guid: 20ca-5f69-0c01 @workstation5
+cmd: MordorElevated @workstation5",正確,,Empire agent (20ca) 延伸抓到 schtasks 建立 MordorElevated 與 shutdown /r，有效過濾其餘 280+ 筆重開機背景序列。
+39,empire_schtasks_creation_standard_user_2020-09-21031526.json,T1053.005,high,"guid: 5253-5f68-9a14 @workstation5
+cmd: MordorSchtask @workstation5",正確,,Empire agent (5253) 與 schtasks 建立 MordorSchtask 正確命中，程序樹乾淨。
+40,empire_scm_dll_hijack_ikeext_2019-04-03133337.json,T1574.001,high,"guid: f53b-5ca2-0000 @wecserver
+cmd: -s IKEEXT @wecserver",正確,,經核對實際比對結果，WECserver 上 agent (f53b) 與重啟後的 IKEEXT svchost 皆正確命中，並完整延伸出 DLL 劫持執行的 net/net1 user demo /add 與 sc.exe 指令。
+41,empire_shell_net_local_users_2020-09-21192606.json,T1087.001,high,guid: 2f95-5f69-5f01 @workstation5,正確,,Empire agent (2f95) 延伸抓到 net.exe user 與 net1 user，程序樹乾淨。
+42,empire_shell_net_localgroup_administrators_2020-09-21191843.json,T1069.001,high,guid: 2f95-5f69-5f01 @workstation5,正確,,Empire agent (2f95) 延伸抓到 net.exe localgroup administrators 與 net1，程序樹乾淨。
+43,empire_shell_reg_dump_sam_2020-09-22042823.json,T1003.002,high,guid: a92a-5f69-7e02 @workstation5,正確,,Empire agent (a92a) 延伸抓到 reg.exe save hklm\sam sam，程序樹乾淨。
+44,empire_smbexec_dcerpc_smb_svcctl_2020-09-20025716.json,T1569.002,high,"cmd: powershell -noP -sta -w 1 -enc @workstation6
+guid: f6f9-5f66-b410 @workstation5",正確,,來源端 WORKSTATION5 agent (f6f9) 與目標端 WORKSTATION6 smbexec 服務啟動的巢狀 cmd -> powershell stager -> whoami 皆正確命中。
+45,empire_uac_shellapi_fodhelper_2020-09-04032946.json,T1548.002,high,guid: e80d-5f51-2501 @workstation5,正確,,Empire agent (e80d) 完整延伸 whoami /groups -> fodhelper -> 讀取 HKCU payload 之 powershell -> 提權 stager -> whoami，攻擊鏈極完整。
+46,empire_wdigest_downgrade_2019-05-18201922.json,T1003.001,medium,guid: 50b2-5ce0-0000 @wecserver,正確,,跨檔驗證為同一已知 Empire agent (50b2，見編號 25、26，同日相隔 17–24 分鐘)，記憶體內修改 WDigest 機碼歸因合理。
+47,empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod_2020-09-21001437.json,T1047,medium,"guid: ca61-5f67-ec12 @workstation5
+cmd: -noP -sta -w 1 -enc @workstation6",正確,,來源端 WORKSTATION5 agent (ca61) 與目標端 WORKSTATION6 WmiPrvSE 衍生之 Empire stager powershell -> whoami 雙端完整命中。
+48,empire_wmi_local_event_subscriptions_elevated_user_2020-09-04164306.json,T1546.003,medium,"cmd: powershell.exe -NonI -W hidden -enc @workstation5
+guid: a695-5f52-5501 @workstation5
+guid: a672-5f52-4b01 @workstation5",需修改,刪除 guid: a672-5f52-4b01,經查 PowerShell 4103 事件，執行 Set-WmiInstance 建立 __EventFilter、CommandLineEventConsumer 與 __FilterToConsumerBinding 的 ExecutionProcessID 皆為 5676，對應 a695-5f52-5501；a672-5f52-4b01 (pid 5584) 未參與建立訂閱，應予刪除。重開機後觸發的 cmd 錨點正確。
+49,msf_record_mic_2020-06-09225055.json,T1123,low,guid: 4a2d-5ee0-0104 @workstation6,正確,,經查原始事件，4a2d-5ee0-0104 (pid 3060) 為 WORKSTATION6 唯一 powershell.exe，於 02:51:54.536 載入 audioses.dll、mmdevapi.dll、wdmaud.drv 等 12 個音訊模組，隨後 02:51:54.802 遭 AUDIODG.EXE 存取，且系統於 02:51:55–02:52:00 在 ConsentStore\microphone\NonPackaged 明確記錄 powershell.exe 使用麥克風的起迄時間，可確認即為錄音程序。
+50,proxylogon_ssrf_rce_poc_2021-03-14T01401970.json,T1190,high,"cmd: public-poc.py @mxs01
+cmd: cmd /c whoami @mxs01",正確,,public-poc.py 與兩次 cmd /c whoami（含 conhost、whoami）正確命中；考量 w3wp 混雜正常 Exchange 流量而排除之作法合理。
+51,psh_cmstp_execution_bypassuac_2020-10-2201543213.json,T1218.003,high,"guid: 1e6c-5f91-c712 @workstation5
+cmd: T1218.003_uacbypass.inf @workstation5
+cmd: 3E5FC7F9-9A51-4367-9063-A120244FBEC7 @workstation5",正確,,powershell (1e6c)、cmstp.exe 與 CMSTPLUA COM 提權 dllhost ({3E5FC7F9-...}) 完整銜接提權後 cmd -> whoami，無雜訊。
+52,psh_control_panel_execution_2020-10-2201312134.json,T1218.002,high,"cmd: calc.cpl @workstation5
+guid: 1872-5f91-5c12 @workstation5",正確,,powershell (1872)、control.exe calc.cpl、rundll32 延伸抓到 cmd /c calc.exe，排除 UWP Calculator 副作用合理。
+53,psh_input_capture_promptforcreds_2020-10-2001320841.json,T1056.002,medium,guid: 763d-5f8e-e708 @workstation5,正確,,檔內僅 7 個程序且僅單一 powershell (763d)，依 psh_ 測試情境消去法歸因合理，無雜訊。
+54,psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json,T1003.001,high,"guid: d445-5f8c-2c03 @workstation5
+cmd: comsvcs.dll MiniDump @workstation5",正確,,"powershell (d445) 與 rundll32 comsvcs.dll MiniDump 正確命中。【注意】與編號 22 疑似為重複資料集（保留序列皆為 2/6, 2/10），建議 L1 實驗前確認是否去重。"
+55,psh_mavinject_dll_notepad_2020-10-2121410529.json,T1055.001,high,guid: e287-5f90-cc10 @workstation5,正確,,powershell (e287) 延伸抓到 notepad.exe 與 mavinject.exe /injectrunning T1055.dll，攻擊樹完整。
+56,psh_powershell_httplistener_2020-11-0204130683.json,T1071.001,medium,guid: cd82-5f9f-f949 @workstation5,正確,,檔內僅 4 個程序且僅單一 powershell (cd82)，依 psh_ 測試情境消去法歸因合理，無雜訊。
+57,psh_python_webserver_2020-10-2900161507.json,T1071.001,high,"cmd: advfirewall firewall add rule name=python.exe @workstation5
+cmd: -m http.server 8000 @workstation5",正確,,兩筆 netsh 防火牆規則與 python -m http.server 8000 皆正確命中，無無關程序。
+58,psh_windows_vault_web_credentials_2020-10-2819191483.json,T1555.004,medium,guid: fc5b-5f99-b233 @workstation5,正確,,檔內僅 3 個序列程序 (powershell、Explorer、ctfmon)，消去法鎖定 powershell (fc5b) 歸因合理。
+59,rdp_interactive_taskmanager_lsass_dump_2020-09-22043748.json,T1003.001,medium,"cmd: taskmgr.exe"" /4 @workstation5",正確,,兩筆 taskmgr.exe /4 皆正確命中，排除一般 RDP 工作階段背景程序 (LogonUI/dwm 等) 合理。
+60,schtask_create_2020-12-1907003032.json,T1053.005,high,cmd: schtasks /create /F /tn \Microsoft\Windows\SoftwareProtectionPlatform\EventCacheManager @workstation5,正確,,cmd /c schtasks 與遠端建立工作排程之 schtasks /create /s workstation6 正確命中，程序樹乾淨。
+61,schtask_modification_2020-12-1907505969.json,T1053.005,low,"guid: f705-5fdd-a797 @workstation5
+guid: f6d1-5fdd-a497 @workstation5",需修改,刪除 guid: f6d1-5fdd-a497,經查 B 節，目標排程 (\Microsoft\Windows\SoftwareProtectionPlatform\EventCacheManager) 的修改發生於 12:50:49 的 WORKSTATION6。對照 A 節，f705-5fdd-a797 (pid 3284) 載入 taskschd.dll、曾連線至 raw.githubusercontent.com 與 WORKSTATION6 (172.18.39.6) 的 135/49671 RPC 埠，且持續活動至 12:50:49.156；反觀 f6d1-5fdd-a497 (pid 8672) 早在 12:50:10 即已結束且無網路連線，應刪除 f6d1。

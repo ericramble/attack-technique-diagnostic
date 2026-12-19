@@ -1,0 +1,41 @@
+audit_id,judgment,reason
+3,無關,程序由 services.exe 啟動，路徑及名稱屬於 Windows WMI 效能相關服務；事件僅見程序啟動及登錄值查詢，沒有讀取 LSASS 記憶體或擷取認證資料的紀錄。
+8,無關,CompatTelRunner.exe 的命令列為 Windows 相容性／遙測工作（DoScheduledTelemetryRun）；事件未顯示存取 LSASS 或擷取認證資料，與本筆技術沒有直接關係。
+9,無關,命令列明確執行 GeneralTelemetry、SendFullTelemetry 等遙測工作，屬系統相容性資料收集；沒有 LSASS 記憶體存取或認證資料擷取證據。
+20,無關,程序是 OfficeClickToRun.exe，事件集中在 Microsoft Office Click-to-Run 相關登錄項目；同檔案雖另有 reg.exe 儲存 SAM 的攻擊指令，但本程序沒有執行該指令或存取 SAM 的證據。
+35,無法判斷,本筆只有 LSASS 對外連線事件，沒有該程序的建立事件；事件時間顯示為 2019-05-07，與同檔案其他 RDP 設定指令的 2019-05-18 不一致，無法確認是否屬於該次 RDP 啟用活動。
+38,可能相關,同檔案在前面有 wsmprovhost.exe 執行 PowerShell 的遠端管理活動；RuntimeBroker.exe 出現在相近時間，但其父程序為 svchost.exe，命令列為一般 -Embedding，沒有直接證據顯示它參與遠端 PowerShell 操作。
+41,可能相關,同檔案可見 wsmprovhost.exe 啟動隱藏的 PowerShell，conhost.exe 則由 gpupdate.exe 啟動；兩者時間接近，但沒有直接父子關係或遠端管理指令，因此僅列可能相關。
+46,可能相關,本程序在 wsmprovhost.exe 啟動遠端 PowerShell 前約數秒出現，並有網際網路連線設定登錄項目異動；但沒有程序建立事件，也看不出該登錄異動就是 PowerShell Remoting 動作。
+51,可能相關,同檔案有排程工作修改情境，但本筆 conhost.exe 的父程序是 cscript.exe，執行 MonitoringHost.exe 呼叫的 MonitorKnowledgeDiscovery.vbs；未見它直接建立或修改排程工作，僅因時間接近而列可能相關。
+52,無關,沒有程序建立事件；可見事件只有 RuntimeBroker.exe 的一般執行紀錄及 BAM 執行狀態登錄資料，沒有排程工作建立、修改或執行的直接證據。
+55,無關,logman.exe 由 Windows Azure Guest Agent 的 WaAppAgent.exe 啟動，命令是停止 WindowsAzure-GuestAgent-Diagnostic 追蹤工作；屬於雲端代理程式的診斷記錄管理，與排程工作攻擊無直接關係。
+60,無關,svchost.exe 由 services.exe 啟動並承載 StateRepository 服務，事件是一般服務及系統啟動活動；沒有建立或執行排程工作的證據。
+62,無法判斷,本筆沒有程序建立事件，僅有 Sysmon.exe 寫入 Archive\CLIP-... 檔案的事件；同檔案雖有 notepad.exe 與 PowerShell 的活動，但目前紀錄無法確認 Sysmon.exe 是否參與 DLL 注入。
+69,無關,沒有程序建立事件；RuntimeBroker.exe 的事件為一般 Windows 應用程式執行及 BAM 登錄紀錄，未見它對其他程序進行 DLL 注入或遠端執行緒操作。
+70,無關,TrustedInstaller.exe 由 services.exe 啟動，並伴隨 TiWorker.exe 等 Windows 元件維護程序；事件型態符合系統元件服務／更新活動，沒有 DLL 注入證據。
+71,無關,沒有程序建立事件；svchost.exe 僅有網際網路連線設定相關登錄項目異動，沒有載入可疑 DLL、建立遠端執行緒或其他 PE 注入證據。
+74,相關,cmd.exe 由 GruntHTTP.exe 啟動，命令列接續執行 wuauclt.exe，並指定 C:\ProgramData\SimpleInjection.dll；同檔案亦記錄 wuauclt.exe 啟動 notepad.exe，與透過程序注入執行 DLL 的活動直接吻合。
+78,可能相關,同檔案的攻擊流程包含 explorer.exe 啟動 wscript.exe 執行 launcher.vbs，接著啟動編碼 PowerShell；DllHost.exe 的事件時間非常接近，但它沒有出現在該攻擊程序鏈中，事件內容也只是使用者 IE 歷程／登錄活動，故僅列可能相關。
+80,相關,命令列明確執行 net.exe localgroup Administrators，且由 PowerShell 啟動；這是在查詢本機 Administrators 群組成員，與本筆本機群組探索技術直接吻合。
+86,無關,沒有程序建立事件；LSASS 的事件是 Windows 時間服務 SecureTimeLimits 登錄值更新，沒有 HTTP／Web 通訊或應用層協定活動的證據。
+92,無關,沒有程序建立事件；SecurityHealthService.exe 僅修改 SharedAccess\Epoch 登錄項目，屬 Windows 安全／網路共用相關背景活動，未見 Web 協定通訊行為。
+99,可能相關,同檔案的主要指令是 net.exe 查詢本機使用者；本筆 LSASS 事件包含對 svchost.exe、WmiPrvSE.exe 的程序存取及對網域控制站的 LDAP 等連線，但沒有直接顯示執行使用者查詢，故僅列可能相關。
+106,可能相關,本筆 Microsoft.ActiveDirectory.WebServices.exe 有 LDAP（389）連線紀錄，時間接近同檔案的 RunAs 活動；但沒有程序建立事件，也沒有證據顯示該程序使用替代權杖建立新程序，故僅列可能相關。
+113,相關,conhost.exe 的父程序為 cmd.exe；同檔案可追到 PowerShell 啟動 cmstp.exe，接著由 dllhost.exe 啟動 cmd.exe，再產生本筆 conhost.exe，位於 CMSTP 執行鏈中。
+117,相關,calc.exe 的父程序是 mshta.exe，而 mshta.exe 的命令列使用 JavaScript GetObject 載入遠端 SCT 腳本；calc.exe 是該 mshta 執行鏈直接啟動的程序，與 Mshta 代理執行行為直接相關。
+118,無關,svchost.exe 由 services.exe 啟動，命令列承載 camsvc 服務；雖然時間接近 mshta.exe 執行活動，但它沒有位於 mshta.exe／calc.exe 的程序鏈中，屬一般系統服務活動。
+119,相關,PowerShell 的父程序是 mshta.exe，且同檔案的 mshta 命令透過 VBScript 呼叫 PowerShell 執行 Get-Service sysmon；這是 Mshta 啟動指令解譯器的直接證據。
+120,相關,conhost.exe 的父程序是前述由 mshta.exe 啟動的 PowerShell；它是該 PowerShell 命令的主控台支援程序，位於同一攻擊程序鏈中。
+136,無關,svchost.exe 的事件發生在系統登入及 Azure Guest Agent 診斷作業期間，內容為 Security Center 登錄值、wkssvc 管道及服務活動；沒有 WMI 事件訂閱建立或觸發的直接證據。
+137,無關,沒有程序建立事件；RuntimeBroker.exe 的事件是一般 Windows 應用程式執行及 BAM 登錄資料，沒有 WMI 事件訂閱或觸發執行的證據。
+139,無關,ROUTE.EXE 由 Windows Azure Guest Agent 啟動，命令列只有 route.exe print，屬於列出主機路由表的診斷動作，沒有 WMI 事件訂閱相關行為。
+146,無關,svchost.exe 由 services.exe 啟動並承載 vmickvpexchange 服務；同檔案的攻擊流程是修改 Run Keys，但本程序沒有對 Run Keys 或其他自動啟動登錄位置進行修改的證據。
+149,無關,svchost.exe 由 services.exe 啟動並承載 CryptSvc（加密服務）；事件是一般服務啟動活動，未見修改 Run Keys 或 Startup Folder 的紀錄。
+154,相關,PowerShell 的命令列使用 -W Hidden 及 -enc 執行編碼指令，父程序也是 PowerShell；同檔案前面可見 fodhelper.exe 啟動該 PowerShell，並從使用者登錄位置讀取執行內容，符合透過 fodhelper 繞過 UAC 的流程。
+155,可能相關,svchost.exe 連線至遠端主機的 TCP 5985（WinRM）連接埠，且同檔案有 Mimikatz Pass-the-Hash 情境；但單靠這筆連線無法確認實際使用了雜湊值進行驗證，因此列可能相關。
+156,無關,沒有程序建立事件；svchost.exe 寫入的是 Windows 診斷／遙測下載設定 JSON 檔案，未見 Pass-the-Hash 或替代認證資料使用的證據。
+161,可能相關,System 程序的 EID 9 事件時間與同檔案透過 services.exe 啟動 cmd.exe、再執行編碼 PowerShell 的 SMBExec 流程相近；但 System 本身沒有程序建立事件，後續檔案事件也屬 Azure WMI 記錄，無法確認它直接執行服務。
+164,無關,conhost.exe 的父程序是 Windows Azure Guest Agent 的 CollectGuestLogs.exe，命令列用於收集 Guest Agent 記錄；雖然同檔案另有 SMBExec 指令，但本筆 conhost.exe 不在該攻擊程序鏈中。
+171,無關,SearchProtocolHost.exe 由 SearchIndexer.exe 啟動，命令列及載入模組均符合 Windows Search 索引工作；沒有 DLL 搜尋路徑遭劫持或載入惡意 DLL 的證據。
+172,相關,sc.exe 由編碼 PowerShell 啟動，命令列明確對遠端主機執行 sc.exe start IKEEXT，並有連線至遠端主機的 RPC 連接埠紀錄；同檔案的技術情境是 IKEEXT 服務 DLL 劫持，啟動該服務是直接相關動作。

@@ -1,0 +1,56 @@
+{
+  "source_file": "empire_apt3_2019-05-14223117.json",
+  "file_size_bytes": 629974993,
+  "total_events": 121659,
+  "time_span": {
+    "file_first_ts": "2019-05-12T12:58:22.531Z",
+    "file_last_ts": "2019-05-14T23:47:44.225Z",
+    "file_span_minutes": 3529.4,
+    "attack_window_start": "2019-05-14T22:31:00.000Z",
+    "attack_window_end": "2019-05-14T23:47:44.225Z",
+    "attack_window_minutes": 76.7,
+    "note": "file 含攻擊前約 2 日 baseline 事件; §3.8 引用 attack_window_minutes"
+  },
+  "assigned_events": 89372,
+  "excluded_events": {
+    "warmup": 8025,
+    "tail": 24262,
+    "ts_null": 0,
+    "total": 32287,
+    "pct": 26.5
+  },
+  "anchor_summary": {
+    "anchorable": 34,
+    "none": 21,
+    "unmatchable": 6,
+    "total_steps": 61
+  },
+  "sequences": {
+    "strategy_a": 310,
+    "strategy_b": 570
+  },
+  "pg_cross_step": {
+    "a": 118,
+    "b": 145
+  },
+  "tie_broken": {
+    "a": 20,
+    "b": 20
+  },
+  "unk_rate": {
+    "a": "0.00%",
+    "b": "0.05%"
+  },
+  "distinct_tokens": {
+    "a": {
+      "total": 11,
+      "in_vocab": 11
+    },
+    "b": {
+      "total": 67,
+      "in_vocab": 66
+    }
+  },
+  "built_at": "2026-07-12T03:02:41.223480+00:00",
+  "script_version": "81104dc"
+}

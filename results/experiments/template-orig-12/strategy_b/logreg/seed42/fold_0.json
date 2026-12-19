@@ -1,0 +1,33 @@
+{
+ "cell": "template-orig-12",
+ "strategy": "b",
+ "model": "logreg",
+ "seed": 42,
+ "fold": 0,
+ "dedup": false,
+ "n_train": 1667,
+ "n_test": 708,
+ "n_classes": 12,
+ "label_space": [
+  "T1003.001",
+  "T1003.002",
+  "T1003.003",
+  "T1021.006",
+  "T1053.005",
+  "T1055.001",
+  "T1071.001",
+  "T1087.001",
+  "T1218.005",
+  "T1546.003",
+  "T1547.001",
+  "T1569.002"
+ ],
+ "runtime_s": 1.6238977909088135,
+ "environment": {
+  "python": "3.13.2",
+  "sklearn": "1.6.0",
+  "numpy": "2.4.5",
+  "code_version": "b97165a-dirty"
+ },
+ "n_features": 37351
+}

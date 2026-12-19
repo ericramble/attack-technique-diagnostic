@@ -1,0 +1,25 @@
+# 核心
+torch>=2.0.0
+numpy>=1.24.0
+pandas>=2.2,<3  # pin to paper1 frozen env range; pandas 3.x's datetime64 unit dtype strictness breaks pd.to_datetime mixed s/us unit (CAV-011)
+scikit-learn==1.6.0  # 對齊 manuscript §4.2 字面 (StratifiedGroupKFold 1.6.x→1.7+ 演算法改變, 破壞 fold-split reproducibility)
+
+# 資料處理
+pyyaml>=6.0
+tqdm>=4.65.0
+openpyxl==3.1.5
+
+# 評估與視覺化
+matplotlib==3.10.9  # 對齊精準鎖慣例 + handoff §7 序 6, 對齊 paper 2 .venv 實際版本
+seaborn>=0.12.0
+
+# 論文 docx 工程鏈 (paper/word/build_reference_template.py 用)
+python-docx==1.2.0  # 對齊 paper 1 venv 版本 (Step B2a)
+
+# 實驗管理
+hydra-core>=1.3.0
+
+# 開發
+jupyter>=1.0.0
+black>=23.0.0
+pytest>=7.0.0

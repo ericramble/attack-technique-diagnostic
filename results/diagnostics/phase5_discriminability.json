@@ -1,0 +1,130 @@
+{
+ "strategy_a/eid/38": {
+  "n_sequences": 2055,
+  "distinct_tokens": 17,
+  "share_sequences_shared_with_another_technique": 0.46618004866180046,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.6934306569343066,
+  "top1_ceiling_bag_of_events_pooled": 0.6564476885644769,
+  "test_token_oov_share_per_fold": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "test_token_oov_share_mean": 0.0,
+  "distinct_sequences_per_technique_median": 21.0
+ },
+ "strategy_a/eid/12": {
+  "n_sequences": 1509,
+  "distinct_tokens": 17,
+  "share_sequences_shared_with_another_technique": 0.4135188866799205,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.7620941020543406,
+  "top1_ceiling_bag_of_events_pooled": 0.7309476474486415,
+  "test_token_oov_share_per_fold": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "test_token_oov_share_mean": 0.0,
+  "distinct_sequences_per_technique_median": 62.0
+ },
+ "strategy_a/template/38": {
+  "n_sequences": 2055,
+  "distinct_tokens": 10557,
+  "share_sequences_shared_with_another_technique": 0.2384428223844282,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.8535279805352798,
+  "top1_ceiling_bag_of_events_pooled": 0.813625304136253,
+  "test_token_oov_share_per_fold": [
+   0.17106306767302035,
+   0.13636754710487825,
+   0.3808545603944125,
+   0.1517231814714652,
+   0.09494334872010071
+  ],
+  "test_token_oov_share_mean": 0.1869903410727754,
+  "distinct_sequences_per_technique_median": 22.0
+ },
+ "strategy_a/template/12": {
+  "n_sequences": 1509,
+  "distinct_tokens": 8842,
+  "share_sequences_shared_with_another_technique": 0.170311464546057,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.9085487077534792,
+  "top1_ceiling_bag_of_events_pooled": 0.8707753479125249,
+  "test_token_oov_share_per_fold": [
+   0.1978743961352657,
+   0.16891891891891891,
+   0.4996151625938041,
+   0.17621487346685297,
+   0.06321012846078931
+  ],
+  "test_token_oov_share_mean": 0.22116669591512622,
+  "distinct_sequences_per_technique_median": 65.0
+ },
+ "strategy_b/eid/38": {
+  "n_sequences": 3201,
+  "distinct_tokens": 291,
+  "share_sequences_shared_with_another_technique": 0.33270852858481725,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.7863167760074976,
+  "top1_ceiling_bag_of_events_pooled": 0.7569509528272415,
+  "test_token_oov_share_per_fold": [
+   0.00033108928374351616,
+   0.0002512422533638546,
+   0.0012802179094313925,
+   0.01044063306142369,
+   0.001410799025266128
+  ],
+  "test_token_oov_share_mean": 0.0027427963066457162,
+  "distinct_sequences_per_technique_median": 32.0
+ },
+ "strategy_b/eid/12": {
+  "n_sequences": 2375,
+  "distinct_tokens": 246,
+  "share_sequences_shared_with_another_technique": 0.29810526315789476,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.8336842105263158,
+  "top1_ceiling_bag_of_events_pooled": 0.8105263157894737,
+  "test_token_oov_share_per_fold": [
+   0.00036603593252737646,
+   5.4341919356591676e-05,
+   0.0011980482704539513,
+   0.00020549704597996405,
+   0.0019510464703795672
+  ],
+  "test_token_oov_share_mean": 0.0007549939277394902,
+  "distinct_sequences_per_technique_median": 129.0
+ },
+ "strategy_b/template/38": {
+  "n_sequences": 3201,
+  "distinct_tokens": 14374,
+  "share_sequences_shared_with_another_technique": 0.15620118712902217,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.9044048734770385,
+  "top1_ceiling_bag_of_events_pooled": 0.8769134645423305,
+  "test_token_oov_share_per_fold": [
+   0.11376428449599181,
+   0.18337892914968454,
+   0.1380047667688117,
+   0.2826988775012201,
+   0.09933307682441965
+  ],
+  "test_token_oov_share_mean": 0.16343598694802558,
+  "distinct_sequences_per_technique_median": 34.5
+ },
+ "strategy_b/template/12": {
+  "n_sequences": 2375,
+  "distinct_tokens": 12112,
+  "share_sequences_shared_with_another_technique": 0.10989473684210527,
+  "top1_ceiling_memorize_exact_sequence_pooled": 0.9410526315789474,
+  "top1_ceiling_bag_of_events_pooled": 0.9157894736842105,
+  "test_token_oov_share_per_fold": [
+   0.11787373793860764,
+   0.2592109553309423,
+   0.2068484795678313,
+   0.3245825841253532,
+   0.10043455125931182
+  ],
+  "test_token_oov_share_mean": 0.20179006164440927,
+  "distinct_sequences_per_technique_median": 139.0
+ }
+}

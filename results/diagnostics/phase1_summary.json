@@ -1,0 +1,293 @@
+{
+ "rule": "docs/diagnostic_study_plan.md 5.1",
+ "scenarios": {
+  "A_BiLSTM": {
+   "status": "complete",
+   "train_top1": [
+    0.5167858940232317,
+    0.014344157108469275
+   ],
+   "train_top3": [
+    0.758703548351523,
+    0.02798461863991444
+   ],
+   "train_macro_f1_present": [
+    0.5198058665650016,
+    0.008168696940520985
+   ],
+   "train_macro_f1_evaluable12": [
+    0.56003473125671,
+    0.010283079449356863
+   ],
+   "train_loss_weighted": [
+    1.1096545298894245,
+    0.07091924497376219
+   ],
+   "train_loss_unweighted": [
+    1.4420096238454183,
+    0.05093217833639614
+   ],
+   "test_accuracy": [
+    0.04026240665026864,
+    0.031190376973983427
+   ],
+   "test_top3": [
+    0.08964145010813082,
+    0.06636882720054058
+   ],
+   "test_macro_evaluable": [
+    0.05787266885931939,
+    0.04995826156023607
+   ],
+   "gap_top1_train_minus_test": [
+    0.476523487372963,
+    0.0352300579419373
+   ],
+   "train_top1_over_memorization_ceiling": 0.7452926074750962
+  },
+  "A_Transformer": {
+   "status": "complete",
+   "train_top1": [
+    0.25869439563689106,
+    0.027884823351797084
+   ],
+   "train_top3": [
+    0.5161518691254523,
+    0.06472813677322743
+   ],
+   "train_macro_f1_present": [
+    0.27453833600515876,
+    0.022413493535365123
+   ],
+   "train_macro_f1_evaluable12": [
+    0.24167661903544566,
+    0.0342724133913647
+   ],
+   "train_loss_weighted": [
+    2.012048149108887,
+    0.16024080287004616
+   ],
+   "train_loss_unweighted": [
+    2.506842168172201,
+    0.1604899964714182
+   ],
+   "test_accuracy": [
+    0.024853870454903608,
+    0.016089244422296377
+   ],
+   "test_top3": [
+    0.06642205953311774,
+    0.03959864233599093
+   ],
+   "test_macro_evaluable": [
+    0.02934175823435024,
+    0.019589326108827153
+   ],
+   "gap_top1_train_minus_test": [
+    0.23384052518198742,
+    0.03808708558680492
+   ],
+   "train_top1_over_memorization_ceiling": 0.37308104360670763
+  },
+  "A_Mamba": {
+   "status": "complete",
+   "train_top1": [
+    0.5600736628110273,
+    0.009628190519353203
+   ],
+   "train_top3": [
+    0.7796031354300046,
+    0.02948445520385243
+   ],
+   "train_macro_f1_present": [
+    0.5389779590949795,
+    0.008852250010671872
+   ],
+   "train_macro_f1_evaluable12": [
+    0.5862719466574257,
+    0.009143380361442476
+   ],
+   "train_loss_weighted": [
+    1.009248419602712,
+    0.0626060770661698
+   ],
+   "train_loss_unweighted": [
+    1.2667463541030883,
+    0.051497152439103314
+   ],
+   "test_accuracy": [
+    0.04102875438065419,
+    0.031138119724312546
+   ],
+   "test_top3": [
+    0.09056183872876933,
+    0.06056923201736961
+   ],
+   "test_macro_evaluable": [
+    0.05993395808432487,
+    0.04885479003027853
+   ],
+   "gap_top1_train_minus_test": [
+    0.5190449084303732,
+    0.03585995137038152
+   ],
+   "train_top1_over_memorization_ceiling": 0.8077208866614181
+  },
+  "B_BiLSTM": {
+   "status": "complete",
+   "train_top1": [
+    0.48903647523528093,
+    0.026606194316082195
+   ],
+   "train_top3": [
+    0.739957908328847,
+    0.023593667416106252
+   ],
+   "train_macro_f1_present": [
+    0.49537125997320536,
+    0.021729317996263157
+   ],
+   "train_macro_f1_evaluable12": [
+    0.5170994771157982,
+    0.026907079650199013
+   ],
+   "train_loss_weighted": [
+    1.1600584586461384,
+    0.08491487174245209
+   ],
+   "train_loss_unweighted": [
+    1.6054125150044758,
+    0.07165196286580724
+   ],
+   "test_accuracy": [
+    0.05900855352963532,
+    0.05931948914142349
+   ],
+   "test_top3": [
+    0.11578357627969624,
+    0.09596125654363087
+   ],
+   "test_macro_evaluable": [
+    0.04522437614313214,
+    0.03350169369594662
+   ],
+   "gap_top1_train_minus_test": [
+    0.43002792170564563,
+    0.07662587356050854
+   ],
+   "train_top1_over_memorization_ceiling": 0.6219464265996196
+  },
+  "B_Transformer": {
+   "status": "complete",
+   "train_top1": [
+    0.3304116223979102,
+    0.027692683608531773
+   ],
+   "train_top3": [
+    0.6040452828924372,
+    0.03899541298542649
+   ],
+   "train_macro_f1_present": [
+    0.3611287901788515,
+    0.020302025478552248
+   ],
+   "train_macro_f1_evaluable12": [
+    0.3270358841920087,
+    0.03389085629066127
+   ],
+   "train_loss_weighted": [
+    1.6340859095255535,
+    0.12491294609570738
+   ],
+   "train_loss_unweighted": [
+    2.2024833202362064,
+    0.12402462735137966
+   ],
+   "test_accuracy": [
+    0.038501442135312994,
+    0.04025096415449885
+   ],
+   "test_top3": [
+    0.08721704132041005,
+    0.07258353432320967
+   ],
+   "test_macro_evaluable": [
+    0.031144086524363845,
+    0.02711379592248914
+   ],
+   "gap_top1_train_minus_test": [
+    0.2919101802625973,
+    0.06250293599070052
+   ],
+   "train_top1_over_memorization_ceiling": 0.4202106351238843
+  },
+  "B_Mamba": {
+   "status": "complete",
+   "train_top1": [
+    0.6734380837140308,
+    0.022650926600300658
+   ],
+   "train_top3": [
+    0.8432727323085445,
+    0.017478300829396196
+   ],
+   "train_macro_f1_present": [
+    0.6300712240601705,
+    0.020708307262289408
+   ],
+   "train_macro_f1_evaluable12": [
+    0.688905245096674,
+    0.028961841113133158
+   ],
+   "train_loss_weighted": [
+    0.7583387891451517,
+    0.03941906761452429
+   ],
+   "train_loss_unweighted": [
+    0.9529316703478494,
+    0.07054878050810426
+   ],
+   "test_accuracy": [
+    0.05165567631550007,
+    0.03765329523558077
+   ],
+   "test_top3": [
+    0.10548773762631061,
+    0.07684133100884104
+   ],
+   "test_macro_evaluable": [
+    0.04703599108504199,
+    0.03064290805913066
+   ],
+   "gap_top1_train_minus_test": [
+    0.6217824073985307,
+    0.05506948470992397
+   ],
+   "train_top1_over_memorization_ceiling": 0.8564645602365901
+  }
+ },
+ "verdict_strategy_A": {
+  "best_scenario_by_train_top1": "A_Mamba",
+  "train_top1": 0.5600736628110273,
+  "test_top1": 0.04102875438065419,
+  "verdict": "both: partial fit of the training data and a large train/test gap",
+  "scenarios_included": [
+   "A_BiLSTM",
+   "A_Mamba",
+   "A_Transformer"
+  ],
+  "note": "all three models included"
+ },
+ "verdict_strategy_B": {
+  "best_scenario_by_train_top1": "B_Mamba",
+  "train_top1": 0.6734380837140308,
+  "test_top1": 0.05165567631550007,
+  "verdict": "both: partial fit of the training data and a large train/test gap",
+  "scenarios_included": [
+   "B_BiLSTM",
+   "B_Mamba",
+   "B_Transformer"
+  ],
+  "note": "all three models included"
+ }
+}

@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "mitre_attack_version": "v15.1",
+  "created_date": "2026-04-25",
+  "updated_date": "2026-05-12",
+  "description": "MITRE ATT&CK technique 標註對照表,涵蓋 Mordor 61 檔訓練集 (排除 caldera + empire_apt3),共用於論文 1 (BiLSTM/Transformer baseline) 與論文 2 (跨粒度 cross-granularity)。schema 沿用論文 1 (paper1-bilstm-transformer-attack-prediction)。",
+  "provenance": {
+    "paper1_36_entries": "由論文 1 Phase 1.3 (2026-04-25) 人工研判建立。schema 結構作為論文 2 沿用基礎。",
+    "paper2_25_entries": "由論文 2 Phase 1.3 B4-α (2026-05-12) 階段 1 (research judgement) + 階段 2 (OTRF metadata cross-validation) + 階段 3 (二次研判) 建立。詳見 data/processed/labels/paper2_label_mapping_research_judgement.json + otrf_baseline_crosscheck_report.md。"
+  },
+  "label_mappings": {
+    "cmd_bitsadmin_download_psh_script": {
+      "technique_id": "T1197",
+      "technique_name": "BITS Jobs",
+      "tactic": "Defense Evasion"
+    },
+    "cmd_discover_iexplorer_version_registry": {
+      "technique_id": "T1518",
+      "technique_name": "Software Discovery",
+      "tactic": "Discovery"
+    },
+    "cmd_dumping_ntds_dit_file_ntdsutil": {
+      "technique_id": "T1003.003",
+      "technique_name": "OS Credential Dumping: NTDS",
+      "tactic": "Credential Access"
+    },
+    "cmd_dumping_ntds_dit_file_volume_shadow_copy": {
+      "technique_id": "T1003.003",
+      "technique_name": "OS Credential Dumping: NTDS",
+      "tactic": "Credential Access"
+    },
+    "cmd_lsass_memory_dumpert_syscalls": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access"
+    },
+    "cmd_mshta_javascript_getobject_sct": {
+      "technique_id": "T1218.005",
+      "technique_name": "System Binary Proxy Execution: Mshta",
+      "tactic": "Defense Evasion"
+    },
+    "cmd_mshta_vbscript_execute_psh": {
+      "technique_id": "T1218.005",
+      "technique_name": "System Binary Proxy Execution: Mshta",
+      "tactic": "Defense Evasion"
+    },
+    "cmd_netsh_fw_mod_open_ports": {
+      "technique_id": "T1562.004",
+      "technique_name": "Impair Defenses: Disable or Modify System Firewall",
+      "tactic": "Defense Evasion"
+    },
+    "cmd_psexec_lsa_secrets_dump": {
+      "technique_id": "T1003.004",
+      "technique_name": "OS Credential Dumping: LSA Secrets",
+      "tactic": "Credential Access"
+    },
+    "cmd_sam_copy_esentutl": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access"
+    },
+    "cmd_seatbelt_group_user": {
+      "technique_id": "T1087.001",
+      "technique_name": "Account Discovery: Local Account",
+      "tactic": "Discovery"
+    },
+    "cmd_service_mod_fax": {
+      "technique_id": "T1543.003",
+      "technique_name": "Create or Modify System Process: Windows Service",
+      "tactic": "Persistence"
+    },
+    "cmd_sharpview_pcre_net": {
+      "technique_id": "T1018",
+      "technique_name": "Remote System Discovery",
+      "tactic": "Discovery"
+    },
+    "cmd_userinitmprlogonscript_batch": {
+      "technique_id": "T1037.001",
+      "technique_name": "Boot or Logon Initialization Scripts: Logon Script (Windows)",
+      "tactic": "Persistence"
+    },
+    "covenant_getdomaingroup_ldap_searchrequest_domain_admins": {
+      "technique_id": "T1069.002",
+      "technique_name": "Permission Groups Discovery: Domain Groups",
+      "tactic": "Discovery"
+    },
+    "covenant_installutil": {
+      "technique_id": "T1218.004",
+      "technique_name": "System Binary Proxy Execution: InstallUtil",
+      "tactic": "Defense Evasion"
+    },
+    "covenant_lolbin_wuauclt_createremotethread": {
+      "technique_id": "T1055.003",
+      "technique_name": "Process Injection: Thread Execution Hijacking",
+      "tactic": "Defense Evasion"
+    },
+    "covenant_persiststartup": {
+      "technique_id": "T1547.001",
+      "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys",
+      "tactic": "Persistence"
+    },
+    "covenant_persistwmi": {
+      "technique_id": "T1546.003",
+      "technique_name": "Event Triggered Execution: WMI Event Subscription",
+      "tactic": "Persistence"
+    },
+    "covenant_psremoting_command": {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "tactic": "Lateral Movement"
+    },
+    "covenant_psremoting_grunt": {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "tactic": "Lateral Movement"
+    },
+    "credential_access_lsass_memory_psh_lsass_memory_dump_comsvcs": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access"
+    },
+    "credential_dumping_sam_reg_cmd_save_cmd_sam_copy_esentutl": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access"
+    },
+    "empire_dllinjection_LoadLibrary_CreateRemoteThread": {
+      "technique_id": "T1055.001",
+      "technique_name": "Process Injection: Dynamic-link Library Injection",
+      "tactic": "Privilege Escalation"
+    },
+    "empire_enable_rdp": {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "tactic": "Lateral Movement"
+    },
+    "empire_invoke_runas": {
+      "technique_id": "T1134.002",
+      "technique_name": "Access Token Manipulation: Create Process with Token",
+      "tactic": "Privilege Escalation"
+    },
+    "empire_launcher_sct_regsvr32": {
+      "technique_id": "T1218.010",
+      "technique_name": "System Binary Proxy Execution: Regsvr32",
+      "tactic": "Defense Evasion"
+    },
+    "empire_launcher_vbs": {
+      "technique_id": "T1059.005",
+      "technique_name": "Command and Scripting Interpreter: Visual Basic",
+      "tactic": "Execution"
+    },
+    "empire_mimikatz_extract_keys": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access"
+    },
+    "empire_mimikatz_opth": {
+      "technique_id": "T1550.002",
+      "technique_name": "Use Alternate Authentication Material: Pass the Hash",
+      "tactic": "Lateral Movement"
+    },
+    "empire_mimikatz_sam_access": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access"
+    },
+    "empire_persistence_registry_modification_run_keys_elevated_user": {
+      "technique_id": "T1547.001",
+      "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "tactic": "Persistence"
+    },
+    "empire_persistence_registry_modification_run_keys_standard_user": {
+      "technique_id": "T1547.001",
+      "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "tactic": "Persistence"
+    },
+    "empire_powerdump_sam_access": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access"
+    },
+    "empire_psexec_dcerpc_tcp_svcctl": {
+      "technique_id": "T1569.002",
+      "technique_name": "System Services: Service Execution",
+      "tactic": "Execution"
+    },
+    "empire_psinject_PEinjection": {
+      "technique_id": "T1055.002",
+      "technique_name": "Process Injection: Portable Executable Injection",
+      "tactic": "Privilege Escalation"
+    },
+    "empire_psremoting_stager": {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "tactic": "Lateral Movement"
+    },
+    "empire_schtasks_creation_execution_elevated_user": {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Persistence"
+    },
+    "empire_schtasks_creation_standard_user": {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Persistence"
+    },
+    "empire_scm_dll_hijack_ikeext": {
+      "technique_id": "T1574.001",
+      "technique_name": "Hijack Execution Flow: DLL",
+      "tactic": "Persistence"
+    },
+    "empire_shell_net_local_users": {
+      "technique_id": "T1087.001",
+      "technique_name": "Account Discovery: Local Account",
+      "tactic": "Discovery"
+    },
+    "empire_shell_net_localgroup_administrators": {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "tactic": "Discovery"
+    },
+    "empire_shell_reg_dump_sam": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access"
+    },
+    "empire_smbexec_dcerpc_smb_svcctl": {
+      "technique_id": "T1569.002",
+      "technique_name": "System Services: Service Execution",
+      "tactic": "Execution"
+    },
+    "empire_uac_shellapi_fodhelper": {
+      "technique_id": "T1548.002",
+      "technique_name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+      "tactic": "Privilege Escalation"
+    },
+    "empire_wdigest_downgrade": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access"
+    },
+    "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod": {
+      "technique_id": "T1047",
+      "technique_name": "Windows Management Instrumentation",
+      "tactic": "Execution"
+    },
+    "empire_wmi_local_event_subscriptions_elevated_user": {
+      "technique_id": "T1546.003",
+      "technique_name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
+      "tactic": "Persistence"
+    },
+    "msf_record_mic": {
+      "technique_id": "T1123",
+      "technique_name": "Audio Capture",
+      "tactic": "Collection"
+    },
+    "proxylogon_ssrf_rce_poc": {
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "tactic": "Initial Access"
+    },
+    "psh_cmstp_execution_bypassuac": {
+      "technique_id": "T1218.003",
+      "technique_name": "System Binary Proxy Execution: CMSTP",
+      "tactic": "Defense Evasion"
+    },
+    "psh_control_panel_execution": {
+      "technique_id": "T1218.002",
+      "technique_name": "System Binary Proxy Execution: Control Panel",
+      "tactic": "Defense Evasion"
+    },
+    "psh_input_capture_promptforcreds": {
+      "technique_id": "T1056.002",
+      "technique_name": "Input Capture: GUI Input Capture",
+      "tactic": "Collection"
+    },
+    "psh_lsass_memory_dump_comsvcs": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access"
+    },
+    "psh_mavinject_dll_notepad": {
+      "technique_id": "T1055.001",
+      "technique_name": "Process Injection: DLL Injection",
+      "tactic": "Defense Evasion"
+    },
+    "psh_powershell_httplistener": {
+      "technique_id": "T1071.001",
+      "technique_name": "Application Layer Protocol: Web Protocols",
+      "tactic": "Command and Control"
+    },
+    "psh_python_webserver": {
+      "technique_id": "T1071.001",
+      "technique_name": "Application Layer Protocol: Web Protocols",
+      "tactic": "Command and Control"
+    },
+    "psh_windows_vault_web_credentials": {
+      "technique_id": "T1555.004",
+      "technique_name": "Credentials from Password Stores: Windows Credential Manager",
+      "tactic": "Credential Access"
+    },
+    "rdp_interactive_taskmanager_lsass_dump": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access"
+    },
+    "schtask_create": {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Execution"
+    },
+    "schtask_modification": {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Execution"
+    }
+  },
+  "metadata": {
+    "total_labels": 61,
+    "unique_techniques": 38,
+    "unique_tactics": 10,
+    "tactic_distribution": {
+      "Credential Access": 15,
+      "Defense Evasion": 10,
+      "Persistence": 10,
+      "Discovery": 6,
+      "Execution": 6,
+      "Lateral Movement": 5,
+      "Privilege Escalation": 4,
+      "Collection": 2,
+      "Command and Control": 2,
+      "Initial Access": 1
+    }
+  }
+}

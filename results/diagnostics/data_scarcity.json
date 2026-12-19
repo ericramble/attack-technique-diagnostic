@@ -1,0 +1,873 @@
+{
+ "n_rows": 248,
+ "files": [
+  {
+   "strategy": "a",
+   "file": "cmd_dumping_ntds_dit_file_ntdsutil.json",
+   "technique": "T1003.003",
+   "fold": 4,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "cmd_dumping_ntds_dit_file_volume_shadow_copy.json",
+   "technique": "T1003.003",
+   "fold": 0,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "cmd_lsass_memory_dumpert_syscalls_2020-10-1822561997.json",
+   "technique": "T1003.001",
+   "fold": 1,
+   "tool": "cmd",
+   "n_train_files": 4,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "cmd_mshta_javascript_getobject_sct_2020-10-2202214475.json",
+   "technique": "T1218.005",
+   "fold": 4,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+   "technique": "T1218.005",
+   "fold": 2,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "cmd_sam_copy_esentutl_2020-10-1900290001.json",
+   "technique": "T1003.002",
+   "fold": 3,
+   "tool": "cmd",
+   "n_train_files": 3,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "cmd_seatbelt_group_user_2020-11-0216391814.json",
+   "technique": "T1087.001",
+   "fold": 0,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "covenant_persiststartup_2019-12-05044154.json",
+   "technique": "T1547.001",
+   "fold": 2,
+   "tool": "covenant",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "covenant_persistwmi_2019-12-05044734.json",
+   "technique": "T1546.003",
+   "fold": 3,
+   "tool": "covenant",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "covenant_psremoting_command_2020-08-06115603.json",
+   "technique": "T1021.006",
+   "fold": 2,
+   "tool": "covenant",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "covenant_psremoting_grunt_2019-12-05014931.json",
+   "technique": "T1021.006",
+   "fold": 3,
+   "tool": "covenant",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_dllinjection_LoadLibrary_CreateRemoteThread_2020-07-22000048.json",
+   "technique": "T1055.001",
+   "fold": 3,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "empire_mimikatz_extract_keys_2020-09-22033608.json",
+   "technique": "T1003.001",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 4,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_mimikatz_sam_access_2020-09-22041117.json",
+   "technique": "T1003.002",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_persistence_registry_modification_run_keys_elevated_user_2020-07-22001847.json",
+   "technique": "T1547.001",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_persistence_registry_modification_run_keys_standard_user_2020-09-04030609.json",
+   "technique": "T1547.001",
+   "fold": 4,
+   "tool": "empire",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_powerdump_sam_access_2020-09-22042230.json",
+   "technique": "T1003.002",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json",
+   "technique": "T1569.002",
+   "fold": 3,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_psremoting_stager_2020-09-20170827.json",
+   "technique": "T1021.006",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "empire_schtasks_creation_execution_elevated_user_2020-09-21175806.json",
+   "technique": "T1053.005",
+   "fold": 0,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_schtasks_creation_standard_user_2020-09-21031526.json",
+   "technique": "T1053.005",
+   "fold": 1,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_shell_net_local_users_2020-09-21192606.json",
+   "technique": "T1087.001",
+   "fold": 3,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+   "technique": "T1003.002",
+   "fold": 4,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_smbexec_dcerpc_smb_svcctl_2020-09-20025716.json",
+   "technique": "T1569.002",
+   "fold": 0,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_wdigest_downgrade_2019-05-18201922.json",
+   "technique": "T1003.001",
+   "fold": 3,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "empire_wmi_local_event_subscriptions_elevated_user_2020-09-04164306.json",
+   "technique": "T1546.003",
+   "fold": 0,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+   "technique": "T1003.001",
+   "fold": 4,
+   "tool": "psh",
+   "n_train_files": 4,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "psh_mavinject_dll_notepad_2020-10-2121410529.json",
+   "technique": "T1055.001",
+   "fold": 4,
+   "tool": "psh",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "psh_powershell_httplistener_2020-11-0204130683.json",
+   "technique": "T1071.001",
+   "fold": 3,
+   "tool": "psh",
+   "n_train_files": 0,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "psh_python_webserver_2020-10-2900161507.json",
+   "technique": "T1071.001",
+   "fold": 3,
+   "tool": "psh",
+   "n_train_files": 0,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "rdp_interactive_taskmanager_lsass_dump_2020-09-22043748.json",
+   "technique": "T1003.001",
+   "fold": 3,
+   "tool": "rdp",
+   "n_train_files": 3,
+   "same_tool": false
+  },
+  {
+   "strategy": "a",
+   "file": "schtask_create_2020-12-1907003032.json",
+   "technique": "T1053.005",
+   "fold": 4,
+   "tool": "schtask",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "a",
+   "file": "schtask_modification_2020-12-1907505969.json",
+   "technique": "T1053.005",
+   "fold": 2,
+   "tool": "schtask",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_dumping_ntds_dit_file_ntdsutil.json",
+   "technique": "T1003.003",
+   "fold": 4,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_dumping_ntds_dit_file_volume_shadow_copy.json",
+   "technique": "T1003.003",
+   "fold": 0,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_lsass_memory_dumpert_syscalls_2020-10-1822561997.json",
+   "technique": "T1003.001",
+   "fold": 3,
+   "tool": "cmd",
+   "n_train_files": 3,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_mshta_javascript_getobject_sct_2020-10-2202214475.json",
+   "technique": "T1218.005",
+   "fold": 1,
+   "tool": "cmd",
+   "n_train_files": 0,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_mshta_vbscript_execute_psh_2020-10-2202580804.json",
+   "technique": "T1218.005",
+   "fold": 1,
+   "tool": "cmd",
+   "n_train_files": 0,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_sam_copy_esentutl_2020-10-1900290001.json",
+   "technique": "T1003.002",
+   "fold": 0,
+   "tool": "cmd",
+   "n_train_files": 3,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "cmd_seatbelt_group_user_2020-11-0216391814.json",
+   "technique": "T1087.001",
+   "fold": 0,
+   "tool": "cmd",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "covenant_persiststartup_2019-12-05044154.json",
+   "technique": "T1547.001",
+   "fold": 3,
+   "tool": "covenant",
+   "n_train_files": 2,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "covenant_persistwmi_2019-12-05044734.json",
+   "technique": "T1546.003",
+   "fold": 4,
+   "tool": "covenant",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "covenant_psremoting_command_2020-08-06115603.json",
+   "technique": "T1021.006",
+   "fold": 2,
+   "tool": "covenant",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "covenant_psremoting_grunt_2019-12-05014931.json",
+   "technique": "T1021.006",
+   "fold": 4,
+   "tool": "covenant",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_dllinjection_LoadLibrary_CreateRemoteThread_2020-07-22000048.json",
+   "technique": "T1055.001",
+   "fold": 0,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "empire_mimikatz_extract_keys_2020-09-22033608.json",
+   "technique": "T1003.001",
+   "fold": 1,
+   "tool": "empire",
+   "n_train_files": 4,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_mimikatz_sam_access_2020-09-22041117.json",
+   "technique": "T1003.002",
+   "fold": 3,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_persistence_registry_modification_run_keys_elevated_user_2020-07-22001847.json",
+   "technique": "T1547.001",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "empire_persistence_registry_modification_run_keys_standard_user_2020-09-04030609.json",
+   "technique": "T1547.001",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "empire_powerdump_sam_access_2020-09-22042230.json",
+   "technique": "T1003.002",
+   "fold": 4,
+   "tool": "empire",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_psexec_dcerpc_tcp_svcctl_2020-09-20121608.json",
+   "technique": "T1569.002",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_psremoting_stager_2020-09-20170827.json",
+   "technique": "T1021.006",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "empire_schtasks_creation_execution_elevated_user_2020-09-21175806.json",
+   "technique": "T1053.005",
+   "fold": 0,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_schtasks_creation_standard_user_2020-09-21031526.json",
+   "technique": "T1053.005",
+   "fold": 4,
+   "tool": "empire",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_shell_net_local_users_2020-09-21192606.json",
+   "technique": "T1087.001",
+   "fold": 1,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "empire_shell_reg_dump_sam_2020-09-22042823.json",
+   "technique": "T1003.002",
+   "fold": 4,
+   "tool": "empire",
+   "n_train_files": 2,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_smbexec_dcerpc_smb_svcctl_2020-09-20025716.json",
+   "technique": "T1569.002",
+   "fold": 0,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_wdigest_downgrade_2019-05-18201922.json",
+   "technique": "T1003.001",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 4,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "empire_wmi_local_event_subscriptions_elevated_user_2020-09-04164306.json",
+   "technique": "T1546.003",
+   "fold": 2,
+   "tool": "empire",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "psh_lsass_memory_dump_comsvcs_2020-10-18T19500924.json",
+   "technique": "T1003.001",
+   "fold": 0,
+   "tool": "psh",
+   "n_train_files": 4,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "psh_mavinject_dll_notepad_2020-10-2121410529.json",
+   "technique": "T1055.001",
+   "fold": 4,
+   "tool": "psh",
+   "n_train_files": 1,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "psh_powershell_httplistener_2020-11-0204130683.json",
+   "technique": "T1071.001",
+   "fold": 3,
+   "tool": "psh",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "psh_python_webserver_2020-10-2900161507.json",
+   "technique": "T1071.001",
+   "fold": 4,
+   "tool": "psh",
+   "n_train_files": 1,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "rdp_interactive_taskmanager_lsass_dump_2020-09-22043748.json",
+   "technique": "T1003.001",
+   "fold": 3,
+   "tool": "rdp",
+   "n_train_files": 3,
+   "same_tool": false
+  },
+  {
+   "strategy": "b",
+   "file": "schtask_create_2020-12-1907003032.json",
+   "technique": "T1053.005",
+   "fold": 1,
+   "tool": "schtask",
+   "n_train_files": 3,
+   "same_tool": true
+  },
+  {
+   "strategy": "b",
+   "file": "schtask_modification_2020-12-1907505969.json",
+   "technique": "T1053.005",
+   "fold": 2,
+   "tool": "schtask",
+   "n_train_files": 3,
+   "same_tool": true
+  }
+ ],
+ "groups": {
+  "template-orig-12|a|logreg": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 14,
+     "mean": 0.2619
+    },
+    "2": {
+     "count": 4,
+     "mean": 0.3125
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.1667
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.5
+    }
+   },
+   "same_tool": {
+    "n": 19,
+    "mean": 0.29035087719298247
+   },
+   "cross_tool": {
+    "n": 10,
+    "mean": 0.22333333333333333
+   },
+   "same_minus_cross": 0.06701754385964914,
+   "permutation_p": 0.5621437856214379
+  },
+  "template-orig-12|a|rf": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 14,
+     "mean": 0.1421
+    },
+    "2": {
+     "count": 4,
+     "mean": 0.1875
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.1667
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.0
+    }
+   },
+   "same_tool": {
+    "n": 19,
+    "mean": 0.2108187134502924
+   },
+   "cross_tool": {
+    "n": 10,
+    "mean": 0.006666666666666666
+   },
+   "same_minus_cross": 0.20415204678362575,
+   "permutation_p": 0.007099290070992901
+  },
+  "template-orig-12|b|logreg": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 15,
+     "mean": 0.2531
+    },
+    "2": {
+     "count": 3,
+     "mean": 0.2
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.097
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.3333
+    }
+   },
+   "same_tool": {
+    "n": 17,
+    "mean": 0.2944550547491724
+   },
+   "cross_tool": {
+    "n": 12,
+    "mean": 0.09722222222222221
+   },
+   "same_minus_cross": 0.19723283252695017,
+   "permutation_p": 0.050094990500949906
+  },
+  "template-orig-12|b|rf": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 15,
+     "mean": 0.1686
+    },
+    "2": {
+     "count": 3,
+     "mean": 0.0667
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.0887
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.0
+    }
+   },
+   "same_tool": {
+    "n": 17,
+    "mean": 0.19570282658517954
+   },
+   "cross_tool": {
+    "n": 12,
+    "mean": 0.009259259259259259
+   },
+   "same_minus_cross": 0.18644356732592027,
+   "permutation_p": 0.013898610138986101
+  },
+  "template-refined_drop-12|a|logreg": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 14,
+     "mean": 0.1738
+    },
+    "2": {
+     "count": 4,
+     "mean": 0.1875
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.2917
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.0
+    }
+   },
+   "same_tool": {
+    "n": 19,
+    "mean": 0.22719298245614034
+   },
+   "cross_tool": {
+    "n": 10,
+    "mean": 0.12
+   },
+   "same_minus_cross": 0.10719298245614034,
+   "permutation_p": 0.30746925307469253
+  },
+  "template-refined_drop-12|a|rf": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 14,
+     "mean": 0.169
+    },
+    "2": {
+     "count": 4,
+     "mean": 0.1875
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.375
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.3333
+    }
+   },
+   "same_tool": {
+    "n": 19,
+    "mean": 0.24122807017543857
+   },
+   "cross_tool": {
+    "n": 10,
+    "mean": 0.2533333333333333
+   },
+   "same_minus_cross": -0.01210526315789473,
+   "permutation_p": 0.932906709329067
+  },
+  "template-refined_drop-12|b|logreg": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 15,
+     "mean": 0.1843
+    },
+    "2": {
+     "count": 3,
+     "mean": 0.1333
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.097
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.2778
+    }
+   },
+   "same_tool": {
+    "n": 17,
+    "mean": 0.20243188184364655
+   },
+   "cross_tool": {
+    "n": 12,
+    "mean": 0.1111111111111111
+   },
+   "same_minus_cross": 0.09132077073253544,
+   "permutation_p": 0.403959604039596
+  },
+  "template-refined_drop-12|b|rf": {
+   "by_n_train_files": {
+    "0": {
+     "count": 2,
+     "mean": 0.0
+    },
+    "1": {
+     "count": 15,
+     "mean": 0.1066
+    },
+    "2": {
+     "count": 3,
+     "mean": 0.1333
+    },
+    "3": {
+     "count": 8,
+     "mean": 0.172
+    },
+    "4": {
+     "count": 3,
+     "mean": 0.2778
+    }
+   },
+   "same_tool": {
+    "n": 17,
+    "mean": 0.15283295136236313
+   },
+   "cross_tool": {
+    "n": 12,
+    "mean": 0.13425925925925927
+   },
+   "same_minus_cross": 0.01857369210310386,
+   "permutation_p": 0.8458154184581542
+  }
+ }
+}

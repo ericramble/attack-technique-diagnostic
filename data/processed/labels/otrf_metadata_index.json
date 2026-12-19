@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "source_repo": "OTRF/Security-Datasets",
+  "source_path": "datasets/atomic/_metadata",
+  "queried_date": "2026-05-12",
+  "purpose": "OTRF metadata 對照索引 (路徑 D 階段 2);供階段 3 與研究判斷做交叉驗證",
+  "note": "本索引非 label_mapping.json 直接套用源,僅作對照;不一致時最終決策權在研究判斷 (路徑 D)",
+  "total_yaml_scanned": 100,
+  "matched_prefixes": 20,
+  "unmatched_prefixes_count": 5,
+  "matches": {
+    "empire_shell_net_localgroup_administrators": {
+      "yaml_id": "SDWIN-190319020147",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190319020147.yaml",
+      "yaml_title": "Empire Net Local Administrators Group",
+      "matched_zip_basename": "empire_shell_net_localgroup_administrators",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1069",
+          "sub_technique": "001",
+          "full_tid": "T1069.001",
+          "tactics": [
+            {
+              "id": "TA0007",
+              "name": "Discovery"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_shell_net_local_users": {
+      "yaml_id": "SDWIN-190319020729",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190319020729.yaml",
+      "yaml_title": "Empire Net Local Users",
+      "matched_zip_basename": "empire_shell_net_local_users",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1087",
+          "sub_technique": "001",
+          "full_tid": "T1087.001",
+          "tactics": [
+            {
+              "id": "TA0007",
+              "name": "Discovery"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_persistence_registry_modification_run_keys_standard_user": {
+      "yaml_id": "SDWIN-190319023812",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190319023812.yaml",
+      "yaml_title": "Empire Userland Registry Run Keys",
+      "matched_zip_basename": "empire_persistence_registry_modification_run_keys_standard_user",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1547",
+          "sub_technique": "001",
+          "full_tid": "T1547.001",
+          "tactics": [
+            {
+              "id": "TA0003",
+              "name": "Persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_schtasks_creation_standard_user": {
+      "yaml_id": "SDWIN-190319024742",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190319024742.yaml",
+      "yaml_title": "Empire Userland Scheduled Tasks",
+      "matched_zip_basename": "empire_schtasks_creation_standard_user",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1053",
+          "sub_technique": "005",
+          "full_tid": "T1053.005",
+          "tactics": [
+            {
+              "id": "TA0003",
+              "name": "Persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_launcher_vbs": {
+      "yaml_id": "SDWIN-190518182022",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518182022.yaml",
+      "yaml_title": "Empire VBS Execution",
+      "matched_zip_basename": "empire_launcher_vbs",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1059",
+          "sub_technique": "005",
+          "full_tid": "T1059.005",
+          "tactics": [
+            {
+              "id": "TA0002",
+              "name": "Execution"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_wmi_local_event_subscriptions_elevated_user": {
+      "yaml_id": "SDWIN-190518184306",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518184306.yaml",
+      "yaml_title": "Empire Elevated WMI Eventing",
+      "matched_zip_basename": "empire_wmi_local_event_subscriptions_elevated_user",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1546",
+          "sub_technique": "003",
+          "full_tid": "T1546.003",
+          "tactics": [
+            {
+              "id": "TA0003",
+              "name": "Persistence"
+            },
+            {
+              "id": "TA0004",
+              "name": "Privilege Escalation"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_psinject_PEinjection": {
+      "yaml_id": "SDWIN-190518200432",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518200432.yaml",
+      "yaml_title": "Empire PSInject",
+      "matched_zip_basename": "empire_psinject_PEinjection",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1055",
+          "sub_technique": "003",
+          "full_tid": "T1055.003",
+          "tactics": [
+            {
+              "id": "TA0004",
+              "name": "Privilege Escalation"
+            },
+            {
+              "id": "TA0005",
+              "name": "Defense Evasion"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_smbexec_dcerpc_smb_svcctl": {
+      "yaml_id": "SDWIN-190518210125",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518210125.yaml",
+      "yaml_title": "Empire Invoke SMBExec",
+      "matched_zip_basename": "empire_smbexec_dcerpc_smb_svcctl",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1021",
+          "sub_technique": "002",
+          "full_tid": "T1021.002",
+          "tactics": [
+            {
+              "id": "TA0008",
+              "name": "Lateral Movement"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_psexec_dcerpc_tcp_svcctl": {
+      "yaml_id": "SDWIN-190518210652",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518210652.yaml",
+      "yaml_title": "Empire Invoke PsExec",
+      "matched_zip_basename": "empire_psexec_dcerpc_tcp_svcctl",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1021",
+          "sub_technique": null,
+          "full_tid": "T1021",
+          "tactics": [
+            {
+              "id": "TA0002",
+              "name": "Execution"
+            },
+            {
+              "id": "TA0008",
+              "name": "Lateral Movement"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_psremoting_stager": {
+      "yaml_id": "SDWIN-190518211456",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518211456.yaml",
+      "yaml_title": "Empire Invoke PSRemoting",
+      "matched_zip_basename": "empire_psremoting_stager",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1021",
+          "sub_technique": "006",
+          "full_tid": "T1021.006",
+          "tactics": [
+            {
+              "id": "TA0002",
+              "name": "Execution"
+            },
+            {
+              "id": "TA0008",
+              "name": "Lateral Movement"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_dllinjection_LoadLibrary_CreateRemoteThread": {
+      "yaml_id": "SDWIN-190518221344",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518221344.yaml",
+      "yaml_title": "Empire Invoke DLLInjection",
+      "matched_zip_basename": "empire_dllinjection_LoadLibrary_CreateRemoteThread",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1055",
+          "sub_technique": "001",
+          "full_tid": "T1055.001",
+          "tactics": [
+            {
+              "id": "TA0004",
+              "name": "Privilege Escalation"
+            },
+            {
+              "id": "TA0005",
+              "name": "Defense Evasion"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_mimikatz_extract_keys": {
+      "yaml_id": "SDWIN-190518230752",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190518230752.yaml",
+      "yaml_title": "Empire Mimikatz Extract Kerberos Keys",
+      "matched_zip_basename": "empire_mimikatz_extract_keys",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1003",
+          "sub_technique": "004",
+          "full_tid": "T1003.004",
+          "tactics": [
+            {
+              "id": "TA0006",
+              "name": "Credential Access"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_mimikatz_sam_access": {
+      "yaml_id": "SDWIN-190625103712",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190625103712.yaml",
+      "yaml_title": "Empire Mimikatz SAM Extract Hashes",
+      "matched_zip_basename": "empire_mimikatz_sam_access",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1003",
+          "sub_technique": "002",
+          "full_tid": "T1003.002",
+          "tactics": [
+            {
+              "id": "TA0006",
+              "name": "Credential Access"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_shell_reg_dump_sam": {
+      "yaml_id": "SDWIN-190625133822",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-190625133822.yaml",
+      "yaml_title": "Empire Reg Dump SAM Hive",
+      "matched_zip_basename": "empire_shell_reg_dump_sam",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1003",
+          "sub_technique": "002",
+          "full_tid": "T1003.002",
+          "tactics": [
+            {
+              "id": "TA0006",
+              "name": "Credential Access"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_launcher_sct_regsvr32": {
+      "yaml_id": "SDWIN-200721232741",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-200721232741.yaml",
+      "yaml_title": "Empire Regsvr32 Execution",
+      "matched_zip_basename": "empire_launcher_sct_regsvr32",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1218",
+          "sub_technique": "010",
+          "full_tid": "T1218.010",
+          "tactics": [
+            {
+              "id": "TA0005",
+              "name": "Defense Evasion"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_persistence_registry_modification_run_keys_elevated_user": {
+      "yaml_id": "SDWIN-200722001847",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-200722001847.yaml",
+      "yaml_title": "Empire Elevated Registry Run Keys",
+      "matched_zip_basename": "empire_persistence_registry_modification_run_keys_elevated_user",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1547",
+          "sub_technique": "001",
+          "full_tid": "T1547.001",
+          "tactics": [
+            {
+              "id": "TA0003",
+              "name": "Persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_uac_shellapi_fodhelper": {
+      "yaml_id": "SDWIN-200904032946",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-200904032946.yaml",
+      "yaml_title": "Invoke BypassUAC FodHelper",
+      "matched_zip_basename": "empire_uac_shellapi_fodhelper",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1548",
+          "sub_technique": "002",
+          "full_tid": "T1548.002",
+          "tactics": [
+            {
+              "id": "TA0004",
+              "name": "Privilege Escalation"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod": {
+      "yaml_id": "SDWIN-200921001437",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-200921001437.yaml",
+      "yaml_title": "Empire Invoke WMI",
+      "matched_zip_basename": "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1047",
+          "sub_technique": null,
+          "full_tid": "T1047",
+          "tactics": [
+            {
+              "id": "TA0002",
+              "name": "Execution"
+            },
+            {
+              "id": "TA0008",
+              "name": "Lateral Movement"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_schtasks_creation_execution_elevated_user": {
+      "yaml_id": "SDWIN-200921175806",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-200921175806.yaml",
+      "yaml_title": "Empire Elevated Scheduled Tasks",
+      "matched_zip_basename": "empire_schtasks_creation_execution_elevated_user",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1053",
+          "sub_technique": "005",
+          "full_tid": "T1053.005",
+          "tactics": [
+            {
+              "id": "TA0003",
+              "name": "Persistence"
+            }
+          ]
+        }
+      ]
+    },
+    "empire_powerdump_sam_access": {
+      "yaml_id": "SDWIN-200922042230",
+      "yaml_url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/_metadata/SDWIN-200922042230.yaml",
+      "yaml_title": "Empire Powerdump Extract Hashes",
+      "matched_zip_basename": "empire_powerdump_sam_access",
+      "otrf_attack_mappings": [
+        {
+          "technique": "T1003",
+          "sub_technique": "002",
+          "full_tid": "T1003.002",
+          "tactics": [
+            {
+              "id": "TA0006",
+              "name": "Credential Access"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "unmatched": [
+    "empire_enable_rdp",
+    "empire_invoke_runas",
+    "empire_mimikatz_opth",
+    "empire_scm_dll_hijack_ikeext",
+    "empire_wdigest_downgrade"
+  ]
+}

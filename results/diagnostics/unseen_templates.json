@@ -1,0 +1,794 @@
+{
+ "rules": {
+  "mixed_alnum_string": "(?<![a-z0-9<])(?=[a-z0-9]*[a-z])(?=[a-z0-9]*[0-9])[a-z0-9]{6,}(?![a-z0-9>])",
+  "dotted_version": "\\b\\d+\\.\\d+(\\.\\d+)+\\b",
+  "date_or_time": "\\b(19|20)\\d{2}[-_/]?\\d{2}[-_/]?\\d{2}\\b|\\b\\d{1,2}:\\d{2}(:\\d{2})?\\b",
+  "random_file_name": "[\\\\/][a-z0-9_-]{8,}\\.(?:tmp|ps1|psm1|bat|exe|dll|log|txt|etl|dat)\\b"
+ },
+ "strategies": {
+  "a": {
+   "test_tokens": 146874,
+   "unseen_tokens": 20217,
+   "unseen_share": 0.13764859675640345,
+   "distinct_unseen": 6170,
+   "auto_class_share_all_unseen": {
+    "other": 0.8792600286887273,
+    "residual_identifier": 0.12073997131127269
+   },
+   "top50": [
+    {
+     "token": "S12|compattelrunner.exe||registry\\a\\<guid>\\root",
+     "count": 1258,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|compattelrunner.exe||registry\\a\\<guid>\\root",
+     "count": 633,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S11|svchost.exe|other|tmp",
+     "count": 279,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\drivers\\driverdatabase\\driverpackages",
+     "count": 270,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|wevtutil.exe||hklm\\system\\currentcontrolset\\control",
+     "count": 238,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S11|provtool.exe|system32|tmp",
+     "count": 227,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\software\\microsoft\\windows nt",
+     "count": 195,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|wevtutil.exe||hklm\\software\\microsoft\\windows",
+     "count": 165,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|compattelrunner.exe||hklm\\software\\microsoft\\windows nt",
+     "count": 148,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|provtool.exe||hklm\\software\\microsoft\\provisioning",
+     "count": 145,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|svchost.exe||hklm\\software\\microsoft\\windowsupdate",
+     "count": 143,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|msmpeng.exe|createkey|hku\\<sid>\\software\\policies",
+     "count": 136,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|svchost.exe||hklm\\software\\microsoft\\windowsupdate",
+     "count": 128,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\drivers\\driverdatabase\\driverinffiles",
+     "count": 116,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|searchui.exe|createkey|hku\\<sid>\\<id> settings\\software",
+     "count": 111,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|wevtutil.exe||hklm\\software\\microsoft\\windows",
+     "count": 108,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S11|provtool.exe|system32|",
+     "count": 102,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S12|taskhostw.exe|createkey|hklm\\software\\microsoft\\windows",
+     "count": 86,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S23|runtimebroker.exe|appdata|",
+     "count": 83,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\software\\microsoft\\wbem",
+     "count": 80,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|updatenotificationmgr.exe||hklm\\software\\microsoft\\unp",
+     "count": 78,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|svchost.exe|createkey|hklm\\drivers\\driverdatabase\\driverpackages",
+     "count": 76,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|taskhostw.exe|setvalue|hklm\\software\\microsoft\\windows",
+     "count": 76,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|updatenotificationmgr.exe||hklm\\software\\microsoft\\unp",
+     "count": 72,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|spoolsv.exe|createkey|hklm\\drivers\\driverdatabase\\driverpackages",
+     "count": 70,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|lsass.exe||hklm\\software\\microsoft\\systemcertificates",
+     "count": 70,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|smss.exe||hklm\\software\\wow6432node\\microsoft",
+     "count": 70,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S13|smss.exe||hklm\\software\\wow6432node\\microsoft",
+     "count": 70,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S12|consent.exe|createkey|hku\\<sid>\\software\\microsoft",
+     "count": 70,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|powershell.exe|info|hku\\<sid>\\software\\microsoft",
+     "count": 67,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|consent.exe|createkey|hklm\\software",
+     "count": 64,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|powershell.exe|info|hklm\\software\\microsoft\\systemcertificates",
+     "count": 63,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|speechruntime.exe|createkey|hku\\<sid>\\software\\microsoft",
+     "count": 62,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|wsmprovhost.exe|info|hku\\<sid>\\software\\microsoft",
+     "count": 60,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|wsmprovhost.exe|info|hklm\\software\\microsoft\\systemcertificates",
+     "count": 58,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|svchost.exe|createkey|hklm\\drivers\\driverdatabase\\driverinffiles",
+     "count": 57,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|spoolsv.exe||hklm\\drivers\\driverdatabase\\driverpackages",
+     "count": 56,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|lsass.exe||hklm\\software\\microsoft\\enterprisecertificates",
+     "count": 55,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|powershell.exe|info|hklm\\software\\microsoft\\enterprisecertificates",
+     "count": 55,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S7|wermgr.exe|policymanager.dll",
+     "count": 54,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|consent.exe|createkey|hklm\\software\\microsoft",
+     "count": 52,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S11|ngen.exe|windows|dat",
+     "count": 50,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|wsmprovhost.exe|info|hklm\\software\\microsoft\\enterprisecertificates",
+     "count": 50,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|wsmprovhost.exe||hku\\<sid>\\software\\microsoft",
+     "count": 48,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|wsmprovhost.exe||hklm\\software\\microsoft\\systemcertificates",
+     "count": 48,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|searchindexer.exe||hklm\\software\\microsoft\\windows search",
+     "count": 46,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S2|provtool.exe|system32|",
+     "count": 45,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S12|lsass.exe||hklm\\software\\policies\\microsoft",
+     "count": 45,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S7|ngen.exe|ntdll.dll",
+     "count": 44,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\software\\microsoft\\systemcertificates",
+     "count": 44,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    }
+   ],
+   "top50_auto_class_share": {
+    "residual_identifier": 0.07998755057578587,
+    "other": 0.9200124494242141
+   }
+  },
+  "b": {
+   "test_tokens": 369810,
+   "unseen_tokens": 50956,
+   "unseen_share": 0.1377896757794543,
+   "distinct_unseen": 8405,
+   "auto_class_share_all_unseen": {
+    "other": 0.6534068608211006,
+    "residual_identifier": 0.34659313917889945
+   },
+   "top50": [
+    {
+     "token": "S10|powershell.exe|svchost.exe|0x40",
+     "count": 2525,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "4658|w3wp.exe||",
+     "count": 2332,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|waappagent.exe|svchost.exe|0x1400",
+     "count": 1565,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|antimalwareconfig.exe|svchost.exe|0x1400",
+     "count": 1545,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|powershell.exe|lsass.exe|0x40",
+     "count": 1477,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||registry\\a\\<guid>\\root",
+     "count": 1258,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "4656|w3wp.exe|key|hklm\\software\\microsoft\\.netframework",
+     "count": 1162,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|compattelrunner.exe||registry\\a\\<guid>\\root",
+     "count": 633,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|wsmprovhost.exe|svchost.exe|0x1410",
+     "count": 632,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "4658|ngen.exe||",
+     "count": 526,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|wevtutil.exe|setvalue|hklm\\system\\currentcontrolset\\control",
+     "count": 504,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|rundll32.exe|w3wp.exe|0x1400",
+     "count": 496,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|rundll32.exe|msexchangemailboxassistants.exe|0x1400",
+     "count": 412,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|inetinfo.exe|w3wp.exe|0x101400",
+     "count": 392,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S13|wevtutil.exe|setvalue|hklm\\software\\microsoft\\windows",
+     "count": 366,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "4658|mscorsvw.exe||",
+     "count": 318,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|sdxhelper.exe|explorer.exe|0x40",
+     "count": 315,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "3|microsoft-exchange-activemonitoring",
+     "count": 293,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S11|svchost.exe|other|tmp",
+     "count": 279,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\drivers\\driverdatabase\\driverpackages",
+     "count": 270,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|wmiprvse.exe|svchost.exe|0x1000",
+     "count": 267,
+     "n_files": 2,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|rundll32.exe|edgetransport.exe|0x1400",
+     "count": 248,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "4656|ngen.exe|key|hklm\\software\\microsoft\\.netframework",
+     "count": 238,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|wevtutil.exe||hklm\\system\\currentcontrolset\\control",
+     "count": 238,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|wsmprovhost.exe|svchost.exe|0x101400",
+     "count": 237,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S11|provtool.exe|system32|tmp",
+     "count": 227,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|taskmgr.exe|svchost.exe|0x1000",
+     "count": 213,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|powershell.exe|winlogon.exe|0x40",
+     "count": 208,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S2|windowsazureguestagent.exe|wintemp|dll",
+     "count": 206,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|compattelrunner.exe||hklm\\software\\microsoft\\windows nt",
+     "count": 195,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|svchost.exe|deletekey|hklm\\system\\currentcontrolset\\control",
+     "count": 183,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|svchost.exe|calc.exe|0x1000",
+     "count": 180,
+     "n_files": 2,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S23|windowsazureguestagent.exe|wintemp|dll",
+     "count": 175,
+     "n_files": 2,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|svchost.exe|calc.exe|0x1040",
+     "count": 174,
+     "n_files": 2,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "4|microsoft-exchange-activemonitoring",
+     "count": 167,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S13|wevtutil.exe||hklm\\software\\microsoft\\windows",
+     "count": 165,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|rundll32.exe|svchost.exe|0x1400",
+     "count": 152,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S13|compattelrunner.exe||hklm\\software\\microsoft\\windows nt",
+     "count": 148,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|provtool.exe||hklm\\software\\microsoft\\provisioning",
+     "count": 145,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|svchost.exe||hklm\\software\\microsoft\\windowsupdate",
+     "count": 143,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S12|smss.exe|createkey|hklm\\software\\wow6432node\\microsoft",
+     "count": 143,
+     "n_files": 2,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S13|smss.exe|setvalue|hklm\\software\\wow6432node\\microsoft",
+     "count": 143,
+     "n_files": 2,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|antimalwareconfig.exe|svchost.exe|0x1000",
+     "count": 141,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|waappagent.exe|svchost.exe|0x1000",
+     "count": 141,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S12|msmpeng.exe|createkey|hku\\<sid>\\software\\policies",
+     "count": 136,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "4656|mscorsvw.exe|key|hklm\\software\\microsoft\\.netframework",
+     "count": 135,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|lsass.exe|esentutl.exe|0x1000",
+     "count": 132,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S10|lsass.exe|ntdsutil.exe|0x1000",
+     "count": 130,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    },
+    {
+     "token": "S13|svchost.exe||hklm\\software\\microsoft\\windowsupdate",
+     "count": 128,
+     "n_files": 1,
+     "rules": [],
+     "auto_class": "other"
+    },
+    {
+     "token": "S10|rundll32.exe|msexchangedelivery.exe|0x1400",
+     "count": 124,
+     "n_files": 1,
+     "rules": [
+      "mixed_alnum_string"
+     ],
+     "auto_class": "residual_identifier"
+    }
+   ],
+   "top50_auto_class_share": {
+    "residual_identifier": 0.34101586738764295,
+    "other": 0.6589841326123571
+   }
+  }
+ }
+}

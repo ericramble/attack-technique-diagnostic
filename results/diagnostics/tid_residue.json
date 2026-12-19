@@ -1,0 +1,45 @@
+{
+ "pattern": "(?i)(?<![0-9a-z])t[0-9]{4}(\\.[0-9]{3})?(?![0-9])",
+ "results": [
+  {
+   "feature": "eid",
+   "strategy": "a",
+   "n_sequences": 2055,
+   "n_with_tid": 0,
+   "n_label_exact": 0,
+   "n_label_same_parent": 0,
+   "by_label": {},
+   "examples": []
+  },
+  {
+   "feature": "eid",
+   "strategy": "b",
+   "n_sequences": 3201,
+   "n_with_tid": 0,
+   "n_label_exact": 0,
+   "n_label_same_parent": 0,
+   "by_label": {},
+   "examples": []
+  },
+  {
+   "feature": "template",
+   "strategy": "a",
+   "n_sequences": 2055,
+   "n_with_tid": 0,
+   "n_label_exact": 0,
+   "n_label_same_parent": 0,
+   "by_label": {},
+   "examples": []
+  },
+  {
+   "feature": "template",
+   "strategy": "b",
+   "n_sequences": 3201,
+   "n_with_tid": 0,
+   "n_label_exact": 0,
+   "n_label_same_parent": 0,
+   "by_label": {},
+   "examples": []
+  }
+ ]
+}

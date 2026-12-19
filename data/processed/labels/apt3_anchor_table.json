@@ -1,0 +1,1396 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "description": "APT3 Empire playbook step -> event-stream anchor features for cross-granularity alignment (Paper 2 Phase 2). Built from apt3_mordor_playbook.xlsx commands + empire_apt3 event-stream probe. Feature = specific command substring near-uniquely pointing to the step; generic exe names avoided.",
+    "source_event_file": "data/interim/apt3_empire/empire_apt3_2019-05-14223117.json",
+    "attack_window_start": "2019-05-14T22:31:00.000Z",
+    "command_bearing_eids": [
+      1,
+      4103,
+      4104,
+      4688,
+      800,
+      5145
+    ],
+    "stats": {
+      "total_steps": 61,
+      "anchorable_command": 34,
+      "none_no_command": 21,
+      "unmatchable": 6,
+      "command_but_zero_match": [],
+      "ambiguous_flagged": [
+        "11.A.1",
+        "12.G.1",
+        "13.B.1",
+        "16.D.1",
+        "16.H.1",
+        "16.K.1",
+        "17.C.1",
+        "19.A.",
+        "19.D.1",
+        "19.D.2"
+      ],
+      "validation_spearman_rho": 0.9792
+    }
+  },
+  "anchor_table": {
+    "11.A.1": {
+      "step": "11.A.1",
+      "phase": "Initial Access",
+      "tids_v15_1": [
+        "T1059.005"
+      ],
+      "in_vocab_tids": [
+        "T1059.005"
+      ],
+      "anchor_features": [
+        "autoupdate.vbs"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "wscript 執行 autoupdate.vbs (C2 implant);檔名被 16.E/F/G/I/K 重用,以首次執行 (~22:32) 錨定初始 vbs stager"
+    },
+    "11.B.1": {
+      "step": "11.B.1",
+      "phase": "Initial Access",
+      "tids_v15_1": [
+        "T1071",
+        "T1571",
+        "T1573.002"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "uselistener http C2 設定;Empire 伺服器端,受害端無對應命令事件"
+    },
+    "12.A.1": {
+      "step": "12.A.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1016"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "route print"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.A.2": {
+      "step": "12.A.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1016"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "ipconfig /all"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.B.1": {
+      "step": "12.B.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1033"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "whoami /all /fo list"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.C.1": {
+      "step": "12.C.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1057"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "qprocess"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.D.1": {
+      "step": "12.D.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1007"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net start"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.E.1": {
+      "step": "12.E.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1059.001"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.1": {
+      "step": "12.E.1.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1033"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.2": {
+      "step": "12.E.1.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1069"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.3": {
+      "step": "12.E.1.3",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1201"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.4.1": {
+      "step": "12.E.1.4.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1083"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.4.2": {
+      "step": "12.E.1.4.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1083"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.5": {
+      "step": "12.E.1.5",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1115"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.6.1": {
+      "step": "12.E.1.6.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1082"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.6.2": {
+      "step": "12.E.1.6.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1082"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.7": {
+      "step": "12.E.1.7",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1012"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.8": {
+      "step": "12.E.1.8",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1007"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.9.1": {
+      "step": "12.E.1.9.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1135"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.9.2": {
+      "step": "12.E.1.9.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1135"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.10.1": {
+      "step": "12.E.1.10.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1518.001"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.10.2": {
+      "step": "12.E.1.10.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1518.001"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.11": {
+      "step": "12.E.1.11",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1016"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.E.1.12": {
+      "step": "12.E.1.12",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1049"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "winenum 模組內部群發 discovery;無獨立命令字串,依父窗 (12.D.1~12.F.1, ~22:36-22:43) 整段歸屬"
+    },
+    "12.F.1": {
+      "step": "12.F.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1069"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net group \"domain admins\" /domain"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.F.2": {
+      "step": "12.F.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1069"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net localgroup \"administrators\""
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "12.G.1": {
+      "step": "12.G.1",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1087"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net user"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "\"net user\" 為 12.G.2 \"net user /domain\" 之子串;以首次匹配 (無 /domain 情境) 錨定"
+    },
+    "12.G.2": {
+      "step": "12.G.2",
+      "phase": "Initial Discovery",
+      "tids_v15_1": [
+        "T1087"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net user /domain"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "13.A.1": {
+      "step": "13.A.1",
+      "phase": "Discovery for Lateral Movement",
+      "tids_v15_1": [
+        "T1018"
+      ],
+      "in_vocab_tids": [
+        "T1018"
+      ],
+      "anchor_features": [
+        "net group \"domain computers\" /domain"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "13.B.1": {
+      "step": "13.B.1",
+      "phase": "Discovery for Lateral Movement",
+      "tids_v15_1": [
+        "T1049"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net use"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "\"net use\" 亦見於 16.B/C/D;以 discovery 段首次匹配錨定"
+    },
+    "13.B.2": {
+      "step": "13.B.2",
+      "phase": "Discovery for Lateral Movement",
+      "tids_v15_1": [
+        "T1049"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "netstat -ano"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": ""
+    },
+    "13.C.1": {
+      "step": "13.C.1",
+      "phase": "Discovery for Lateral Movement",
+      "tids_v15_1": [
+        "T1012"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "enablelua"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "reg query ... Policies\\System /v EnableLUA"
+    },
+    "14.A.1": {
+      "step": "14.A.1",
+      "phase": "Privilege Escalation",
+      "tids_v15_1": [
+        "T1071",
+        "T1105",
+        "T1134",
+        "T1548.002",
+        "T1571"
+      ],
+      "in_vocab_tids": [
+        "T1548.002"
+      ],
+      "anchor_features": [
+        "update.ps1",
+        "bypassuac_tokenmanipulation"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "privesc bypassuac stager update.ps1 (14.A.1 專屬)"
+    },
+    "14.B.1": {
+      "step": "14.B.1",
+      "phase": "Privilege Escalation",
+      "tids_v15_1": [
+        "T1548.002"
+      ],
+      "in_vocab_tids": [
+        "T1548.002"
+      ],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "privesc/ask UAC 提示;無命令字串。同 TID T1548.002 已由 14.A.1 錨定"
+    },
+    "15.A.1": {
+      "step": "15.A.1",
+      "phase": "Credential Access",
+      "tids_v15_1": [
+        "T1010",
+        "T1056"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "collection/keylogger 模組;in-memory,無命令字串"
+    },
+    "15.B.1": {
+      "step": "15.B.1",
+      "phase": "Credential Access",
+      "tids_v15_1": [
+        "T1552.001"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "it_tasks.txt"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline",
+        "EID5145.share"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "get-content \\\\HFDC01\\IT\\it_tasks.txt;落 PS4103/800 pipeline + EID5145 share access (懸案追查補回)"
+    },
+    "16.A.1": {
+      "step": "16.A.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1021.002",
+        "T1110"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "unmatchable",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": true,
+      "notes": "share_spraying.ps1 spray;特徵 share_spraying/spray 事件流 0 命中。假說:噴灑目標 ACCT001/IT001 之遙測不在本 capture (僅 HR001+HFDC01),且 in-memory 腳本未落 scriptblock log"
+    },
+    "16.B.1": {
+      "step": "16.B.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1021.002",
+        "T1078"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "admin$ /user:shire\\pgustavo"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "net use \\\\HFDC01\\ADMIN$ 掛載"
+    },
+    "16.C.1": {
+      "step": "16.C.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1070.005"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "net use /delete"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "net use /delete \\\\HFDC01\\ADMIN$"
+    },
+    "16.D.1": {
+      "step": "16.D.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1021.002",
+        "T1078"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "unmatchable",
+      "match_field_hint": [],
+      "ambiguous": true,
+      "unmatchable": true,
+      "notes": "net use \\\\HFDC01\\C$ \"password\" /user:shire\\pgustavo;playbook 內 \"password\" 為佔位符,其 C$ 簽章與 16.G.1 (COPY 至 C$) 重疊,無法區辨出獨立掛載事件"
+    },
+    "16.E.1": {
+      "step": "16.E.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1105"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "unmatchable",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": true,
+      "notes": "Empire upload 端非受害行程,autoupdate.vbs 特徵與 11.A.1 撞 tie,降級以保 11.A.1(T1059.005,技術層交集)"
+    },
+    "16.F.1": {
+      "step": "16.F.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1059"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "unmatchable",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": true,
+      "notes": "Invoke-RunAs in-memory 執行 cmd.exe /c autoupdate.vbs;特徵 invoke-runas 事件流 0 命中,只剩 generic cmd.exe+autoupdate.vbs 可見,無特定錨"
+    },
+    "16.G.1": {
+      "step": "16.G.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1105"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "move-item c:\\windows\\system32\\autoupdate.vbs"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "move-item system32\\autoupdate.vbs 至 HFDC01 C$ Flash Player 路徑 (~23:01)"
+    },
+    "16.H.1": {
+      "step": "16.H.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1007"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "\\\\hfdc01 query"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "sc.exe \\\\HFDC01 query (無服務名);與其他 sc.exe 呼叫近似"
+    },
+    "16.I.1": {
+      "step": "16.I.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1543.003"
+      ],
+      "in_vocab_tids": [
+        "T1543.003"
+      ],
+      "anchor_features": [
+        "create adobeupdater"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "sc.exe create AdobeUpdater binPath=... (高特定)"
+    },
+    "16.J.1": {
+      "step": "16.J.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1007"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "qc adobeupdater"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "sc.exe qc AdobeUpdater"
+    },
+    "16.K.1": {
+      "step": "16.K.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1083"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "unmatchable",
+      "match_field_hint": [],
+      "ambiguous": true,
+      "unmatchable": true,
+      "notes": "type autoupdate.vbs;playbook 路徑含 \"usrname\" 佔位符,實際 type 與其他 autoupdate.vbs 存取無法區辨"
+    },
+    "16.L.1": {
+      "step": "16.L.1",
+      "phase": "Lateral Movemet",
+      "tids_v15_1": [
+        "T1569.002"
+      ],
+      "in_vocab_tids": [
+        "T1569.002"
+      ],
+      "anchor_features": [
+        "start adobeupdater"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "sc.exe start AdobeUpdater (高特定)"
+    },
+    "17.A.1": {
+      "step": "17.A.1",
+      "phase": "Persistence",
+      "tids_v15_1": [
+        "T1007"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "currentcontrolset\\control\\terminal server"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "reg query Terminal Server;PS4103/4104 內命令 (懸案追回);注意 EID4656/4663 有 22:31 前背景雜訊,須限攻擊窗+命令 EID"
+    },
+    "17.B.1": {
+      "step": "17.B.1",
+      "phase": "Persistence",
+      "tids_v15_1": [
+        "T1222"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "takeown"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "takeown /F magnify.exe;窗+命令EID 已排除 4703/4672 權限噪音,首匹配落 ~23:19"
+    },
+    "17.B.2": {
+      "step": "17.B.2",
+      "phase": "Persistence",
+      "tids_v15_1": [
+        "T1222"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "magnify.exe /grant system:f"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "icacls magnify /grant SYSTEM:F"
+    },
+    "17.C.1": {
+      "step": "17.C.1",
+      "phase": "Persistence",
+      "tids_v15_1": [
+        "T1546.008"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "magnify.exe"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "host_filter": "HFDC01",
+      "notes": "copy cmd.exe->magnify.exe;copy 為 cmd 內建無獨立行程,以 magnify.exe on HFDC01 概略錨定 (與 17.B.1/2 同窗 ~23:19)"
+    },
+    "18.A.1": {
+      "step": "18.A.1",
+      "phase": "Collection",
+      "tids_v15_1": [
+        "T1083"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "get-childitem -path \\\\hfdc01\\it",
+        "get-childitem"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "get-childitem \\\\HFDC01\\IT\\;PS4103 (懸案追回);限攻擊窗避開 05-12 背景"
+    },
+    "18.B.1": {
+      "step": "18.B.1",
+      "phase": "Collection",
+      "tids_v15_1": [
+        "T1074"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "recipe.txt"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline",
+        "EID5145.share"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "Copy-Item recipe.txt -> Recycle.Bin (懸案追回,~23:32)"
+    },
+    "19.A.": {
+      "step": "19.A.",
+      "phase": "Exfiltration",
+      "tids_v15_1": [
+        "T1105"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "recycler.exe"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "upload recycler.exe;檔名亦見 19.B/D,以首次出現 (~23:34) 錨定"
+    },
+    "19.B.1": {
+      "step": "19.B.1",
+      "phase": "Exfiltration",
+      "tids_v15_1": [
+        "T1560.001"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "a -t7z"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "recycler.exe a -t7z old.7z (7-Zip archive via renamed util)"
+    },
+    "19.C.1": {
+      "step": "19.C.1",
+      "phase": "Exfiltration",
+      "tids_v15_1": [
+        "T1048"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "-s:ftp.txt"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "ftp.exe -v -s:ftp.txt exfil"
+    },
+    "19.D.1": {
+      "step": "19.D.1",
+      "phase": "Exfiltration",
+      "tids_v15_1": [
+        "T1070.004"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "old.7z"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "del old.7z;old.7z 亦見 19.B.1 create,首匹配可能落 create (~23:34)"
+    },
+    "19.D.2": {
+      "step": "19.D.2",
+      "phase": "Exfiltration",
+      "tids_v15_1": [
+        "T1070.004"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [
+        "del c:\\windows\\recycler.exe",
+        "recycler.exe"
+      ],
+      "anchor_type": "command",
+      "match_field_hint": [
+        "EID1.CommandLine",
+        "PS4103.pipeline",
+        "PS4104.ScriptBlockText",
+        "PS800.pipeline"
+      ],
+      "ambiguous": true,
+      "unmatchable": false,
+      "notes": "del recycler.exe;recycler.exe 亦見 19.A upload"
+    },
+    "20.A.1": {
+      "step": "20.A.1",
+      "phase": "Execution of Persistence",
+      "tids_v15_1": [
+        "T1546.008"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "none",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": false,
+      "notes": "手動 RDP 連線至 DC + 按 f5 觸發 magnify sticky-key;無命令字串,如需可用 EID4624 logontype=10 至 HFDC01 錨定"
+    },
+    "20.B.1": {
+      "step": "20.B.1",
+      "phase": "Execution of Persistence",
+      "tids_v15_1": [
+        "T1033"
+      ],
+      "in_vocab_tids": [],
+      "anchor_features": [],
+      "anchor_type": "unmatchable",
+      "match_field_hint": [],
+      "ambiguous": false,
+      "unmatchable": true,
+      "notes": "whoami /all 於 HFDC01(src=HFDC01);事件流僅見 HR001 之 whoami /all(=12.B.1),DC 端此命令未捕獲"
+    }
+  },
+  "validation_scan": {
+    "11.A.1": {
+      "match_count": 38,
+      "first_ts": "2019-05-14T22:32:22.116Z"
+    },
+    "11.B.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.A.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:34:11.286Z"
+    },
+    "12.A.2": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:34:52.598Z"
+    },
+    "12.B.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:35:34.020Z"
+    },
+    "12.C.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T22:36:15.064Z"
+    },
+    "12.D.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:36:56.755Z"
+    },
+    "12.E.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.2": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.3": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.4.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.4.2": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.5": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.6.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.6.2": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.7": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.8": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.9.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.9.2": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.10.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.10.2": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.11": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.E.1.12": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "12.F.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:43:10.380Z"
+    },
+    "12.F.2": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:44:11.974Z"
+    },
+    "12.G.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T22:45:18.708Z"
+    },
+    "12.G.2": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:46:15.239Z"
+    },
+    "13.A.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:47:16.786Z"
+    },
+    "13.B.1": {
+      "match_count": 96,
+      "first_ts": "2019-05-14T22:45:18.708Z"
+    },
+    "13.B.2": {
+      "match_count": 3,
+      "first_ts": "2019-05-14T22:42:05.583Z"
+    },
+    "13.C.1": {
+      "match_count": 6,
+      "first_ts": "2019-05-14T22:49:56.102Z"
+    },
+    "14.A.1": {
+      "match_count": 3,
+      "first_ts": "2019-05-14T22:51:21.228Z"
+    },
+    "14.B.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "15.A.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "15.B.1": {
+      "match_count": 8,
+      "first_ts": "2019-05-14T22:53:10.280Z"
+    },
+    "16.A.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "16.B.1": {
+      "match_count": 34,
+      "first_ts": "2019-05-14T22:54:12.992Z"
+    },
+    "16.C.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T22:57:08.820Z"
+    },
+    "16.D.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "16.E.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "16.F.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "16.G.1": {
+      "match_count": 3,
+      "first_ts": "2019-05-14T23:01:56.068Z"
+    },
+    "16.H.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T23:12:24.450Z"
+    },
+    "16.I.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T23:13:31.280Z"
+    },
+    "16.J.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T23:14:27.560Z"
+    },
+    "16.K.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "16.L.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T23:16:09.819Z"
+    },
+    "17.A.1": {
+      "match_count": 1,
+      "first_ts": "2019-05-14T23:17:50.638Z"
+    },
+    "17.B.1": {
+      "match_count": 2,
+      "first_ts": "2019-05-14T23:19:02.188Z"
+    },
+    "17.B.2": {
+      "match_count": 1,
+      "first_ts": "2019-05-14T23:21:30.097Z"
+    },
+    "17.C.1": {
+      "match_count": 10,
+      "first_ts": "2019-05-14T23:19:02.202Z"
+    },
+    "18.A.1": {
+      "match_count": 8,
+      "first_ts": "2019-05-14T23:04:19.458Z"
+    },
+    "18.B.1": {
+      "match_count": 11,
+      "first_ts": "2019-05-14T23:32:11.431Z"
+    },
+    "19.A.": {
+      "match_count": 10,
+      "first_ts": "2019-05-14T23:34:30.634Z"
+    },
+    "19.B.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T23:35:37.055Z"
+    },
+    "19.C.1": {
+      "match_count": 4,
+      "first_ts": "2019-05-14T23:37:55.903Z"
+    },
+    "19.D.1": {
+      "match_count": 12,
+      "first_ts": "2019-05-14T23:35:37.055Z"
+    },
+    "19.D.2": {
+      "match_count": 10,
+      "first_ts": "2019-05-14T23:34:30.634Z"
+    },
+    "20.A.1": {
+      "match_count": 0,
+      "first_ts": null
+    },
+    "20.B.1": {
+      "match_count": 0,
+      "first_ts": null
+    }
+  }
+}

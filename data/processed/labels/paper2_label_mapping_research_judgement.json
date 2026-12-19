@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "stage": "1 (research judgement before OTRF cross-check)",
+  "verified_date": "2026-05-12",
+  "purpose": "Phase 1.3 B4-α 階段 1 研究判斷凍結快照,作為階段 3 對照驗證的可審查基礎 (規則 2)",
+  "note": "本檔非 B4-α 最終產物;最終產物為 label_mapping.json 擴充版 (61 entries),於 B4-α 收尾整合。本檔為中間 artifact,凍結階段 1 純研究判斷結果 (claude.ai 端已 spot-check 25/25 TID 正確)",
+  "total_entries": 25,
+  "confidence_distribution": {
+    "high": 18,
+    "medium": 7,
+    "low": 0
+  },
+  "batch_metadata": {
+    "batch_1_winlogbeat_6x_preECS": {
+      "count": 5,
+      "high": 3,
+      "medium": 2,
+      "prefixes": [
+        "empire_enable_rdp",
+        "empire_invoke_runas",
+        "empire_mimikatz_opth",
+        "empire_scm_dll_hijack_ikeext",
+        "empire_wdigest_downgrade"
+      ]
+    },
+    "batch_2_NXLog_first_10": {
+      "count": 10,
+      "high": 9,
+      "medium": 1,
+      "note": "Entry empire_launcher_sct_regsvr32 confidence 在 spot-check 後從 high 降級至 medium 對齊 batch 1 enable_rdp 多技術組合張力標準"
+    },
+    "batch_3_NXLog_last_10": {
+      "count": 10,
+      "high": 6,
+      "medium": 4
+    }
+  },
+  "entries": {
+    "empire_enable_rdp": {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "tactic": "Lateral Movement",
+      "confidence": "medium",
+      "reasoning": "Empire enable_rdp 模組修改 registry (HKLM\\System\\CurrentControlSet\\Control\\Terminal Server\\fDenyTSConnections=0) + firewall rule 啟用 RDP listener。MITRE T1021.001 procedure 直接點名『APT3 enables the Remote Desktop Protocol for persistence』,覆蓋本情境。confidence=medium:事件層同時含 T1112 Modify Registry 與 T1562.004 Modify System Firewall,但本檔語意目的為 enable RDP for lateral movement,選 T1021.001 為主標籤對齊論文 1『標目標技術』風格 (cf. cmd_netsh_fw_mod_open_ports → T1562.004 標目的而非 T1112)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1021/001/"
+    },
+    "empire_invoke_runas": {
+      "technique_id": "T1134.002",
+      "technique_name": "Access Token Manipulation: Create Process with Token",
+      "tactic": "Privilege Escalation",
+      "confidence": "high",
+      "reasoning": "MITRE T1134.002 procedure example 直接點名『Empire can use Invoke-RunAs to make tokens』,Empire invoke_runas 模組即 MITRE 官方文檔指認的 procedure 實作。技術描述亦列 runas 命令:『Processes can be created with the token and resulting security context of another user using features such as CreateProcessWithTokenW and runas』。Tactic 取 Privilege Escalation (runas 典型場景以 admin 憑證執行提權);亦可附 Defense Evasion 但論文 1 schema 為 single tactic,擇主要。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1134/002/"
+    },
+    "empire_mimikatz_opth": {
+      "technique_id": "T1550.002",
+      "technique_name": "Use Alternate Authentication Material: Pass the Hash",
+      "tactic": "Lateral Movement",
+      "confidence": "high",
+      "reasoning": "MITRE T1550.002 描述明確包含 overpass-the-hash:『Adversaries may also use stolen password hashes to \"overpass the hash.\" Similar to PtH, this involves using a password hash to authenticate as a user but also uses the password hash to create a valid Kerberos ticket』。Empire mimikatz/opth 模組 = mimikatz sekurlsa::pth 的 Empire 包裝,procedure 同頁列出 Mimikatz 與 Empire 兩工具均可實作 PtH/OPtH。檔名 opth = overpass-the-hash 縮寫,術語對齊 MITRE 描述,confidence high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1550/002/"
+    },
+    "empire_scm_dll_hijack_ikeext": {
+      "technique_id": "T1574.001",
+      "technique_name": "Hijack Execution Flow: DLL",
+      "tactic": "Persistence",
+      "confidence": "high",
+      "reasoning": "IKEEXT 服務 (IKE and AuthIP IPsec Keying Modules) 為經典 phantom DLL hijacking 目標:Windows 預設啟用該服務,但 wlbsctrl.dll 不存在於 system32,attacker 置同名 DLL 讓服務開機 LocalSystem context 載入。MITRE T1574.001 procedure 直接覆蓋:『AppleJeus has also used DLL search order hijacking via the IKEEXT service, running with LocalSystem privileges, to load the TAXHAUL DLL for persistence』,且 procedure 列出『Empire contains modules that can discover and exploit various DLL hijacking opportunities』。注意 v15.1 中 T1574.001 (正式名稱『Hijack Execution Flow: DLL』) 涵蓋 search order hijacking 與 phantom DLL hijacking 兩種 DLL hijacking 機制 (IKEEXT/wlbsctrl.dll 屬後者);T1574.002 DLL Side-Loading 在 v15.1 仍為獨立 sub-technique,本檔不適用。Tactic 取 Persistence (IKEEXT 開機自啟,DLL 在 boot/service start 時載入)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1574/001/"
+    },
+    "empire_wdigest_downgrade": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": "medium",
+      "reasoning": "Empire wdigest_downgrade 模組修改 HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\WDigest\\UseLogonCredential = 1,強制 lsass.exe 以明文 (而非僅 hash) 暫存 credential。MITRE T1003.001 mitigation 段落明確點名此 registry key 為 LSASS Memory 攻擊的 enabling step;procedure 列『Empire contains an implementation of Mimikatz to gather credentials from memory』。confidence=medium:本檔事件層僅 registry mod (亦可標 T1112 Modify Registry,事件精確);但對齊論文 1『標目標技術』風格 (cf. cmd_psexec_lsa_secrets_dump → T1003.004 而非 T1112) 標 T1003.001。子技術粒度有風險,因 v15.1 無專屬『WDigest downgrade』sub-technique。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1003/001/"
+    },
+    "empire_dllinjection_LoadLibrary_CreateRemoteThread": {
+      "technique_id": "T1055.001",
+      "technique_name": "Process Injection: Dynamic-link Library Injection",
+      "tactic": "Privilege Escalation",
+      "confidence": "high",
+      "reasoning": "檔名直接揭露技術鏈:LoadLibrary + CreateRemoteThread = 經典 DLL injection。MITRE T1055.001 描述完全對齊:『The write can be performed with native Windows API calls such as VirtualAllocEx and WriteProcessMemory, then invoked with CreateRemoteThread (which calls the LoadLibrary API responsible for loading the DLL)』。Empire 雖未直接列入 T1055.001 procedure 例子,但 PowerSploit Invoke-DllInjection (Empire 內含) 即此技術 PowerShell 包裝。Tactic 取 Privilege Escalation (注入 elevated process 提權場景);亦含 Defense Evasion 但 single tactic 擇主要。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1055/001/"
+    },
+    "empire_launcher_sct_regsvr32": {
+      "technique_id": "T1218.010",
+      "technique_name": "System Binary Proxy Execution: Regsvr32",
+      "tactic": "Defense Evasion",
+      "confidence": "medium",
+      "reasoning": "檔名 sct + regsvr32 = 經典 Squiblydoo (regsvr32 載入 COM scriptlet bypass AppLocker)。MITRE T1218.010 描述明確:『This variation of the technique is often referred to as a \"Squiblydoo\"』,且 procedure 含『RogueRobin uses regsvr32.exe to run a .sct file for execution』同模式。Empire launcher_sct_regsvr32 模組產生 .sct payload + regsvr32 /s /n /u /i:URL launcher,直接對齊 T1218.010。多技術組合考量:.sct 內含 PowerShell 觸發後續 T1059.001,但 launcher 階段的 signed binary proxy 為核心識別行為,選 T1218.010 對齊論文 1『標目標技術』風格 (cf. cmd_mshta_javascript_getobject_sct → T1218.005 相同模式)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1218/010/"
+    },
+    "empire_launcher_vbs": {
+      "technique_id": "T1059.005",
+      "technique_name": "Command and Scripting Interpreter: Visual Basic",
+      "tactic": "Execution",
+      "confidence": "high",
+      "reasoning": "Empire launcher_vbs 模組產生 stage 0 .vbs file,執行時透過 wscript.exe 或 cscript.exe 解譯 VBScript code 啟動 Empire stager。MITRE T1059.005 描述:『VBScript is a default scripting language on Windows hosts...Adversaries may use VB payloads to execute malicious commands』,procedure 含『Gamaredon Group executing VBScript files using wscript.exe』同樣模式。Tactic 取 Execution (T1059 系列固定 Execution tactic)。confidence=high,因 .vbs 副檔名 + VBScript launcher 在 ATT&CK 中映射明確。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1059/005/"
+    },
+    "empire_mimikatz_extract_keys": {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "Credential Access",
+      "confidence": "high",
+      "reasoning": "Empire mimikatz/extract_keys 模組呼叫 PowerSploit Invoke-Mimikatz 執行 sekurlsa::ekeys,從 LSASS process memory 提取 Kerberos encryption keys (RC4/AES) 用於後續 ticket forging。MITRE T1003.001 涵蓋 LSASS memory 中所有 credential material 提取 (含 NTLM hash、明文密碼、Kerberos keys 等),Mimikatz 為主要 procedure 例子 (批次 1 fetch 確認 Empire 亦在 procedure)。Tactic 取 Credential Access (extraction 階段);後續使用 keys 偽造 ticket 才屬 T1558.x (Steal/Forge Kerberos Tickets),本檔僅做 extraction,不做 forging,T1003.001 為主標籤。對齊論文 1 cmd_lsass_memory_dumpert_syscalls → T1003.001 風格。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1003/001/"
+    },
+    "empire_mimikatz_sam_access": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access",
+      "confidence": "high",
+      "reasoning": "Empire mimikatz/sam_access 模組執行 mimikatz lsadump::sam,從 registry SAM hive (HKLM\\SAM) 提取 local user NTLM hash。MITRE T1003.002 描述明確:『Adversaries may attempt to extract credential material from the Security Account Manager (SAM) database either through in-memory techniques or through the Windows Registry』,Mimikatz 為主要 procedure 例子。檔名 sam_access 直接對齊 SAM 子技術。confidence=high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1003/002/"
+    },
+    "empire_persistence_registry_modification_run_keys_elevated_user": {
+      "technique_id": "T1547.001",
+      "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "tactic": "Persistence",
+      "confidence": "high",
+      "reasoning": "Empire persistence/registry/run 模組 elevated user 變體寫入 HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (需 admin 權限),系統啟動時為所有使用者執行 payload。MITRE T1547.001 procedure 直接點名 Empire:『Empire can modify the registry run keys HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run and HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Run for persistence』,完整對齊本檔 (HKLM hive)。Tactic 取 Persistence (T1547 主要 tactic;亦含 Privilege Escalation 但 single tactic 擇主要,本檔重點是 persistence)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1547/001/"
+    },
+    "empire_persistence_registry_modification_run_keys_standard_user": {
+      "technique_id": "T1547.001",
+      "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "tactic": "Persistence",
+      "confidence": "high",
+      "reasoning": "Empire persistence/registry/run 模組 standard user 變體寫入 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run (無需 admin),目前使用者登入時執行 payload。MITRE T1547.001 procedure 點名 Empire 涵蓋 HKCU 與 HKLM 兩 hive (引用同 elevated_user entry)。與 elevated_user 變體 TID 完全相同,差異僅在執行 context (privilege level) 與 hive 選擇,ATT&CK sub-technique 粒度不細分 HKCU vs HKLM。confidence=high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1547/001/"
+    },
+    "empire_powerdump_sam_access": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access",
+      "confidence": "high",
+      "reasoning": "Empire powerdump 模組為 PowerSploit Invoke-PowerDump 包裝,從 SAM database (HKLM\\SAM 結合 SYSTEM key 解密) 提取 local user NTLM hash。技術目標與 mimikatz_sam_access 相同,僅工具實作不同 (Mimikatz C 程式 vs PowerSploit PowerShell)。MITRE T1003.002 涵蓋 SAM database 提取的所有實作。confidence=high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1003/002/"
+    },
+    "empire_psexec_dcerpc_tcp_svcctl": {
+      "technique_id": "T1569.002",
+      "technique_name": "System Services: Service Execution",
+      "tactic": "Execution",
+      "confidence": "high",
+      "reasoning": "Empire 模組透過 svcctl (Service Control Manager) RPC interface 在遠端建立 Windows service 執行 payload,DCE/RPC over TCP transport。MITRE T1569.002 描述:『PsExec can also be used to execute commands or payloads via a temporary Windows service created through the service control manager API』,Empire 亦在 procedure 列為使用 PsExec 模式執行的工具。檔名 dcerpc_tcp_svcctl 揭露 transport (TCP DCE/RPC) 與 RPC interface (svcctl),技術核心仍為 service control manager service execution → T1569.002。lateral movement 觀點亦可考量 T1021.002 SMB/Admin Shares,但本檔 transport 為 TCP DCE/RPC 而非 SMB pipe,T1569.002 (專注 service execution 機制) 比 T1021.002 (專注 SMB/admin shares lateral movement) 更精確。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1569/002/"
+    },
+    "empire_psinject_PEinjection": {
+      "technique_id": "T1055.002",
+      "technique_name": "Process Injection: Portable Executable Injection",
+      "tactic": "Privilege Escalation",
+      "confidence": "high",
+      "reasoning": "Empire psinject 模組支援多種 process injection 模式,PEinjection 變體將完整 PE file (而非僅 DLL) 注入到 target process memory address space,然後透過 new thread 執行。MITRE T1055.002 描述完全對齊:『PE injection is commonly performed by copying code (perhaps without a file on disk) into the virtual address space of the target process before invoking it via a new thread』,『The write can be performed with native Windows API calls such as VirtualAllocEx and WriteProcessMemory, then invoked with CreateRemoteThread』。檔名 PEinjection 直接命名子技術。與 dllinjection entry 區分:dllinjection 注入 DLL (LoadLibrary + path),本 entry 注入完整 PE binary (in-memory loader)。Tactic 取 Privilege Escalation;亦含 Defense Evasion 但 single tactic 擇主要。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1055/002/"
+    },
+    "empire_psremoting_stager": {
+      "technique_id": "T1021.006",
+      "technique_name": "Remote Services: Windows Remote Management",
+      "tactic": "Lateral Movement",
+      "confidence": "medium",
+      "reasoning": "Empire psremoting/stager 模組透過 WinRM (PowerShell Remoting) 在遠端 host 投遞並執行 stage 0 stager。MITRE T1021.006 描述:『WinRM is the name of both a Windows service and a protocol that allows a user to interact with a remote system (e.g., run an executable, modify the Registry, modify services)』,procedure 含『APT29 used WinRM via PowerShell to execute commands and payloads』與『SILENTTRINITY can move laterally to these targets via WinRM』。多技術組合考量:transport 為 WinRM (T1021.006 lateral movement) + payload 為 PowerShell stager (T1059.001 execution),選 T1021.006 對齊 mechanism-focused 風格 (cf. psexec_dcerpc_tcp_svcctl → T1569.002),confidence=medium 反映多技術張力。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1021/006/"
+    },
+    "empire_schtasks_creation_execution_elevated_user": {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": "high",
+      "reasoning": "Empire schtasks 模組 elevated 變體執行 schtasks /create /ru SYSTEM 建立並執行高權限 scheduled task,可同時用於 persistence 與 privilege escalation。MITRE T1053.005 描述:『The schtasks utility can be run directly on the command line, or the Task Scheduler can be opened through the GUI』,且 procedure 直接點名『Empire has modules to interact with the Windows task scheduler』。Tactic 取 Persistence (T1053.005 主要 tactic;亦含 Execution + Privilege Escalation 但 single tactic 擇 persistence — 本檔強調 task creation 持久化角度)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1053/005/"
+    },
+    "empire_schtasks_creation_standard_user": {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "Persistence",
+      "confidence": "high",
+      "reasoning": "Empire schtasks 模組 standard user 變體建立 user-context scheduled task (無需 admin,亦無 SYSTEM 權限)。MITRE T1053.005 同 elevated_user 引用,sub-technique 不細分 elevated vs standard execution context。與 elevated_user 變體 TID 完全相同,差異僅在 /ru 參數與 access right。confidence=high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1053/005/"
+    },
+    "empire_shell_net_local_users": {
+      "technique_id": "T1087.001",
+      "technique_name": "Account Discovery: Local Account",
+      "tactic": "Discovery",
+      "confidence": "high",
+      "reasoning": "Empire shell 模組執行 net user 列出 local user accounts。MITRE T1087.001 描述:『Commands such as net user and net localgroup of the Net utility...can list local users and groups』,且 procedure 直接點名 Empire:『Empire can acquire local and domain user account information』。檔名 net_local_users 直接對齊 net user 命令與 Local Account sub-technique。confidence=high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1087/001/"
+    },
+    "empire_shell_net_localgroup_administrators": {
+      "technique_id": "T1069.001",
+      "technique_name": "Permission Groups Discovery: Local Groups",
+      "tactic": "Discovery",
+      "confidence": "medium",
+      "reasoning": "Empire shell 模組執行 net localgroup administrators 列出本機 Administrators 群組成員。MITRE T1069.001 描述:『Commands such as net localgroup of the Net utility』,procedure 多次點名:『admin@338 actors used the following command...to list local groups: net localgroup administrator』與『Turla has used net localgroup and net localgroup Administrators』。多技術組合考量:net localgroup administrators 同時揭露 (a) Administrators group 存在 (T1069.001 Local Groups) 與 (b) admin user 帳號 (T1087.001 Local Account 描述亦涵蓋此命令『net user and net localgroup...can list local users and groups』),選 T1069.001 因檔名「localgroup」明確指 group focus 而非 user focus。confidence=medium 反映 T1069.001 vs T1087.001 雙映射張力。與 net_local_users (T1087.001) 區分:#4 純 user listing (net user),本 entry 是 group listing 副產物含 user (net localgroup)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1069/001/"
+    },
+    "empire_shell_reg_dump_sam": {
+      "technique_id": "T1003.002",
+      "technique_name": "OS Credential Dumping: Security Account Manager",
+      "tactic": "Credential Access",
+      "confidence": "high",
+      "reasoning": "Empire shell 模組執行 reg.exe save HKLM\\SAM 等指令備份 SAM hive 檔案,後續離線解析提取 local user NTLM hash。MITRE T1003.002 涵蓋 SAM database 提取的所有實作 (cf. mimikatz_sam_access、powerdump_sam_access 同 TID),sub-technique 不細分提取工具 (mimikatz / PowerDump / reg save)。檔名 reg_dump_sam 直接對齊 reg save 命令 + SAM 子技術。confidence=high。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1003/002/"
+    },
+    "empire_smbexec_dcerpc_smb_svcctl": {
+      "technique_id": "T1569.002",
+      "technique_name": "System Services: Service Execution",
+      "tactic": "Execution",
+      "confidence": "medium",
+      "reasoning": "Empire smbexec 模組透過 SMB pipe 上的 DCE/RPC svcctl interface 在遠端建立 Windows service 執行 payload (Impacket smbexec.py 模式)。技術機制與 psexec_dcerpc_tcp_svcctl 相同 — svcctl service control manager service execution → T1569.002,差異僅在 transport (SMB pipe \\\\PIPE\\\\svcctl vs TCP DCE/RPC port)。多技術組合考量:transport 為 SMB pipe 強烈映射 T1021.002 SMB/Windows Admin Shares (lateral movement);機制為 svcctl service execution 映射 T1569.002 (execution)。對齊 psexec_dcerpc_tcp_svcctl「mechanism-focused」一致性風格,選 T1569.002。confidence=medium 反映 T1569.002 vs T1021.002 雙映射張力 — 本檔比 psexec entry 張力更強,因 SMB transport 直接命中 T1021.002 描述核心。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1569/002/"
+    },
+    "empire_uac_shellapi_fodhelper": {
+      "technique_id": "T1548.002",
+      "technique_name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+      "tactic": "Privilege Escalation",
+      "confidence": "high",
+      "reasoning": "Empire uac/shellapi/fodhelper 模組利用 fodhelper.exe (Windows Optional Features Helper) 自動 elevate 特性,結合 HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command registry hijack 達到 UAC bypass。MITRE T1548.002 直接點名所有關鍵元素:『Earth Lusca has used the Fodhelper UAC bypass technique to gain elevated privileges』、『Raspberry Robin will use the legitimate Windows utility fodhelper.exe to run processes at elevated privileges without requiring a User Account Control prompt』、『Empire includes various modules to attempt to bypass UAC for escalation of privileges』,且描述含 ms-settings registry key 路徑。confidence=high (檔名所有元素 — fodhelper / shellapi / uac — 均在 MITRE 頁面直接點名)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1548/002/"
+    },
+    "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod": {
+      "technique_id": "T1047",
+      "technique_name": "Windows Management Instrumentation",
+      "tactic": "Execution",
+      "confidence": "medium",
+      "reasoning": "Empire wmi 模組透過 DCE/RPC 呼叫 IWbemServices::ExecMethod COM interface,在 remote host 執行 Win32_Process::Create 建立 process。MITRE T1047 涵蓋 WMI 所有遠端執行模式,procedure 含『Empire ... can use WMI to deliver a payload to a remote host』與『Sibot used the Win32_Process class to execute a malicious DLL』。多技術組合考量:檔名 IWbemServices + COM interface 細節暗示亦涉及 T1559.001 Inter-Process Communication: COM,但 T1559.001 主要描述 local COM execution (CreateInstance / IDispatch / IClassFactory),不適用 remote WMI 場景;T1047 為 remote WMI execution 主標籤。confidence=medium 反映 T1047 (WMI 主技術) vs T1559.001 (COM 細節層) 雙映射張力。注意 T1047 為主技術 (無 sub-technique)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1047/"
+    },
+    "empire_wmi_local_event_subscriptions_elevated_user": {
+      "technique_id": "T1546.003",
+      "technique_name": "Event Triggered Execution: Windows Management Instrumentation Event Subscription",
+      "tactic": "Persistence",
+      "confidence": "high",
+      "reasoning": "Empire wmi/persistence 模組 elevated user 變體建立 WMI Event Subscription 三元組 (__EventFilter + __EventConsumer + __FilterToConsumerBinding),由系統事件 (e.g., login、定時、process creation) 觸發 payload 執行,達到無檔案 (fileless) persistence。MITRE T1546.003 描述:『WMI can be used to install event filters, providers, consumers, and bindings that execute code when a defined event occurs』,detection 直接點名所有 WMI namespace 物件:『Monitor for creation of WMI EventFilter, EventConsumer, and FilterToConsumerBinding objects through WMI or MOF file execution』。Tactic 取 Persistence (T1546.003 主要 tactic;亦含 Privilege Escalation 但本檔重點是 persistence)。confidence=high (檔名 event_subscriptions 直接對齊 sub-technique 名稱)。",
+      "verified_date": "2026-05-12",
+      "source_url": "https://attack.mitre.org/techniques/T1546/003/"
+    }
+  }
+}

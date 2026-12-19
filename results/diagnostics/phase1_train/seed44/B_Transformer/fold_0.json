@@ -1,0 +1,17 @@
+{
+ "scenario": "B_Transformer",
+ "seed": 44,
+ "fold": 0,
+ "epoch": 80,
+ "n_train": 2452,
+ "n_classes_present": 37,
+ "loss_weighted": 1.8006762266159058,
+ "loss_unweighted": 2.4044952392578125,
+ "top1": 0.28792822185970635,
+ "top3": 0.5522022838499184,
+ "macro_f1_present": 0.319711253489394,
+ "macro_f1_evaluable12": 0.2640322168896979,
+ "n_evaluable_present": 12,
+ "device": "cpu",
+ "runtime_s": 5.963200569152832
+}

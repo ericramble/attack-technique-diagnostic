@@ -1,0 +1,1147 @@
+{
+  "schema_version": "1.0",
+  "mitre_attack_version": "v15.1",
+  "created_date": "2026-05-15",
+  "description": "APT3 Empire playbook step-to-technique mapping. 71 step-TID pairs across 61 unique step IDs, derived from apt3_mordor_playbook.xlsx Sheet1. Used as Paper 2 cross-granularity test set labels (independent of label_mapping.json which is for atomic training pool).",
+  "provenance": {
+    "source_file": "data/raw/apt3_metadata/apt3_mordor_playbook.xlsx (Sheet1, 71 rows)",
+    "tid_v15_1_mapping": "via B3 pre_sub_mapper (data/processed/labels/pre_sub_to_v15_mapping.json)",
+    "per_step_resolutions": "4 pairs (T1064×2, T1002×1, T1032×1) manually resolved based on Empire Commands content (Phase 1.3 Step 1.3.18)"
+  },
+  "step_labels": {
+    "11.A.1": {
+      "phase": "Initial Access",
+      "tactics": [
+        "Defense Evasion",
+        "Execution"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1064",
+          "tid_v15_1": "T1059.005",
+          "technique_name": "Command and Scripting Interpreter: Visual Basic",
+          "per_step_resolved": true,
+          "resolution_reason": "Empire launcher_vbs module + .vbs file extension"
+        }
+      ],
+      "row_indices_in_playbook": [
+        2
+      ]
+    },
+    "11.B.1": {
+      "phase": "Initial Access",
+      "tactics": [
+        "Command and Control"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1043",
+          "tid_v15_1": "T1571",
+          "technique_name": "Non-Standard Port",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1071",
+          "tid_v15_1": "T1071",
+          "technique_name": "Application Layer Protocol",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1032",
+          "tid_v15_1": "T1573.002",
+          "technique_name": "Encrypted Channel: Asymmetric Cryptography",
+          "per_step_resolved": true,
+          "resolution_reason": "HTTPS listener via SSL/TLS; MITRE classifies TLS as Asymmetric Cryptography (per T1573.002 official description)"
+        }
+      ],
+      "row_indices_in_playbook": [
+        3,
+        4,
+        5
+      ]
+    },
+    "12.A.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1016",
+          "tid_v15_1": "T1016",
+          "technique_name": "System Network Configuration Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        6
+      ]
+    },
+    "12.A.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1016",
+          "tid_v15_1": "T1016",
+          "technique_name": "System Network Configuration Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        7
+      ]
+    },
+    "12.B.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1033",
+          "tid_v15_1": "T1033",
+          "technique_name": "System Owner/User Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        8
+      ]
+    },
+    "12.C.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1057",
+          "tid_v15_1": "T1057",
+          "technique_name": "Process Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        9
+      ]
+    },
+    "12.D.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1007",
+          "tid_v15_1": "T1007",
+          "technique_name": "System Service Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        10
+      ]
+    },
+    "12.E.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Defense Evasion",
+        "Execution"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1064",
+          "tid_v15_1": "T1059.001",
+          "technique_name": "Command and Scripting Interpreter: PowerShell",
+          "per_step_resolved": true,
+          "resolution_reason": "Empire winenum module runs on PowerShell agent"
+        }
+      ],
+      "row_indices_in_playbook": [
+        11
+      ]
+    },
+    "12.E.1.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1033",
+          "tid_v15_1": "T1033",
+          "technique_name": "System Owner/User Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        12
+      ]
+    },
+    "12.E.1.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1069",
+          "tid_v15_1": "T1069",
+          "technique_name": "Permission Groups Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        13
+      ]
+    },
+    "12.E.1.3": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1201",
+          "tid_v15_1": "T1201",
+          "technique_name": "Password Policy Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        14
+      ]
+    },
+    "12.E.1.4.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1083",
+          "tid_v15_1": "T1083",
+          "technique_name": "File and Directory Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        15
+      ]
+    },
+    "12.E.1.4.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1083",
+          "tid_v15_1": "T1083",
+          "technique_name": "File and Directory Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        16
+      ]
+    },
+    "12.E.1.5": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1115",
+          "tid_v15_1": "T1115",
+          "technique_name": "Clipboard Data",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        17
+      ]
+    },
+    "12.E.1.6.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1082",
+          "tid_v15_1": "T1082",
+          "technique_name": "System Information Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        18
+      ]
+    },
+    "12.E.1.6.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1082",
+          "tid_v15_1": "T1082",
+          "technique_name": "System Information Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        19
+      ]
+    },
+    "12.E.1.7": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1012",
+          "tid_v15_1": "T1012",
+          "technique_name": "Query Registry",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        20
+      ]
+    },
+    "12.E.1.8": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1007",
+          "tid_v15_1": "T1007",
+          "technique_name": "System Service Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        21
+      ]
+    },
+    "12.E.1.9.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1135",
+          "tid_v15_1": "T1135",
+          "technique_name": "Network Share Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        22
+      ]
+    },
+    "12.E.1.9.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1135",
+          "tid_v15_1": "T1135",
+          "technique_name": "Network Share Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        23
+      ]
+    },
+    "12.E.1.10.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1063",
+          "tid_v15_1": "T1518.001",
+          "technique_name": "Software Discovery: Security Software Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        24
+      ]
+    },
+    "12.E.1.10.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1063",
+          "tid_v15_1": "T1518.001",
+          "technique_name": "Software Discovery: Security Software Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        25
+      ]
+    },
+    "12.E.1.11": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1016",
+          "tid_v15_1": "T1016",
+          "technique_name": "System Network Configuration Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        26
+      ]
+    },
+    "12.E.1.12": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1049",
+          "tid_v15_1": "T1049",
+          "technique_name": "System Network Connections Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        27
+      ]
+    },
+    "12.F.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1069",
+          "tid_v15_1": "T1069",
+          "technique_name": "Permission Groups Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        28
+      ]
+    },
+    "12.F.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1069",
+          "tid_v15_1": "T1069",
+          "technique_name": "Permission Groups Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        29
+      ]
+    },
+    "12.G.1": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1087",
+          "tid_v15_1": "T1087",
+          "technique_name": "Account Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        30
+      ]
+    },
+    "12.G.2": {
+      "phase": "Initial Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1087",
+          "tid_v15_1": "T1087",
+          "technique_name": "Account Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        31
+      ]
+    },
+    "13.A.1": {
+      "phase": "Discovery for Lateral Movement",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1018",
+          "tid_v15_1": "T1018",
+          "technique_name": "Remote System Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        32
+      ]
+    },
+    "13.B.1": {
+      "phase": "Discovery for Lateral Movement",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1049",
+          "tid_v15_1": "T1049",
+          "technique_name": "System Network Connections Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        33
+      ]
+    },
+    "13.B.2": {
+      "phase": "Discovery for Lateral Movement",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1049",
+          "tid_v15_1": "T1049",
+          "technique_name": "System Network Connections Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        34
+      ]
+    },
+    "13.C.1": {
+      "phase": "Discovery for Lateral Movement",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1012",
+          "tid_v15_1": "T1012",
+          "technique_name": "Query Registry",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        35
+      ]
+    },
+    "14.A.1": {
+      "phase": "Privilege Escalation",
+      "tactics": [
+        "Privilege Escalation",
+        "Command And Control",
+        "Lateral Movement",
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1088",
+          "tid_v15_1": "T1548.002",
+          "technique_name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1105",
+          "tid_v15_1": "T1105",
+          "technique_name": "Ingress Tool Transfer",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1071",
+          "tid_v15_1": "T1071",
+          "technique_name": "Application Layer Protocol",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1043",
+          "tid_v15_1": "T1571",
+          "technique_name": "Non-Standard Port",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1134",
+          "tid_v15_1": "T1134",
+          "technique_name": "Access Token Manipulation",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    "14.B.1": {
+      "phase": "Privilege Escalation",
+      "tactics": [
+        "Privilege Escalation"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1088",
+          "tid_v15_1": "T1548.002",
+          "technique_name": "Abuse Elevation Control Mechanism: Bypass User Account Control",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        41
+      ]
+    },
+    "15.A.1": {
+      "phase": "Credential Access",
+      "tactics": [
+        "Discovery",
+        "Collection",
+        "Credential Access"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1010",
+          "tid_v15_1": "T1010",
+          "technique_name": "Application Window Discovery",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1056",
+          "tid_v15_1": "T1056",
+          "technique_name": "Input Capture",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        42,
+        43
+      ]
+    },
+    "15.B.1": {
+      "phase": "Credential Access",
+      "tactics": [
+        "Credential Access"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1081",
+          "tid_v15_1": "T1552.001",
+          "technique_name": "Unsecured Credentials: Credentials In Files",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        44
+      ]
+    },
+    "16.A.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Credential Access"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1110",
+          "tid_v15_1": "T1110",
+          "technique_name": "Brute Force",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1077",
+          "tid_v15_1": "T1021.002",
+          "technique_name": "Remote Services: SMB/Windows Admin Shares",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        45,
+        46
+      ]
+    },
+    "16.B.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Lateral Movement"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1078",
+          "tid_v15_1": "T1078",
+          "technique_name": "Valid Accounts",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1077",
+          "tid_v15_1": "T1021.002",
+          "technique_name": "Remote Services: SMB/Windows Admin Shares",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        47,
+        48
+      ]
+    },
+    "16.C.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1126",
+          "tid_v15_1": "T1070.005",
+          "technique_name": "Indicator Removal: Network Share Connection Removal",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        49
+      ]
+    },
+    "16.D.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Lateral Movement"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1078",
+          "tid_v15_1": "T1078",
+          "technique_name": "Valid Accounts",
+          "per_step_resolved": false
+        },
+        {
+          "tid_pre_sub": "T1077",
+          "tid_v15_1": "T1021.002",
+          "technique_name": "Remote Services: SMB/Windows Admin Shares",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        50,
+        51
+      ]
+    },
+    "16.E.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Command and Control Lateral Movement"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1105",
+          "tid_v15_1": "T1105",
+          "technique_name": "Ingress Tool Transfer",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        52
+      ]
+    },
+    "16.F.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Execution"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1059",
+          "tid_v15_1": "T1059",
+          "technique_name": "Command and Scripting Interpreter",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        53
+      ]
+    },
+    "16.G.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Command and Control Lateral Movement"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1105",
+          "tid_v15_1": "T1105",
+          "technique_name": "Ingress Tool Transfer",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        54
+      ]
+    },
+    "16.H.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1007",
+          "tid_v15_1": "T1007",
+          "technique_name": "System Service Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        55
+      ]
+    },
+    "16.I.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Privilege Escalation",
+        "Persistence"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1050",
+          "tid_v15_1": "T1543.003",
+          "technique_name": "Create or Modify System Process: Windows Service",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        56
+      ]
+    },
+    "16.J.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1007",
+          "tid_v15_1": "T1007",
+          "technique_name": "System Service Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        57
+      ]
+    },
+    "16.K.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1083",
+          "tid_v15_1": "T1083",
+          "technique_name": "File and Directory Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        58
+      ]
+    },
+    "16.L.1": {
+      "phase": "Lateral Movemet",
+      "tactics": [
+        "Execution"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1035",
+          "tid_v15_1": "T1569.002",
+          "technique_name": "System Services: Service Execution",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        59
+      ]
+    },
+    "17.A.1": {
+      "phase": "Persistence",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1007",
+          "tid_v15_1": "T1007",
+          "technique_name": "System Service Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        60
+      ]
+    },
+    "17.B.1": {
+      "phase": "Persistence",
+      "tactics": [
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1222",
+          "tid_v15_1": "T1222",
+          "technique_name": "File and Directory Permissions Modification",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        61
+      ]
+    },
+    "17.B.2": {
+      "phase": "Persistence",
+      "tactics": [
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1222",
+          "tid_v15_1": "T1222",
+          "technique_name": "File and Directory Permissions Modification",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        62
+      ]
+    },
+    "17.C.1": {
+      "phase": "Persistence",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1015",
+          "tid_v15_1": "T1546.008",
+          "technique_name": "Event Triggered Execution: Accessibility Features",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        63
+      ]
+    },
+    "18.A.1": {
+      "phase": "Collection",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1083",
+          "tid_v15_1": "T1083",
+          "technique_name": "File and Directory Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        64
+      ]
+    },
+    "18.B.1": {
+      "phase": "Collection",
+      "tactics": [
+        "Collection"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1074",
+          "tid_v15_1": "T1074",
+          "technique_name": "Data Staged",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        65
+      ]
+    },
+    "19.A.": {
+      "phase": "Exfiltration",
+      "tactics": [
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1105",
+          "tid_v15_1": "T1105",
+          "technique_name": "Ingress Tool Transfer",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        66
+      ]
+    },
+    "19.B.1": {
+      "phase": "Exfiltration",
+      "tactics": [
+        "Exfiltration"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1002",
+          "tid_v15_1": "T1560.001",
+          "technique_name": "Archive Collected Data: Archive via Utility",
+          "per_step_resolved": true,
+          "resolution_reason": "recycler.exe a -t7z is renamed 7-Zip CLI"
+        }
+      ],
+      "row_indices_in_playbook": [
+        67
+      ]
+    },
+    "19.C.1": {
+      "phase": "Exfiltration",
+      "tactics": [
+        "Exfiltration"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1048",
+          "tid_v15_1": "T1048",
+          "technique_name": "Exfiltration Over Alternative Protocol",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        68
+      ]
+    },
+    "19.D.1": {
+      "phase": "Exfiltration",
+      "tactics": [
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1107",
+          "tid_v15_1": "T1070.004",
+          "technique_name": "Indicator Removal: File Deletion",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        69
+      ]
+    },
+    "19.D.2": {
+      "phase": "Exfiltration",
+      "tactics": [
+        "Defense Evasion"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1107",
+          "tid_v15_1": "T1070.004",
+          "technique_name": "Indicator Removal: File Deletion",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        70
+      ]
+    },
+    "20.A.1": {
+      "phase": "Execution of Persistence",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1015",
+          "tid_v15_1": "T1546.008",
+          "technique_name": "Event Triggered Execution: Accessibility Features",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        71
+      ]
+    },
+    "20.B.1": {
+      "phase": "Execution of Persistence",
+      "tactics": [
+        "Discovery"
+      ],
+      "mappings": [
+        {
+          "tid_pre_sub": "T1033",
+          "tid_v15_1": "T1033",
+          "technique_name": "System Owner/User Discovery",
+          "per_step_resolved": false
+        }
+      ],
+      "row_indices_in_playbook": [
+        72
+      ]
+    }
+  },
+  "metadata": {
+    "total_unique_steps": 61,
+    "total_step_tid_pairs": 71,
+    "per_step_resolutions": 4,
+    "unique_v15_tids": 39,
+    "unique_tactics": 12,
+    "deprecation_status_breakdown": {
+      "deprecated_to_parent": 4,
+      "deprecated_to_leaf": 2,
+      "unchanged": 50,
+      "deprecated_to_subtechnique": 15
+    }
+  }
+}

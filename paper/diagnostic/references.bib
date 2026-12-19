@@ -1,0 +1,291 @@
+% References of the diagnostic-study manuscript.
+% Literature entries follow docs/literature_audit_table_draft.md (rows A1-C8), whose
+% bibliographic details were checked by the authors on the full text or abstract page.
+% Methodological references were added while drafting; their metadata were checked against
+% Crossref on 2026-12-19; Holm 1979 (no Crossref DOI) on its JSTOR page on 2026-12-19. The authors must still
+% open every cited reference before submission (GenAI declaration; paper/diagnostic/README.md).
+
+% ---------------------------------------------------------------- corpus, framework, own releases
+@misc{otrf-mordor,
+  author       = {{Open Threat Research Forge}},
+  title        = {{[dataset]} {Security-Datasets} (formerly {Mordor}): Pre-recorded Security Event Datasets},
+  year         = {2020},
+  howpublished = {Software repository, GitHub},
+  url          = {https://github.com/OTRF/Security-Datasets},
+  note         = {Repository formerly named Mordor (github.com/OTRF/mordor serves the same repository). Accessed: 2026-04-18 to 2026-05-16},
+}
+@misc{mitre-attack-v19,
+  author       = {{MITRE Corporation}},
+  title        = {{MITRE ATT\&CK} Enterprise, version 19.0 ({STIX} 2.1 bundle enterprise-attack-19.0.json)},
+  year         = {2026},
+  howpublished = {GitHub, mitre-attack/attack-stix-data},
+  url          = {https://github.com/mitre-attack/attack-stix-data},
+  note         = {Released 2026-04-28; re-checked against version 20.1 (enterprise-attack-20.1.json, 2026-11-05)},
+}
+@misc{release-code,
+  author       = {Chih Cheng Pan and Raymund Lin},
+  title        = {attack-chain-cross-granularity: Code, Data Splits, Labels, and Results},
+  year         = {2026},
+  howpublished = {Software repository, GitHub},
+  url          = {https://github.com/ericramble/attack-chain-cross-granularity},
+  note         = {{MIT} License. Preprocessing, sequence construction and the previously released models},
+}
+@misc{release-checkpoints,
+  author       = {Chih Cheng Pan and Raymund Lin},
+  title        = {{[dataset]} {Trained} Checkpoints for {MITRE ATT\&CK} Technique Prediction from {Windows} Event Logs: Cross-Granularity Generalization of {BiLSTM}, {Transformer}, and {Mamba}},
+  year         = {2026},
+  howpublished = {Zenodo},
+  doi          = {10.5281/zenodo.24671898},
+  note         = {Version 1, CC BY 4.0},
+}
+
+% ---------------------------------------------------------------- models
+@article{lstm,
+  author  = {Sepp Hochreiter and J{\"u}rgen Schmidhuber},
+  title   = {Long Short-Term Memory},
+  journal = {Neural Computation}, volume = {9}, number = {8}, pages = {1735--1780}, year = {1997},
+  doi     = {10.1162/neco.1997.9.8.1735},
+}
+@article{bilstm,
+  author  = {Mike Schuster and Kuldip K. Paliwal},
+  title   = {Bidirectional Recurrent Neural Networks},
+  journal = {{IEEE} Transactions on Signal Processing}, volume = {45}, number = {11}, pages = {2673--2681}, year = {1997},
+  doi     = {10.1109/78.650093},
+}
+@inproceedings{transformer,
+  author    = {Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit and Llion Jones and Aidan N. Gomez and \L{}ukasz Kaiser and Illia Polosukhin},
+  title     = {Attention Is All You Need},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, volume = {30}, pages = {5998--6008}, year = {2017},
+}
+@inproceedings{mamba,
+  author    = {Albert Gu and Tri Dao},
+  title     = {{Mamba}: Linear-Time Sequence Modeling with Selective State Spaces},
+  booktitle = {Proceedings of the First Conference on Language Modeling (COLM)}, year = {2024},
+  url       = {https://openreview.net/forum?id=tEYskw1VY2},
+}
+@article{sklearn,
+  author  = {Fabian Pedregosa and Ga\"{e}l Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and \'{E}douard Duchesnay},
+  title   = {Scikit-learn: {M}achine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research}, volume = {12}, pages = {2825--2830}, year = {2011},
+}
+@article{breiman2001,
+  author  = {Leo Breiman},
+  title   = {Random Forests},
+  journal = {Machine Learning}, volume = {45}, number = {1}, pages = {5--32}, year = {2001},
+  doi     = {10.1023/A:1010933404324},
+}
+
+% ---------------------------------------------------------------- statistics
+@article{nadeau2003,
+  author  = {Claude Nadeau and Yoshua Bengio},
+  title   = {Inference for the Generalization Error},
+  journal = {Machine Learning}, volume = {52}, number = {3}, pages = {239--281}, year = {2003},
+  doi     = {10.1023/A:1024068626366},
+}
+@inproceedings{bouckaert2004,
+  author    = {Remco R. Bouckaert and Eibe Frank},
+  title     = {Evaluating the Replicability of Significance Tests for Comparing Learning Algorithms},
+  booktitle = {Advances in Knowledge Discovery and Data Mining (PAKDD 2004)}, series = {LNCS}, volume = {3056},
+  pages     = {3--12}, year = {2004}, doi = {10.1007/978-3-540-24775-3_3},
+}
+@article{holm1979,
+  author  = {Sture Holm},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics}, volume = {6}, number = {2}, pages = {65--70}, year = {1979},
+  publisher = {Wiley},
+  url     = {https://www.jstor.org/stable/4615733},
+}
+@article{wilson1927,
+  author  = {Edwin B. Wilson},
+  title   = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal = {Journal of the American Statistical Association}, volume = {22}, number = {158}, pages = {209--212}, year = {1927},
+  doi     = {10.1080/01621459.1927.10502953},
+}
+@article{cohen1960,
+  author  = {Jacob Cohen},
+  title   = {A Coefficient of Agreement for Nominal Scales},
+  journal = {Educational and Psychological Measurement}, volume = {20}, number = {1}, pages = {37--46}, year = {1960},
+  doi     = {10.1177/001316446002000104},
+}
+@article{landis1977,
+  author  = {J. Richard Landis and Gary G. Koch},
+  title   = {The Measurement of Observer Agreement for Categorical Data},
+  journal = {Biometrics}, volume = {33}, number = {1}, pages = {159--174}, year = {1977},
+  doi     = {10.2307/2529310},
+}
+
+% ---------------------------------------------------------------- literature audit (docs/literature_audit_table_draft.md)
+@misc{hemmati2026,
+  author = {Amir Hossein Hemmati and Babak Sadeghyian and Mahsa Saeidi},
+  title  = {From Telemetry to Techniques: Behavior-Centric {MITRE ATT\&CK} Technique Classification Through {Sysmon} Event Correlation},
+  year   = {2026}, howpublished = {Research Square preprint, version 1, posted 29 July 2026}, doi = {10.21203/rs.3.rs-10271192/v1},
+}
+@misc{sherif2026a,
+  author = {Emad Sherif},
+  title  = {Structural Leakage in Host Intrusion Alert Corpora: An Evaluation Framework for {ATT\&CK} Technique and Tactic Mapping},
+  year   = {2026}, howpublished = {Research Square preprint, version 1, posted 21 August 2026}, doi = {10.21203/rs.3.rs-10763135/v1},
+}
+@article{sherif2026b,
+  author  = {Emad Sherif},
+  title   = {Technique-Level Normalization for Cybersecurity Intelligence: An Empirical Evaluation of {ATT\&CK} Attribution from {HIDS} Alerts Using Fine-Tuned Transformers and Metadata Re-Ranking},
+  journal = {International Journal of Cybersecurity Intelligence and Cybercrime}, volume = {9}, number = {2}, pages = {73--100}, year = {2026},
+  doi     = {10.52306/2578-3289.1233},
+}
+@inproceedings{arp2022,
+  author    = {D. Arp and E. Quiring and F. Pendlebury and A. Warnecke and F. Pierazzi and C. Wressnegger and L. Cavallaro and K. Rieck},
+  title     = {Dos and Don'ts of Machine Learning in Computer Security},
+  booktitle = {31st USENIX Security Symposium}, year = {2022},
+}
+@inproceedings{le2022,
+  author    = {V.-H. Le and H. Zhang},
+  title     = {Log-based Anomaly Detection with Deep Learning: How Far Are We?},
+  booktitle = {Proceedings of the 44th International Conference on Software Engineering (ICSE)}, year = {2022},
+  doi       = {10.1145/3510003.3510155},
+}
+@article{landauer2024,
+  author  = {M. Landauer and F. Skopik and M. Wurzenberger},
+  title   = {A Critical Review of Common Log Data Sets Used for Evaluation of Sequence-based Anomaly Detection Techniques},
+  journal = {Proceedings of the ACM on Software Engineering}, volume = {1}, number = {FSE}, pages = {1354--1375}, year = {2024},
+  doi     = {10.1145/3660768},
+}
+@misc{mabrouk2025,
+  author = {A. Mabrouk and M. Hatem and M. Mamun and S. Saad},
+  title  = {{LMDG}: Advancing Lateral Movement Detection Through High-Fidelity Dataset Generation},
+  year   = {2025}, howpublished = {arXiv:2508.02942},
+}
+@inproceedings{he2017drain,
+  author    = {P. He and J. Zhu and Z. Zheng and M. R. Lyu},
+  title     = {Drain: An Online Log Parsing Approach with Fixed Depth Tree},
+  booktitle = {IEEE International Conference on Web Services (ICWS)}, year = {2017},
+  doi       = {10.1109/ICWS.2017.13},
+}
+@inproceedings{du2017deeplog,
+  author    = {M. Du and F. Li and G. Zheng and V. Srikumar},
+  title     = {{DeepLog}: Anomaly Detection and Diagnosis from System Logs through Deep Learning},
+  booktitle = {ACM Conference on Computer and Communications Security (CCS)}, year = {2017},
+  doi       = {10.1145/3133956.3134015},
+}
+@inproceedings{zhang2019logrobust,
+  author    = {X. Zhang and Y. Xu and Q. Lin and others},
+  title     = {Robust Log-Based Anomaly Detection on Unstable Log Data},
+  booktitle = {ESEC/FSE 2019}, year = {2019},
+  doi       = {10.1145/3338906.3338931},
+}
+@article{khan2024,
+  author  = {Z. A. Khan and D. Shin and D. Bianculli and L. C. Briand},
+  title   = {Impact of log parsing on deep learning-based anomaly detection},
+  journal = {Empirical Software Engineering}, volume = {29}, pages = {139}, year = {2024},
+  doi     = {10.1007/s10664-024-10533-w},
+}
+@inproceedings{okuma2023,
+  author    = {M. Okuma and K. Watarai and S. Okada and T. Mitsunaga},
+  title     = {Automated Mapping Method for {Sysmon} Logs to {ATT\&CK} Techniques by Leveraging {Atomic Red Team}},
+  booktitle = {International Conference on Signal Processing and Information Security (ICSPIS)}, year = {2023},
+  doi       = {10.1109/ICSPIS60075.2023.10343783},
+}
+@article{smiliotopoulos2023,
+  author  = {C. Smiliotopoulos and G. Kambourakis and K. Barbatsalou},
+  title   = {On the detection of lateral movement through supervised machine learning and an open-source tool to create turnkey datasets from {Sysmon} logs},
+  journal = {International Journal of Information Security}, volume = {22}, number = {6}, pages = {1893--1919}, year = {2023},
+  doi     = {10.1007/s10207-023-00725-8},
+}
+@misc{lupinacci2026,
+  author = {Matteo Lupinacci and Luigi Arena and Francesco Blefari and Angelo Furfaro},
+  title  = {A Graph-Based Approach for Mapping Kernel-Level Telemetry to {MITRE ATT\&CK}},
+  year   = {2026}, howpublished = {arXiv:2609.12841, version 2, 8 November 2026},
+}
+@misc{niloy2026,
+  author = {A. A. Niloy and A. Ryan and I. H. Rafi and M. Erfan and M. R. Rahman},
+  title  = {Multi-Source Cybersecurity Logs: An {ATT\&CK}-Labeled Dataset and {SLM} Evaluation},
+  year   = {2026}, howpublished = {arXiv:2606.18190},
+}
+@misc{chona2026,
+  author = {A. Chona and I. Kozlov and A. Kumar},
+  title  = {Cyber Defense Benchmark: Agentic Threat Hunting Evaluation for {LLMs} in {SecOps}},
+  year   = {2026}, howpublished = {arXiv:2604.19533},
+}
+@misc{liu2026hesp,
+  author = {Z. Liu and Z. Wang},
+  title  = {{HESP}: Separating What to Probe from When to Stop in Local {LLM} Alert-Triage Agents},
+  year   = {2026}, howpublished = {arXiv:2609.33446},
+}
+@inproceedings{lv2024trec,
+  author    = {M. Lv and H. Gao and X. Qiu and T. Chen and T. Zhu and J. Chen and S. Ji},
+  title     = {{TREC}: {APT} Tactic / Technique Recognition via Few-Shot Provenance Subgraph Learning},
+  booktitle = {ACM Conference on Computer and Communications Security (CCS)}, year = {2024},
+  doi       = {10.1145/3658644.3690221},
+}
+@misc{huang2024,
+  author = {Y.-T. Huang and Y.-R. Guo and G.-W. Wong and M. C. Chen},
+  title  = {A Cascade Approach for {APT} Campaign Attribution in System Event Logs: Technique Hunting and Subgraph Matching},
+  year   = {2024}, howpublished = {arXiv:2410.22602},
+}
+@misc{liu2024leakage,
+  author = {G. Liu and D. Caragea and X. Ou and S. Roy},
+  title  = {The Impact of Train-Test Leakage on Machine Learning-based {Android} Malware Detection},
+  year   = {2024}, howpublished = {arXiv:2410.19364},
+}
+@inproceedings{pendlebury2019,
+  author    = {F. Pendlebury and F. Pierazzi and R. Jordaney and J. Kinder and L. Cavallaro},
+  title     = {{TESSERACT}: Eliminating Experimental Bias in Malware Classification across Space and Time},
+  booktitle = {28th USENIX Security Symposium}, pages = {729--746}, year = {2019},
+}
+@inproceedings{flood2024,
+  author    = {R. Flood and G. Engelen and D. Aspinall and L. Desmet},
+  title     = {Bad Design Smells in Benchmark {NIDS} Datasets},
+  booktitle = {IEEE European Symposium on Security and Privacy (EuroS\&P)}, pages = {658--675}, year = {2024},
+}
+@misc{dubey-nd,
+  author = {A. Dubey and A. Mondal and R. Rishabh and G. Sharma},
+  title  = {Process-Correlated Host Telemetry for Hybrid {APT} Detection and {MITRE ATT\&CK} Mapping},
+  year   = {2026}, howpublished = {Paper listed for the IEEE International Conference on Emerging Digital Intelligence and Generative Engineering (EDIGE), Bhopal, 30--31 October 2026; undated author PDF},
+  url    = {https://nest.rg.iiti.ac.in/Papers/APT.pdf},
+  note   = {Version read: PDF downloaded 2026-12-17 (no version number or date in the file). CHECK: replace with the proceedings version and DOI when available},
+}
+@article{tastemirov2026,
+  author  = {A. Tastemirov and S. B. Mukhanov and S. T. Amanzholova and B. Aldosh},
+  title   = {A comparative evaluation of machine learning models for {Active Directory} threat detection: feature-leakage control and cross-scenario validation on {Windows Security} event logs},
+  journal = {International Journal of Information and Communication Technologies}, volume = {7}, number = {3}, pages = {545--563}, year = {2026},
+  doi     = {10.54309/IJICT.2026.27.3.030},
+}
+@inproceedings{chang2027,
+  author    = {Ching-Yuan Chang and Lee Shu-Teng Chen},
+  title     = {On-Premises Retrieval-Augmented Interpretation of Security Logs: What Limits Accuracy in Fine-Tuning-Free {LLM}-Based {ATT\&CK} Technique Attribution},
+  editor    = {N. Thai-Nghe and others},
+  booktitle = {Intelligent Systems and Data Science (ISDS 2026)}, series = {Communications in Computer and Information Science}, volume = {3253}, pages = {465--480},
+  publisher = {Springer}, address = {Singapore}, year = {2027}, doi = {10.1007/978-981-92-7408-6_31},
+}
+@misc{lee2026scope,
+  author = {J. Lee and J. Oh and S. Lee and T. Lee},
+  title  = {{SCOPE}: Rethinking Attack Analysis as Uncertainty-Aware Security Reasoning under Incomplete Observations},
+  year   = {2026}, howpublished = {Research Square preprint}, doi = {10.21203/rs.3.rs-10595811/v1},
+}
+@inproceedings{talpur2025,
+  author    = {A. Talpur and J. Schr{\"o}der and L. Kistenmacher and G. Becker and others},
+  title     = {Tagging Alerts to Adversaries: {ML}-Enabled Classification Using {MITRE ATT\&CK}},
+  booktitle = {IEEE Conference on Communications and Network Security (CNS)}, year = {2025},
+  doi       = {10.1109/CNS66487.2025.11194941},
+}
+@mastersthesis{nikitchuk2025,
+  author = {A. Nikitchuk},
+  title  = {Advancing Cyber Threat Detection through Host-Based Security Log Analysis with Large Language Models},
+  school = {Tallinn University of Technology}, year = {2025},
+}
+@inproceedings{akbar2021,
+  author    = {K. A. Akbar and Y. Wang and M. S. Islam and A. Singhal and L. Khan and B. Thuraisingham},
+  title     = {Identifying Tactics of Advanced Persistent Threats with Limited Attack Traces},
+  booktitle = {Information Systems Security (ICISS 2021)}, series = {LNCS}, volume = {13146}, year = {2021},
+  doi       = {10.1007/978-3-030-92571-0_1},
+}
+@misc{kondeti2026,
+  author = {Vignesh Kondeti and {Niruban R} and Krishna Gupta},
+  title  = {Beyond Pooled {AUC}: Diagnosing Label Circularity, Background Dilution, and Low-{FPR} Calibration Collapse in {LOTL} Telemetry},
+  year   = {2026}, howpublished = {arXiv:2612.22030, version 1, 14 December 2026},
+}
+@misc{release-diagnostic,
+  author       = {Chih Cheng Pan and Raymund Lin},
+  title        = {Diagnostic study of {ATT\&CK} technique identification on {OTRF} recordings: code, analysis plan, labels, audit ratings and results},
+  year         = {2026},
+  howpublished = {Software repository, GitHub},
+  note         = {CHECK: URL and release commit of the new public repository},
+}

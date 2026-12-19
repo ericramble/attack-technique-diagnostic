@@ -1,0 +1,72 @@
+{
+ "author_decided_ids": [
+  78,
+  120,
+  155
+ ],
+ "author_decided_labels": {
+  "78": {
+   "consensus": "無關",
+   "member1": "可能相關",
+   "member2": "無關"
+  },
+  "120": {
+   "consensus": "可能相關",
+   "member1": "相關",
+   "member2": "可能相關"
+  },
+  "155": {
+   "consensus": "無法判斷",
+   "member1": "可能相關",
+   "member2": "無法判斷"
+  }
+ },
+ "consensus": {
+  "n_unrelated": 30,
+  "share": 0.75,
+  "wilson95": [
+   0.5980603857923198,
+   0.8581288136090369
+  ],
+  "weighted_to_strategy_A": 0.8033839339352803
+ },
+ "range_all_combinations": {
+  "min": {
+   "n_unrelated": 29,
+   "share": 0.725,
+   "wilson95": [
+    0.5716504419378944,
+    0.8389198375233266
+   ],
+   "weighted_to_strategy_A": 0.7862490697319932
+  },
+  "max": {
+   "n_unrelated": 32,
+   "share": 0.8,
+   "wilson95": [
+    0.6524269365360051,
+    0.8950001027456229
+   ],
+   "weighted_to_strategy_A": 0.8305970751477221
+  }
+ },
+ "decided_rows_from_member1": {
+  "n_unrelated": 29,
+  "share": 0.725,
+  "wilson95": [
+   0.5716504419378944,
+   0.8389198375233266
+  ],
+  "weighted_to_strategy_A": 0.7862490697319932
+ },
+ "decided_rows_from_member2": {
+  "n_unrelated": 30,
+  "share": 0.75,
+  "wilson95": [
+   0.5980603857923198,
+   0.8581288136090369
+  ],
+  "weighted_to_strategy_A": 0.8033839339352803
+ },
+ "consensus_equals_member2_on_all_disagreements": true
+}

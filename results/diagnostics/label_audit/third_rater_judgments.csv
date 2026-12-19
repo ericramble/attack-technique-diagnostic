@@ -1,0 +1,41 @@
+audit_id,judgment,reason
+3,無關,由 services 啟動的 Windows WMI 效能服務，僅載入系統 DLL，屬正常背景運作。
+8,無關,由排程服務啟動的 Windows 遙測程式，屬系統例行背景作業。
+9,無關,Windows 遙測程式自行產生的子程序，執行排程資料收集，與攻擊無關。
+20,無關,Office 背景更新與遙測程序，僅存取 Office 相關登錄檔。
+35,無關,lsass 連線至網域控制站，且事件時間在 5/7，與 5/18 的操作無關。
+38,無關,由系統服務啟動的 RuntimeBroker，屬 Windows 正常背景程序。
+41,無關,由 gpupdate 群組原則更新開啟的命令列視窗，屬正常系統維護。
+46,可能相關,時間點剛好與 WinRM 遠端服務啟動重疊，但無建立紀錄，不確定是否為攻擊觸發。
+51,無關,由系統監控腳本 (MonitorKnowledgeDiscovery.vbs) 開啟的視窗，屬例行監控。
+52,無關,Windows 內建 RuntimeBroker 結束與紀錄事件，看不出與排程修改有關。
+55,無關,Azure 虛擬機代理程式執行 logman 停止診斷紀錄，屬雲端背景作業。
+60,無關,系統啟動的 StateRepository 服務，屬 Windows 內建背景服務。
+62,無關,Sysmon 監控程式本身的歸檔寫入動作，與注入攻擊無關。
+69,無關,RuntimeBroker 正常結束事件，與 DLL 注入無關。
+70,無關,TrustedInstaller 為 Windows 更新服務，由 services 啟動，屬正常維護。
+71,無關,svchost 僅存取網路連線設定登錄檔，無其他異常行為。
+74,相關,由可疑程式 GruntHTTP 啟動 cmd，並透過 wuauclt 載入不明 DLL，明顯為攻擊指令。
+78,無關,DllHost 更新使用者 IE 瀏覽紀錄快取，屬一般系統背景活動。
+80,相關,由經過編碼的 PowerShell 啟動 net.exe 查詢本機 Administrators 群組，符合技術行為。
+86,無關,lsass 更新系統時間同步 (W32Time) 相關登錄檔，屬正常系統運作。
+92,無關,Windows 內建安全性服務存取登錄檔，屬正常防毒背景活動。
+99,無關,lsass 與網域控制站進行例行驗證連線，與本機帳號查詢無直接關聯。
+106,無關,Active Directory Web Services 本機連線，屬 AD 正常背景服務。
+113,可能相關,由 cmstp 提權後開啟的 cmd 所連帶產生的命令列視窗，屬攻擊鏈附帶程序。
+117,相關,由 mshta 執行遠端腳本直接啟動的小算盤，為該代理執行技術的直接結果。
+118,無關,系統啟動的 camsvc 服務，屬開啟內建應用程式時的系統背景服務。
+119,相關,由 mshta 透過 VBScript 直接啟動 PowerShell 查詢 sysmon 服務，符合代理執行行為。
+120,可能相關,隨 mshta 啟動的 PowerShell 一同開啟的命令列視窗，本身無直接攻擊動作。
+136,無關,svchost 存取系統安全中心設定後結束，與 WMI 事件訂閱無關。
+137,無關,RuntimeBroker 於關機前執行系統更新檢查並結束，屬正常重開機流程。
+139,無關,Azure 代理程式執行 route print 檢查路由，屬雲端環境背景作業。
+146,無關,系統啟動 Hyper-V/虛擬機資料交換服務 (vmickvpexchange)，屬開機正常服務。
+149,無關,系統啟動加密服務 (CryptSvc)，屬 Windows 開機必要背景服務。
+154,相關,由隱藏視窗的 PowerShell 讀取登錄檔並啟動另一組編碼 PowerShell，為繞過 UAC 後的執行結果。
+155,無法判斷,缺少程序建立紀錄，僅看到 svchost 連線至 5985 埠，難以確認是否與該攻擊有關。
+156,無關,svchost 下載 Windows 診斷遙測設定檔，屬系統背景更新。
+161,無關,System 寫入 Azure 網路封包擷取紀錄檔，屬雲端環境背景活動。
+164,無關,由 Azure 收集紀錄工具 (CollectGuestLogs) 開啟的視窗，屬例行維護。
+171,無關,Windows 搜尋索引服務 (SearchIndexer) 啟動的子程序，屬正常背景作業。
+172,相關,由編碼的 PowerShell 呼叫 sc.exe 遠端啟動 HR001 的 IKEEXT 服務，屬攻擊操作。

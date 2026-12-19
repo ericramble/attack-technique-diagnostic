@@ -1,0 +1,80 @@
+{
+ "reference": "human second rater, 40 rows (primary)",
+ "excluded": "無法判斷",
+ "human_second_rater": {
+  "n": 38,
+  "n_kept_by_rule": 8,
+  "primary_related_or_possibly": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 9,
+   "tn": 21,
+   "precision": 1.0,
+   "precision_wilson95": [
+    0.6755924351161198,
+    1.0
+   ],
+   "recall": 0.47058823529411764,
+   "recall_wilson95": [
+    0.26165106442409436,
+    0.6903676493999558
+   ],
+   "agreement": 0.7631578947368421
+  },
+  "secondary_related_only": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "tn": 30,
+   "precision": 1.0,
+   "precision_wilson95": [
+    0.6755924351161198,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_wilson95": [
+    0.6755924351161198,
+    1.0
+   ],
+   "agreement": 1.0
+  }
+ },
+ "ai_assisted_first_rater_descriptive_only": {
+  "n": 170,
+  "n_kept_by_rule": 29,
+  "primary_related_or_possibly": {
+   "tp": 29,
+   "fp": 0,
+   "fn": 21,
+   "tn": 120,
+   "precision": 1.0,
+   "precision_wilson95": [
+    0.8830302015002593,
+    1.0
+   ],
+   "recall": 0.58,
+   "recall_wilson95": [
+    0.4423344176857823,
+    0.7062499664528802
+   ],
+   "agreement": 0.8764705882352941
+  },
+  "secondary_related_only": {
+   "tp": 22,
+   "fp": 7,
+   "fn": 2,
+   "tn": 139,
+   "precision": 0.7586206896551724,
+   "precision_wilson95": [
+    0.5789239838218867,
+    0.8778157755747991
+   ],
+   "recall": 0.9166666666666666,
+   "recall_wilson95": [
+    0.741511978067893,
+    0.9768411847029567
+   ],
+   "agreement": 0.9470588235294117
+  }
+ }
+}

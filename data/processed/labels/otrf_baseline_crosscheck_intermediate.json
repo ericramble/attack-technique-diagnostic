@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "stage": "3a + 3c (cross-check raw output, before Step 3b second-pass research judgement)",
+  "queried_date": "2026-05-12",
+  "purpose": "供 Step 3b 二次研判輸入 + Step 3c 對照報告引用",
+  "summary": {
+    "total_research_entries": 25,
+    "otrf_matched_count": 20,
+    "otrf_unmatched_count": 5,
+    "category_distribution": {
+      "EXACT_MATCH": 16,
+      "DIFFERENT_SUBTECHNIQUE": 2,
+      "DIFFERENT_PARENT": 2
+    },
+    "inconsistent_count": 4
+  },
+  "classified_matched": {
+    "empire_shell_net_localgroup_administrators": {
+      "research_tid": "T1069.001",
+      "research_confidence": "medium",
+      "otrf_tids": [
+        "T1069.001"
+      ],
+      "otrf_yaml_id": "SDWIN-190319020147",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1069.001"
+    },
+    "empire_shell_net_local_users": {
+      "research_tid": "T1087.001",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1087.001"
+      ],
+      "otrf_yaml_id": "SDWIN-190319020729",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1087.001"
+    },
+    "empire_persistence_registry_modification_run_keys_standard_user": {
+      "research_tid": "T1547.001",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1547.001"
+      ],
+      "otrf_yaml_id": "SDWIN-190319023812",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1547.001"
+    },
+    "empire_schtasks_creation_standard_user": {
+      "research_tid": "T1053.005",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1053.005"
+      ],
+      "otrf_yaml_id": "SDWIN-190319024742",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1053.005"
+    },
+    "empire_launcher_vbs": {
+      "research_tid": "T1059.005",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1059.005"
+      ],
+      "otrf_yaml_id": "SDWIN-190518182022",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1059.005"
+    },
+    "empire_wmi_local_event_subscriptions_elevated_user": {
+      "research_tid": "T1546.003",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1546.003"
+      ],
+      "otrf_yaml_id": "SDWIN-190518184306",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1546.003"
+    },
+    "empire_psinject_PEinjection": {
+      "research_tid": "T1055.002",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1055.003"
+      ],
+      "otrf_yaml_id": "SDWIN-190518200432",
+      "category": "DIFFERENT_SUBTECHNIQUE",
+      "matched_otrf_tid": "T1055.003"
+    },
+    "empire_smbexec_dcerpc_smb_svcctl": {
+      "research_tid": "T1569.002",
+      "research_confidence": "medium",
+      "otrf_tids": [
+        "T1021.002"
+      ],
+      "otrf_yaml_id": "SDWIN-190518210125",
+      "category": "DIFFERENT_PARENT",
+      "matched_otrf_tid": "T1021.002"
+    },
+    "empire_psexec_dcerpc_tcp_svcctl": {
+      "research_tid": "T1569.002",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1021"
+      ],
+      "otrf_yaml_id": "SDWIN-190518210652",
+      "category": "DIFFERENT_PARENT",
+      "matched_otrf_tid": "T1021"
+    },
+    "empire_psremoting_stager": {
+      "research_tid": "T1021.006",
+      "research_confidence": "medium",
+      "otrf_tids": [
+        "T1021.006"
+      ],
+      "otrf_yaml_id": "SDWIN-190518211456",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1021.006"
+    },
+    "empire_dllinjection_LoadLibrary_CreateRemoteThread": {
+      "research_tid": "T1055.001",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1055.001"
+      ],
+      "otrf_yaml_id": "SDWIN-190518221344",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1055.001"
+    },
+    "empire_mimikatz_extract_keys": {
+      "research_tid": "T1003.001",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1003.004"
+      ],
+      "otrf_yaml_id": "SDWIN-190518230752",
+      "category": "DIFFERENT_SUBTECHNIQUE",
+      "matched_otrf_tid": "T1003.004"
+    },
+    "empire_mimikatz_sam_access": {
+      "research_tid": "T1003.002",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1003.002"
+      ],
+      "otrf_yaml_id": "SDWIN-190625103712",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1003.002"
+    },
+    "empire_shell_reg_dump_sam": {
+      "research_tid": "T1003.002",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1003.002"
+      ],
+      "otrf_yaml_id": "SDWIN-190625133822",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1003.002"
+    },
+    "empire_launcher_sct_regsvr32": {
+      "research_tid": "T1218.010",
+      "research_confidence": "medium",
+      "otrf_tids": [
+        "T1218.010"
+      ],
+      "otrf_yaml_id": "SDWIN-200721232741",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1218.010"
+    },
+    "empire_persistence_registry_modification_run_keys_elevated_user": {
+      "research_tid": "T1547.001",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1547.001"
+      ],
+      "otrf_yaml_id": "SDWIN-200722001847",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1547.001"
+    },
+    "empire_uac_shellapi_fodhelper": {
+      "research_tid": "T1548.002",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1548.002"
+      ],
+      "otrf_yaml_id": "SDWIN-200904032946",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1548.002"
+    },
+    "empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod": {
+      "research_tid": "T1047",
+      "research_confidence": "medium",
+      "otrf_tids": [
+        "T1047"
+      ],
+      "otrf_yaml_id": "SDWIN-200921001437",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1047"
+    },
+    "empire_schtasks_creation_execution_elevated_user": {
+      "research_tid": "T1053.005",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1053.005"
+      ],
+      "otrf_yaml_id": "SDWIN-200921175806",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1053.005"
+    },
+    "empire_powerdump_sam_access": {
+      "research_tid": "T1003.002",
+      "research_confidence": "high",
+      "otrf_tids": [
+        "T1003.002"
+      ],
+      "otrf_yaml_id": "SDWIN-200922042230",
+      "category": "EXACT_MATCH",
+      "matched_otrf_tid": "T1003.002"
+    }
+  },
+  "unmatched_marks": {
+    "empire_scm_dll_hijack_ikeext": {
+      "research_tid": "T1574.001",
+      "research_confidence": "high",
+      "otrf_status": "no_metadata_available",
+      "otrf_note": "OTRF Security-Datasets atomic/_metadata directory does not contain SDWIN-yaml for this dataset. Likely cause: 2019 early winlogbeat 6.x preECS data uploaded before OTRF's metadata system was established."
+    },
+    "empire_wdigest_downgrade": {
+      "research_tid": "T1003.001",
+      "research_confidence": "medium",
+      "otrf_status": "no_metadata_available",
+      "otrf_note": "OTRF Security-Datasets atomic/_metadata directory does not contain SDWIN-yaml for this dataset. Likely cause: 2019 early winlogbeat 6.x preECS data uploaded before OTRF's metadata system was established."
+    },
+    "empire_mimikatz_opth": {
+      "research_tid": "T1550.002",
+      "research_confidence": "high",
+      "otrf_status": "no_metadata_available",
+      "otrf_note": "OTRF Security-Datasets atomic/_metadata directory does not contain SDWIN-yaml for this dataset. Likely cause: 2019 early winlogbeat 6.x preECS data uploaded before OTRF's metadata system was established."
+    },
+    "empire_enable_rdp": {
+      "research_tid": "T1021.001",
+      "research_confidence": "medium",
+      "otrf_status": "no_metadata_available",
+      "otrf_note": "OTRF Security-Datasets atomic/_metadata directory does not contain SDWIN-yaml for this dataset. Likely cause: 2019 early winlogbeat 6.x preECS data uploaded before OTRF's metadata system was established."
+    },
+    "empire_invoke_runas": {
+      "research_tid": "T1134.002",
+      "research_confidence": "high",
+      "otrf_status": "no_metadata_available",
+      "otrf_note": "OTRF Security-Datasets atomic/_metadata directory does not contain SDWIN-yaml for this dataset. Likely cause: 2019 early winlogbeat 6.x preECS data uploaded before OTRF's metadata system was established."
+    }
+  }
+}

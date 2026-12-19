@@ -1,0 +1,70 @@
+\setcounter{table}{0}\setcounter{figure}{0}
+\section{Techniques in the corpus}
+\label{app:techniques}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{The \nTechniques{} techniques of the pool with their ATT\&CK v19 names, the number of distinct recordings after deduplication, and the number of sequences per strategy under original and refined (L1) labels. Evaluable: at least two recordings.}
+\label{tab:techniques}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_techniques.tex}
+\end{adjustbox}
+\end{table}
+
+\setcounter{table}{0}\setcounter{figure}{0}
+\section{Correction of the previously released models}
+\label{app:published}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Macro-F1 over the evaluable techniques and Top-1 of the previously released models~\cite{release-checkpoints} (EID features, \nTechniques{} classes), as released and after excluding test sequences whose duplicate twin was in the training folds. These are different models from the ones retrained for this study (Table~\ref{tab:main}).}
+\label{tab:published}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_published.tex}
+\end{adjustbox}
+\end{table}
+
+\setcounter{table}{0}\setcounter{figure}{0}
+\section{Top-1 accuracy}
+\label{app:top1}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Top-1 accuracy, original labels, leak-excluded evaluation; mean (standard deviation) over five folds grouped by recording. $^\dagger$As in Table~\ref{tab:main}.}
+\label{tab:top1}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_main_top1.tex}
+\end{adjustbox}
+\end{table}
+
+\setcounter{table}{0}\setcounter{figure}{0}
+\section{Random split}
+\label{app:random}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Macro-F1 over the evaluable classes with folds grouped by recording and with a random split of sequences (post hoc), and their ratio. Parent rows (\nParents{} classes) use the \nParentsEval{} evaluable parents.}
+\label{tab:random}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_random_split.tex}
+\end{adjustbox}
+\end{table}
+
+\setcounter{table}{0}\setcounter{figure}{0}
+\section{Analysis plan amendments}
+\label{app:amendments}
+
+The analysis plan was first committed before any new experiment. Each later amendment is a numbered item that keeps the original rule, states its date and reason, and states whether it preceded or followed the results it governs; the commit history of our private development repository dates each item, and Supplementary Table S2 lists the commit in which each item first appeared. The amendments fall into five types: supplements (implementation details the plan had left open), deviations (procedures that differ from the plan, such as the AI-assisted first rating), post hoc analyses (defined after seeing results and reported as descriptive or exploratory, such as the random split), corrections (data or label errors, such as the duplicate recordings, the anchor review and the masking of technique identifiers), and records (results only, no change of rules). Eight items were committed in the same commit as the results they govern; for these the order rests on the plan document alone. Most items were pushed to the hosted repository before their results; the last five items, added after the supervisor's fourth review, were pushed together with their results, so for them the order rests on the local commit times. Because the development repository is private, these push times are not visible to readers. Supplementary Table S2 lists all amendments with their first commit, and the values before and after every correction that changed a result; under the corrected statistics no correction changed a conclusion reported in this paper.
+
+\setcounter{table}{0}\setcounter{figure}{0}
+\section{Literature audit}
+\label{app:literature}
+
+The audit table of the studies discussed in Section~\ref{sec:related} (data, task, split, deduplication, baselines and reported scores, and how each row was verified) is given in Supplementary Table S1, which also lists the DOI or URL of each study and whether the row was filled from the full text or from the abstract only.

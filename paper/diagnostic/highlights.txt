@@ -1,0 +1,5 @@
+Most file-level technique labels in OTRF atomic recordings describe background events
+Random splits inflate Macro-F1 several-fold compared with splits grouped by recording
+Duplicate recordings leaked test data, halving some of our earlier released scores
+No deep model beat logistic regression or random forest under grouped evaluation
+Coarser labels, refined labels and event templates gave no detectable improvement

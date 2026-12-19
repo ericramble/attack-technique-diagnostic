@@ -1,0 +1,56 @@
+%% Diagnostic-study manuscript for the Journal of Information Security and Applications (JISA).
+%% Every result number comes from generated/numbers.tex and generated/tab_*.tex, which
+%% make_numbers.py builds from result files. Do not type result numbers into the text.
+%% Build:  python paper/diagnostic/make_numbers.py && python paper/diagnostic/make_figures.py
+%%         then compile manuscript.tex (elsarticle, bibtex with elsarticle-num).
+%% Check:  python paper/diagnostic/check_manuscript.py
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{rotating}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{adjustbox}
+\usepackage{xurl}
+
+\input{generated/numbers.tex}
+% Marker for open items; build_jisa_zip.py --final refuses a manuscript that still contains it.
+\newcommand{\CHECK}[1]{\textcolor{red}{[CHECK: \detokenize{#1}]}}
+
+\journal{Journal of Information Security and Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{What Limits ATT\&CK Technique Identification from Windows Event Logs? A Diagnostic Study of Labels, Data Sources, and Models on a Public Corpus}
+
+\author[ntust]{Chih Cheng Pan}
+\author[ntust]{Raymund Lin\corref{cor1}}
+\ead{raymundlin@mail.ntust.edu.tw}
+\cortext[cor1]{Corresponding author.}
+\affiliation[ntust]{organization={Department of Information Management, National Taiwan University of Science and Technology},
+  addressline={No.~43, Sec.~4, Keelung Road, Da'an District},
+  city={Taipei}, postcode={106335}, country={Taiwan}}
+
+\input{sec0_abstract}
+
+\end{frontmatter}
+
+\input{sec1_introduction}
+\input{sec2_related_work}
+\input{sec3_methods}
+\input{sec4_results}
+\input{sec5_discussion}
+\input{sec6_conclusion}
+\input{sec7_declarations}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\appendix
+\input{sec8_appendix}
+
+\end{document}

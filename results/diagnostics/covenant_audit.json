@@ -1,0 +1,1277 @@
+[
+ {
+  "file": "covenant_persiststartup_2019-12-05044154.json",
+  "n_events": 1238,
+  "first": "2019-12-05 04:41:52.717",
+  "last": "2019-12-05 04:45:04.245",
+  "hosts": {
+   "HR001": 533,
+   "HFDC01": 285,
+   "IT001": 190,
+   "ACCT001": 143,
+   "FILE001": 87
+  },
+  "channels": {
+   "Microsoft-Windows-Sysmon/Operational:10": 728,
+   "Microsoft-Windows-Sysmon/Operational:3": 113,
+   "Security:5156": 69,
+   "security:5156": 59,
+   "security:5158": 57,
+   "Microsoft-Windows-Sysmon/Operational:7": 48,
+   "Security:5158": 47,
+   "Microsoft-Windows-Sysmon/Operational:11": 22,
+   "Security:5145": 14,
+   "Security:4634": 11,
+   "Security:4627": 11,
+   "Security:4672": 11,
+   "Security:4624": 11,
+   "Microsoft-Windows-Sysmon/Operational:12": 9,
+   "Security:4673": 6,
+   "Microsoft-Windows-Sysmon/Operational:18": 5,
+   "Security:4703": 5,
+   "security:4662": 3,
+   "Microsoft-Windows-Sysmon/Operational:9": 3,
+   "Microsoft-Windows-Sysmon/Operational:13": 3,
+   "Security:5140": 2,
+   "Security:4662": 1
+  },
+  "images": {
+   "": 1013,
+   "svchost.exe": 171,
+   "lsass.exe": 12,
+   "dfsrs.exe": 12,
+   "-": 11,
+   "microsoft.activedirectory.webservices.exe": 9,
+   "winhup.exe": 4,
+   "dns.exe": 3,
+   "system": 2,
+   "powershell.exe": 1
+  },
+  "evidence_counts": {
+   "sysmon1_process_creation": 0,
+   "security4688_process_creation": 0,
+   "powershell_4103_4104": 0,
+   "sysmon3_network": 113,
+   "startup_folder_writes": 1,
+   "run_key_or_wmi_registry": 0,
+   "wmi_subscription_events": 0
+  },
+  "evidence": {
+   "sysmon1_process_creation": [],
+   "security4688_process_creation": [],
+   "powershell_4103_4104": [],
+   "sysmon3_network": [
+    {
+     "time": "2019-12-05 04:41:55.148",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:55.148\r\nProcessGuid: {a158f72c-4a97-5de8-0000-00105c300200}\r\nProcessId: 3236\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:55.883",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "123",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:55.883\r\nProcessGuid: {a158f72c-4a87-5de8-0000-00106dfd0000}\r\nProcessId: 1248\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:57.098",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.105",
+     "DestinationPort": "123",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:57.098\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010ebd60000}\r\nProcessId: 1144\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.694",
+     "Hostname": "FILE001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.694\r\nProcessGuid: {c0a356cd-53fa-5de8-0000-0010d4bf0100}\r\nProcessId: 2944\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.919",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.919\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.937",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.937\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.949",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.949\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.916",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.916\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.934",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.934\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.947",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.947\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.963",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.963\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.919",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.919\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.937",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.937\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.949",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.949\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.916",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.916\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.934",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.934\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.947",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.947\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.965",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.965\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.978",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.978\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:41:58.980",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:41:58.980\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:42:05.502",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:42:05.502\r\nProcessGuid: {d14e8c55-47c8-5de8-0000-0010e9010200}\r\nProcessId: 2568\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:42:08.645",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "123",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:42:08.645\r\nProcessGuid: {a158f72c-4a94-5de8-0000-001015000100}\r\nProcessId: 1260\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:42:08.765",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "123",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:42:08.765\r\nProcessGuid: {a158f72c-4a94-5de8-0000-001055fe0000}\r\nProcessId: 1276\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:42:09.196",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.100",
+     "DestinationPort": "123",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:42:09.196\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010ebd60000}\r\nProcessId: 1144\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:42:09.932",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.106",
+     "DestinationPort": "123",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:42:09.932\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010ebd60000}\r\nProcessId: 1144\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    }
+   ],
+   "startup_folder_writes": [
+    {
+     "time": "2019-12-05 04:42:36.279",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "TargetFilename": "C:\\Users\\pgustavo\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\startup.bat",
+     "Message": "File created:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:42:36.279\r\nProcessGuid: {a158f72c-5898-5de8-0000-0010a6ba6d00}\r\nProcessId: 1332\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nTar"
+    }
+   ],
+   "run_key_or_wmi_registry": [],
+   "wmi_subscription_events": []
+  }
+ },
+ {
+  "file": "covenant_persistwmi_2019-12-05044734.json",
+  "n_events": 1001,
+  "first": "2019-12-05 04:47:33.003",
+  "last": "2019-12-05 04:49:08.143",
+  "hosts": {
+   "HR001": 407,
+   "HFDC01": 237,
+   "IT001": 159,
+   "ACCT001": 118,
+   "FILE001": 80
+  },
+  "channels": {
+   "Microsoft-Windows-Sysmon/Operational:10": 525,
+   "Microsoft-Windows-Sysmon/Operational:3": 76,
+   "Security:5156": 62,
+   "Microsoft-Windows-Sysmon/Operational:7": 44,
+   "security:4703": 42,
+   "Security:5158": 37,
+   "security:5158": 35,
+   "security:5156": 31,
+   "Microsoft-Windows-Sysmon/Operational:11": 20,
+   "Security:5145": 14,
+   "Microsoft-Windows-Sysmon/Operational:9": 12,
+   "Security:4624": 10,
+   "Security:4627": 10,
+   "Security:4672": 9,
+   "Security:4634": 9,
+   "security:4673": 7,
+   "Microsoft-Windows-Sysmon/Operational:18": 6,
+   "Security:4703": 5,
+   "Microsoft-Windows-Sysmon/Operational:12": 5,
+   "Microsoft-Windows-Sysmon/Operational:22": 4,
+   "Microsoft-Windows-Sysmon/Operational:13": 4,
+   "security:4648": 4,
+   "security:4627": 4,
+   "security:4634": 4,
+   "security:4624": 4,
+   "security:4672": 4,
+   "Security:4673": 4,
+   "Security:5140": 2,
+   "Security:4769": 2,
+   "Microsoft-Windows-Sysmon/Operational:21": 1,
+   "Microsoft-Windows-Sysmon/Operational:19": 1,
+   "Microsoft-Windows-Sysmon/Operational:20": 1,
+   "Microsoft-Windows-WMI-Activity/Operational:5857": 1,
+   "Microsoft-Windows-WMI-Activity/Operational:5859": 1,
+   "Microsoft-Windows-WMI-Activity/Operational:5861": 1
+  },
+  "images": {
+   "": 754,
+   "svchost.exe": 168,
+   "lsass.exe": 30,
+   "dns.exe": 12,
+   "dfsrs.exe": 12,
+   "-": 10,
+   "system": 5,
+   "unsecapp.exe": 4,
+   "microsoft.activedirectory.webservices.exe": 3,
+   "sysmon.exe": 2,
+   "smss.exe": 1
+  },
+  "evidence_counts": {
+   "sysmon1_process_creation": 0,
+   "security4688_process_creation": 0,
+   "powershell_4103_4104": 0,
+   "sysmon3_network": 76,
+   "startup_folder_writes": 0,
+   "run_key_or_wmi_registry": 0,
+   "wmi_subscription_events": 6
+  },
+  "evidence": {
+   "sysmon1_process_creation": [],
+   "security4688_process_creation": [],
+   "powershell_4103_4104": [],
+   "sysmon3_network": [
+    {
+     "time": "2019-12-05 04:47:37.446",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\dns.exe",
+     "DestinationIp": "172.18.39.100",
+     "DestinationPort": "55506",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:37.446\r\nProcessGuid: {d14e8c55-47c8-5de8-0000-00108af90100}\r\nProcessId: 3068\r\nImage: C:\\Windows\\System32\\dns.exe\r\nUser: NT AUTHORITY"
+    },
+    {
+     "time": "2019-12-05 04:47:37.446",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\dns.exe",
+     "DestinationIp": "172.18.39.100",
+     "DestinationPort": "60589",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:37.446\r\nProcessGuid: {d14e8c55-47c8-5de8-0000-00108af90100}\r\nProcessId: 3068\r\nImage: C:\\Windows\\System32\\dns.exe\r\nUser: NT AUTHORITY"
+    },
+    {
+     "time": "2019-12-05 04:47:37.023",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "104.100.30.229",
+     "DestinationPort": "80",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:37.023\r\nProcessGuid: {a158f72c-4aa1-5de8-0000-00100ec60500}\r\nProcessId: 5064\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: shire\\lr"
+    },
+    {
+     "time": "2019-12-05 04:47:38.789",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.789\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 04:47:38.921",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.921\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 04:47:37.023",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "23.67.84.128",
+     "DestinationPort": "443",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:37.023\r\nProcessGuid: {a158f72c-4aa1-5de8-0000-00100ec60500}\r\nProcessId: 5064\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: shire\\lr"
+    },
+    {
+     "time": "2019-12-05 04:47:39.428",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\dns.exe",
+     "DestinationIp": "172.18.39.100",
+     "DestinationPort": "60051",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:39.428\r\nProcessGuid: {d14e8c55-47c8-5de8-0000-00108af90100}\r\nProcessId: 3068\r\nImage: C:\\Windows\\System32\\dns.exe\r\nUser: NT AUTHORITY"
+    },
+    {
+     "time": "2019-12-05 04:47:38.788",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.788\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010f10b0100}\r\nProcessId: 1548\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:38.921",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.921\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010f10b0100}\r\nProcessId: 1548\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:39.428",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\dns.exe",
+     "DestinationIp": "172.18.39.100",
+     "DestinationPort": "53248",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:39.428\r\nProcessGuid: {d14e8c55-47c8-5de8-0000-00108af90100}\r\nProcessId: 3068\r\nImage: C:\\Windows\\System32\\dns.exe\r\nUser: NT AUTHORITY"
+    },
+    {
+     "time": "2019-12-05 04:47:38.777",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.777\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010f10b0100}\r\nProcessId: 1548\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:38.886",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "System",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "445",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.886\r\nProcessGuid: {d14e8c55-47af-5de8-0000-0010eb030000}\r\nProcessId: 4\r\nImage: System\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\n"
+    },
+    {
+     "time": "2019-12-05 04:47:38.935",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.935\r\nProcessGuid: {d14e8c55-47b8-5de8-0000-0010f10b0100}\r\nProcessId: 1548\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:38.777",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.777\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 04:47:38.886",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "System",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "445",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.886\r\nProcessGuid: {d14e8c55-47af-5de8-0000-0010eb030000}\r\nProcessId: 4\r\nImage: System\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\n"
+    },
+    {
+     "time": "2019-12-05 04:47:38.935",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "fe80:0:0:0:44af:a0ee:c7f9:e9ed",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:38.935\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 04:47:41.483",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.483\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.498",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.498\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.514",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.514\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.483",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.483\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.498",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.498\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.516",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.516\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.468",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.468\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.484",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.484\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 04:47:41.500",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 04:47:41.500\r\nProcessGuid: {a158f72c-4a97-5de8-0000-0010531c0200}\r\nProcessId: 3204\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    }
+   ],
+   "startup_folder_writes": [],
+   "run_key_or_wmi_registry": [],
+   "wmi_subscription_events": [
+    {
+     "time": "2019-12-05 04:47:55.353",
+     "Hostname": "IT001.shire.com",
+     "Operation": "Created",
+     "Consumer": " \"CommandLineEventConsumer.Name=\\\"Evil Persistence\\\"\"",
+     "Filter": " \"__EventFilter.Name=\\\"Evil Persistence\\\"\"",
+     "Message": "WmiEventConsumerToFilter activity detected:\r\nRuleName: \r\nEventType: WmiBindingEvent\r\nUtcTime: 2019-12-05 04:47:55.353\r\nOperation: Created\r\nUser: shire\\pgustavo\r\nConsumer:  \"CommandLineEventConsumer.Na"
+    },
+    {
+     "time": "2019-12-05 04:47:55.290",
+     "Hostname": "IT001.shire.com",
+     "Operation": "Created",
+     "Query": " \"select * from Win32_ProcessStartTrace where ProcessName='notepad.exe'\"",
+     "Message": "WmiEventFilter activity detected:\r\nRuleName: \r\nEventType: WmiFilterEvent\r\nUtcTime: 2019-12-05 04:47:55.290\r\nOperation: Created\r\nUser: shire\\pgustavo\r\nEventNamespace:  \"root/cimv2\"\r\nName:  \"Evil Persis"
+    },
+    {
+     "time": "2019-12-05 04:47:55.290",
+     "Hostname": "IT001.shire.com",
+     "Operation": "Created",
+     "Destination": " \"powershell -Sta -Nop -Window Hidden -EncodedCommand &lt;blah&gt;\"",
+     "Message": "WmiEventConsumer activity detected:\r\nRuleName: \r\nEventType: WmiConsumerEvent\r\nUtcTime: 2019-12-05 04:47:55.290\r\nOperation: Created\r\nUser: shire\\pgustavo\r\nName:  \"Evil Persistence\"\r\nType: Command Line\r"
+    },
+    {
+     "time": "2019-12-05 04:47:57.322",
+     "Hostname": "IT001.shire.com",
+     "Message": "WMI Kernel Trace Event Provider provider started with result code 0x0. HostProcess = wmiprvse.exe; ProcessID = 2568; ProviderPath = C:\\Windows\\System32\\wbem\\krnlprov.dll"
+    },
+    {
+     "time": "2019-12-05 04:47:57.323",
+     "Hostname": "IT001.shire.com",
+     "Message": "Namespace = //./root/CIMV2; NotificationQuery = select * from Win32_ProcessStartTrace where ProcessName='notepad.exe'; OwnerName = S-1-5-21-791464340-1796667228-2788435825-1112; HostProcessID = 2568; "
+    },
+    {
+     "time": "2019-12-05 04:47:57.321",
+     "Hostname": "IT001.shire.com",
+     "Message": "Namespace = //./root/subscription; Eventfilter = Evil Persistence (refer to its activate eventid:5859); Consumer = CommandLineEventConsumer=\"Evil Persistence\"; PossibleCause = Binding EventFilter: \nin"
+    }
+   ]
+  }
+ },
+ {
+  "file": "covenant_psremoting_grunt_2019-12-05014931.json",
+  "n_events": 4305,
+  "first": "2019-12-05 01:49:28.817",
+  "last": "2019-12-05 01:55:13.735",
+  "hosts": {
+   "HR001": 1923,
+   "HFDC01": 853,
+   "IT001": 670,
+   "ACCT001": 581,
+   "FILE001": 278
+  },
+  "channels": {
+   "Microsoft-Windows-Sysmon/Operational:7": 905,
+   "Microsoft-Windows-Sysmon/Operational:10": 888,
+   "Microsoft-Windows-Sysmon/Operational:12": 556,
+   "Microsoft-Windows-Sysmon/Operational:3": 276,
+   "Security:5145": 272,
+   "Microsoft-Windows-Sysmon/Operational:11": 205,
+   "security:5158": 194,
+   "security:5156": 173,
+   "Security:5156": 166,
+   "Microsoft-Windows-PowerShell/Operational:4103": 89,
+   "Security:5158": 69,
+   "Security:4624": 41,
+   "Security:4627": 41,
+   "security:4674": 39,
+   "Security:4634": 38,
+   "Microsoft-Windows-Sysmon/Operational:9": 35,
+   "security:4658": 24,
+   "Microsoft-Windows-Sysmon/Operational:18": 21,
+   "security:4703": 20,
+   "Microsoft-Windows-Sysmon/Operational:22": 20,
+   "security:4656": 18,
+   "Microsoft-Windows-Sysmon/Operational:1": 17,
+   "security:4688": 16,
+   "Security:4672": 15,
+   "Microsoft-Windows-Sysmon/Operational:5": 13,
+   "security:4689": 12,
+   "Security:4673": 12,
+   "Windows PowerShell:600": 12,
+   "security:4673": 11,
+   "security:4670": 9,
+   "security:4690": 9,
+   "Microsoft-Windows-PowerShell/Operational:4105": 9,
+   "Microsoft-Windows-PowerShell/Operational:4106": 8,
+   "Security:5140": 7,
+   "Microsoft-Windows-Sysmon/Operational:13": 7,
+   "security:4624": 6,
+   "security:4672": 6,
+   "security:4627": 6,
+   "Microsoft-Windows-Sysmon/Operational:17": 5,
+   "Security:4703": 5,
+   "System:1500": 3,
+   "security:4634": 3,
+   "security:4735": 3,
+   "security:4702": 3,
+   "security:4662": 3,
+   "Windows PowerShell:400": 2,
+   "Microsoft-Windows-PowerShell/Operational:53504": 2,
+   "System:7036": 2,
+   "Security:4769": 1,
+   "Windows PowerShell:800": 1,
+   "Microsoft-Windows-PowerShell/Operational:40961": 1,
+   "Microsoft-Windows-PowerShell/Operational:40962": 1,
+   "Microsoft-Windows-PowerShell/Operational:4104": 1,
+   "Security:4688": 1,
+   "Security:4670": 1,
+   "Security:4689": 1,
+   "Security:4662": 1
+  },
+  "images": {
+   "": 2029,
+   "svchost.exe": 834,
+   "powershell.exe": 426,
+   "wsmprovhost.exe": 374,
+   "conhost.exe": 153,
+   "searchprotocolhost.exe": 87,
+   "lsass.exe": 80,
+   "gpupdate.exe": 72,
+   "searchfilterhost.exe": 52,
+   "-": 46,
+   "system": 33,
+   "dns.exe": 32,
+   "taskhostw.exe": 27,
+   "microsoft.activedirectory.webservices.exe": 17,
+   "dfsrs.exe": 12,
+   "winhup.exe": 12,
+   "explorer.exe": 7,
+   "searchindexer.exe": 6,
+   "sysmon.exe": 4,
+   "services.exe": 2
+  },
+  "evidence_counts": {
+   "sysmon1_process_creation": 17,
+   "security4688_process_creation": 17,
+   "powershell_4103_4104": 90,
+   "sysmon3_network": 276,
+   "startup_folder_writes": 0,
+   "run_key_or_wmi_registry": 0,
+   "wmi_subscription_events": 0
+  },
+  "evidence": {
+   "sysmon1_process_creation": [
+    {
+     "time": "2019-12-05 01:49:48.016",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\gpupdate.exe",
+     "CommandLine": "gpupdate.exe /target:computer",
+     "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.016\r\nProcessGuid: {a158f72c-623c-5de8-0000-0010b14b7400}\r\nProcessId: 4892\r\nImage: C:\\Windows\\System32\\gpupdate.exe\r\nFileVersion: 10.0.18362.1 "
+    },
+    {
+     "time": "2019-12-05 01:49:48.106",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "CommandLine": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s gpsvc",
+     "ParentImage": "C:\\Windows\\System32\\services.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.106\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nFileVersion: 10.0.18362.1 ("
+    },
+    {
+     "time": "2019-12-05 01:49:48.024",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\conhost.exe",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "ParentImage": "C:\\Windows\\System32\\gpupdate.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.024\r\nProcessGuid: {a158f72c-623c-5de8-0000-0010934c7400}\r\nProcessId: 5844\r\nImage: C:\\Windows\\System32\\conhost.exe\r\nFileVersion: 10.0.18362.1 ("
+    },
+    {
+     "time": "2019-12-05 01:50:05.654",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\wsmprovhost.exe",
+     "CommandLine": "C:\\Windows\\system32\\wsmprovhost.exe -Embedding",
+     "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:50:05.654\r\nProcessGuid: {a158f72c-624d-5de8-0000-001069929300}\r\nProcessId: 4676\r\nImage: C:\\Windows\\System32\\wsmprovhost.exe\r\nFileVersion: 10.0.18362"
+    },
+    {
+     "time": "2019-12-05 01:50:07.516",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\conhost.exe",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:50:07.516\r\nProcessGuid: {a158f72c-624f-5de8-0000-001071b19300}\r\nProcessId: 7876\r\nImage: C:\\Windows\\System32\\conhost.exe\r\nFileVersion: 10.0.18362.1 ("
+    },
+    {
+     "time": "2019-12-05 01:50:07.473",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Sta -Nop -Window Hidden -Command \"sv o (New-Object IO.MemoryStream);sv d (New-Object IO.Compression.DeflateStream([IO.MemoryStream][Convert",
+     "ParentImage": "C:\\Windows\\System32\\wsmprovhost.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:50:07.473\r\nProcessGuid: {a158f72c-624f-5de8-0000-00106caf9300}\r\nProcessId: 5220\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nF"
+    },
+    {
+     "time": "2019-12-05 01:50:21.641",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\SearchProtocolHost.exe",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchProtocolHost.exe\" Global\\UsGthrFltPipeMssGthrPipe7_ Global\\UsGthrCtrlFltPipeMssGthrPipe7 1 -2147483646 \"Software\\Microsoft\\Windows Search\" \"Mozilla/4.0 (compatible; MSIE 6.0",
+     "ParentImage": "C:\\Windows\\System32\\SearchIndexer.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:50:21.641\r\nProcessGuid: {a158f72c-625d-5de8-0000-00102f059400}\r\nProcessId: 2636\r\nImage: C:\\Windows\\System32\\SearchProtocolHost.exe\r\nFileVersion: 7.0"
+    },
+    {
+     "time": "2019-12-05 01:50:21.710",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\SearchFilterHost.exe",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchFilterHost.exe\" 0 768 772 780 8192 776 ",
+     "ParentImage": "C:\\Windows\\System32\\SearchIndexer.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:50:21.710\r\nProcessGuid: {a158f72c-625d-5de8-0000-0010dd0a9400}\r\nProcessId: 7212\r\nImage: C:\\Windows\\System32\\SearchFilterHost.exe\r\nFileVersion: 7.0.1"
+    },
+    {
+     "time": "2019-12-05 01:51:06.452",
+     "Hostname": "FILE001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "CommandLine": "C:\\Windows\\System32\\svchost.exe -k netsvcs -p -s NetSetupSvc",
+     "ParentImage": "C:\\Windows\\System32\\services.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:51:06.452\r\nProcessGuid: {c0a356cd-628a-5de8-0000-001024a63c00}\r\nProcessId: 180\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nFileVersion: 10.0.17763.1 (W"
+    },
+    {
+     "time": "2019-12-05 01:51:44.911",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\taskhostw.exe",
+     "CommandLine": "taskhostw.exe Install $(Arg0)",
+     "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:51:44.911\r\nProcessGuid: {a158f72c-62b0-5de8-0000-0010bb4f9400}\r\nProcessId: 6052\r\nImage: C:\\Windows\\System32\\taskhostw.exe\r\nFileVersion: 10.0.18362.1"
+    },
+    {
+     "time": "2019-12-05 01:53:43.540",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\SearchProtocolHost.exe",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchProtocolHost.exe\" Global\\UsGthrFltPipeMssGthrPipe8_ Global\\UsGthrCtrlFltPipeMssGthrPipe8 1 -2147483646 \"Software\\Microsoft\\Windows Search\" \"Mozilla/4.0 (compatible; MSIE 6.0",
+     "ParentImage": "C:\\Windows\\System32\\SearchIndexer.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:53:43.540\r\nProcessGuid: {a158f72c-6327-5de8-0000-001078629400}\r\nProcessId: 3952\r\nImage: C:\\Windows\\System32\\SearchProtocolHost.exe\r\nFileVersion: 7.0"
+    },
+    {
+     "time": "2019-12-05 01:53:43.564",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\SearchFilterHost.exe",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchFilterHost.exe\" 0 768 772 780 8192 776 ",
+     "ParentImage": "C:\\Windows\\System32\\SearchIndexer.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:53:43.564\r\nProcessGuid: {a158f72c-6327-5de8-0000-0010f4669400}\r\nProcessId: 5356\r\nImage: C:\\Windows\\System32\\SearchFilterHost.exe\r\nFileVersion: 7.0.1"
+    },
+    {
+     "time": "2019-12-05 01:54:02.015",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\gpupdate.exe",
+     "CommandLine": "gpupdate.exe /target:computer",
+     "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:54:02.015\r\nProcessGuid: {a158f72c-633a-5de8-0000-0010770c6200}\r\nProcessId: 1908\r\nImage: C:\\Windows\\System32\\gpupdate.exe\r\nFileVersion: 10.0.18362.1 "
+    },
+    {
+     "time": "2019-12-05 01:54:02.022",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\conhost.exe",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "ParentImage": "C:\\Windows\\System32\\gpupdate.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:54:02.022\r\nProcessGuid: {a158f72c-633a-5de8-0000-00104b0d6200}\r\nProcessId: 1332\r\nImage: C:\\Windows\\System32\\conhost.exe\r\nFileVersion: 10.0.18362.1 ("
+    },
+    {
+     "time": "2019-12-05 01:54:02.092",
+     "Hostname": "ACCT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "CommandLine": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s gpsvc",
+     "ParentImage": "C:\\Windows\\System32\\services.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:54:02.092\r\nProcessGuid: {a158f72c-633a-5de8-0000-001034136200}\r\nProcessId: 2140\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nFileVersion: 10.0.18362.1 ("
+    },
+    {
+     "time": "2019-12-05 01:55:03.053",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\conhost.exe",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "ParentImage": "C:\\Windows\\System32\\gpupdate.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:55:03.053\r\nProcessGuid: {a158f72c-6377-5de8-0000-001059819400}\r\nProcessId: 7420\r\nImage: C:\\Windows\\System32\\conhost.exe\r\nFileVersion: 10.0.18362.1 ("
+    },
+    {
+     "time": "2019-12-05 01:55:03.047",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\gpupdate.exe",
+     "CommandLine": "gpupdate.exe /target:computer",
+     "ParentImage": "C:\\Windows\\System32\\svchost.exe",
+     "Message": "Process Create:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:55:03.047\r\nProcessGuid: {a158f72c-6377-5de8-0000-001085809400}\r\nProcessId: 5696\r\nImage: C:\\Windows\\System32\\gpupdate.exe\r\nFileVersion: 10.0.18362.1 "
+    }
+   ],
+   "security4688_process_creation": [
+    {
+     "time": "2019-12-05 01:49:49.292",
+     "Hostname": "IT001.shire.com",
+     "CommandLine": "gpupdate.exe /target:computer",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tIT001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:49:49.293",
+     "Hostname": "IT001.shire.com",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-20\r\n\tAccount Name:\t\tIT001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E4\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:49:49.295",
+     "Hostname": "IT001.shire.com",
+     "CommandLine": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s gpsvc",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tIT001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:50:07.650",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "C:\\Windows\\system32\\wsmprovhost.exe -Embedding",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:50:08.710",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-21-791464340-1796667228-2788435825-1112\r\n\tAccount Name:\t\tpgustavo\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x939094\r\n\r\nTarget Sub"
+    },
+    {
+     "time": "2019-12-05 01:50:08.706",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -Sta -Nop -Window Hidden -Command \"sv o (New-Object IO.MemoryStream);sv d (New-Object IO.Compression.DeflateStream([IO.MemoryStream][Convert",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-21-791464340-1796667228-2788435825-1112\r\n\tAccount Name:\t\tpgustavo\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x939094\r\n\r\nTarget Sub"
+    },
+    {
+     "time": "2019-12-05 01:50:23.233",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchProtocolHost.exe\" Global\\UsGthrFltPipeMssGthrPipe7_ Global\\UsGthrCtrlFltPipeMssGthrPipe7 1 -2147483646 \"Software\\Microsoft\\Windows Search\" \"Mozilla/4.0 (compatible; MSIE 6.0",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:50:23.235",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchFilterHost.exe\" 0 768 772 780 8192 776 ",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:51:08.809",
+     "Hostname": "FILE001.shire.com",
+     "CommandLine": "C:\\Windows\\System32\\svchost.exe -k netsvcs -p -s NetSetupSvc",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tFILE001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount "
+    },
+    {
+     "time": "2019-12-05 01:51:47.311",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "taskhostw.exe Install $(Arg0)",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:53:44.643",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchProtocolHost.exe\" Global\\UsGthrFltPipeMssGthrPipe8_ Global\\UsGthrCtrlFltPipeMssGthrPipe8 1 -2147483646 \"Software\\Microsoft\\Windows Search\" \"Mozilla/4.0 (compatible; MSIE 6.0",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:53:45.638",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\"C:\\Windows\\system32\\SearchFilterHost.exe\" 0 768 772 780 8192 776 ",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:54:03.909",
+     "Hostname": "ACCT001.shire.com",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-20\r\n\tAccount Name:\t\tACCT001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E4\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount "
+    },
+    {
+     "time": "2019-12-05 01:54:03.910",
+     "Hostname": "ACCT001.shire.com",
+     "CommandLine": "C:\\Windows\\system32\\svchost.exe -k netsvcs -p -s gpsvc",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tACCT001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount "
+    },
+    {
+     "time": "2019-12-05 01:54:03.908",
+     "Hostname": "ACCT001.shire.com",
+     "CommandLine": "gpupdate.exe /target:computer",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tACCT001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount "
+    },
+    {
+     "time": "2019-12-05 01:55:04.593",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "gpupdate.exe /target:computer",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-18\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E7\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    },
+    {
+     "time": "2019-12-05 01:55:04.594",
+     "Hostname": "HR001.shire.com",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "Message": "A new process has been created.\r\n\r\nCreator Subject:\r\n\tSecurity ID:\t\tS-1-5-20\r\n\tAccount Name:\t\tHR001$\r\n\tAccount Domain:\t\tshire\r\n\tLogon ID:\t\t0x3E4\r\n\r\nTarget Subject:\r\n\tSecurity ID:\t\tS-1-0-0\r\n\tAccount Na"
+    }
+   ],
+   "powershell_4103_4104": [
+    {
+     "time": "2019-12-05 01:50:08.736",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Out-String): \"Out-String\"\r\nCommandInvocation(Out-String): \"Out-String\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ServerRemoteHost\r\n        Host Version = 1"
+    },
+    {
+     "time": "2019-12-05 01:50:09.757",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(New-Object): \"New-Object\"\r\nParameterBinding(New-Object): name=\"TypeName\"; value=\"IO.Compression.DeflateStream\"\r\nParameterBinding(New-Object): name=\"ArgumentList\"; value=\"System.IO.Me"
+    },
+    {
+     "time": "2019-12-05 01:50:09.760",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(New-Object): \"New-Object\"\r\nParameterBinding(New-Object): name=\"TypeName\"; value=\"Byte[]\"\r\nParameterBinding(New-Object): name=\"ArgumentList\"; value=\"1024\"\r\n\r\n\r\nContext:\r\n        Sever"
+    },
+    {
+     "time": "2019-12-05 01:50:09.769",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"r\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.772",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"r\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.776",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Set-Variable): \"Set-Variable\"\r\nParameterBinding(Set-Variable): name=\"Name\"; value=\"r\"\r\nParameterBinding(Set-Variable): name=\"Value\"; value=\"1024\"\r\n\r\n\r\nContext:\r\n        Severity = In"
+    },
+    {
+     "time": "2019-12-05 01:50:09.786",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"d\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.792",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"b\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.796",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"b\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.805",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"r\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.807",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"b\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.809",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"r\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.822",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"o\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.758",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Set-Variable): \"Set-Variable\"\r\nParameterBinding(Set-Variable): name=\"Name\"; value=\"d\"\r\nParameterBinding(Set-Variable): name=\"Value\"; value=\"System.IO.Compression.DeflateStream\"\r\n\r\n\r\n"
+    },
+    {
+     "time": "2019-12-05 01:50:09.824",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"r\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.764",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Set-Variable): \"Set-Variable\"\r\nParameterBinding(Set-Variable): name=\"Name\"; value=\"b\"\r\nParameterBinding(Set-Variable): name=\"Value\"; value=\"0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "
+    },
+    {
+     "time": "2019-12-05 01:50:09.826",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"b\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.768",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Set-Variable): \"Set-Variable\"\r\nParameterBinding(Set-Variable): name=\"Name\"; value=\"r\"\r\nParameterBinding(Set-Variable): name=\"Value\"; value=\"1024\"\r\n\r\n\r\nContext:\r\n        Severity = In"
+    },
+    {
+     "time": "2019-12-05 01:50:09.769",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"o\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.833",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"d\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.839",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Set-Variable): \"Set-Variable\"\r\nParameterBinding(Set-Variable): name=\"Name\"; value=\"r\"\r\nParameterBinding(Set-Variable): name=\"Value\"; value=\"1024\"\r\n\r\n\r\nContext:\r\n        Severity = In"
+    },
+    {
+     "time": "2019-12-05 01:50:09.773",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"d\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.843",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"b\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.785",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"r\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    },
+    {
+     "time": "2019-12-05 01:50:09.787",
+     "Hostname": "HR001.shire.com",
+     "Message": "CommandInvocation(Get-Variable): \"Get-Variable\"\r\nParameterBinding(Get-Variable): name=\"Name\"; value=\"b\"\r\n\r\n\r\nContext:\r\n        Severity = Informational\r\n        Host Name = ConsoleHost\r\n        Host V"
+    }
+   ],
+   "sysmon3_network": [
+    {
+     "time": "2019-12-05 01:49:28.817",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "System",
+     "DestinationIp": "172.18.39.255",
+     "DestinationPort": "138",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:28.817\r\nProcessGuid: {d14e8c55-47af-5de8-0000-0010eb030000}\r\nProcessId: 4\r\nImage: System\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: udp\r\n"
+    },
+    {
+     "time": "2019-12-05 01:49:28.817",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "System",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "138",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:28.817\r\nProcessGuid: {d14e8c55-47af-5de8-0000-0010eb030000}\r\nProcessId: 4\r\nImage: System\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: udp\r\n"
+    },
+    {
+     "time": "2019-12-05 01:49:48.423",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.423\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.089",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.105",
+     "DestinationPort": "58188",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.089\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.439",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.105",
+     "DestinationPort": "58190",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.439\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.193",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "135",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.193\r\nProcessGuid: {d14e8c55-47b7-5de8-0000-001086b40000}\r\nProcessId: 496\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHOR"
+    },
+    {
+     "time": "2019-12-05 01:49:48.552",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.552\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.195",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "49668",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.195\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:47.260",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "135",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:47.260\r\nProcessGuid: {a158f72c-4a86-5de8-0000-0010ff6b0000}\r\nProcessId: 808\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:47.967",
+     "Hostname": "IT001.shire.com",
+     "Image": "System",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "445",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:47.967\r\nProcessGuid: {a158f72c-4a7c-5de8-0000-0010eb030000}\r\nProcessId: 4\r\nImage: System\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\n"
+    },
+    {
+     "time": "2019-12-05 01:49:47.262",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "49668",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:47.262\r\nProcessGuid: {a158f72c-4a86-5de8-0000-0010ff6b0000}\r\nProcessId: 808\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:47.619",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\system32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:47.619\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\system32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:47.490",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\system32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:47.490\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\system32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:48.382",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.382\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:48.901",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "System",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "445",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.901\r\nProcessGuid: {d14e8c55-47af-5de8-0000-0010eb030000}\r\nProcessId: 4\r\nImage: System\r\nUser: NT AUTHORITY\\SYSTEM\r\nProtocol: tcp\r\n"
+    },
+    {
+     "time": "2019-12-05 01:49:49.513",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:49.513\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:49.315",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:49.315\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.438",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.438\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:49.371",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:49.371\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.561",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.561\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:49.494",
+     "Hostname": "HFDC01.shire.com",
+     "Image": "C:\\Windows\\System32\\lsass.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:49.494\r\nProcessGuid: {d14e8c55-47b5-5de8-0000-0010cb5a0000}\r\nProcessId: 780\r\nImage: C:\\Windows\\System32\\lsass.exe\r\nUser: NT AUTHORIT"
+    },
+    {
+     "time": "2019-12-05 01:49:48.579",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.5",
+     "DestinationPort": "389",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:48.579\r\nProcessGuid: {a158f72c-623c-5de8-0000-001015537400}\r\nProcessId: 3024\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:49.276",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:49.276\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:49.278",
+     "Hostname": "IT001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:49.278\r\nProcessGuid: {a158f72c-4a8a-5de8-0000-0010f41a0200}\r\nProcessId: 3184\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    },
+    {
+     "time": "2019-12-05 01:49:51.148",
+     "Hostname": "HR001.shire.com",
+     "Image": "C:\\Windows\\System32\\svchost.exe",
+     "DestinationIp": "172.18.39.102",
+     "DestinationPort": "5985",
+     "Message": "Network connection detected:\r\nRuleName: \r\nUtcTime: 2019-12-05 01:49:51.148\r\nProcessGuid: {a158f72c-4a97-5de8-0000-00105c300200}\r\nProcessId: 3236\r\nImage: C:\\Windows\\System32\\svchost.exe\r\nUser: NT AUTHO"
+    }
+   ],
+   "startup_folder_writes": [],
+   "run_key_or_wmi_registry": [],
+   "wmi_subscription_events": []
+  }
+ }
+]

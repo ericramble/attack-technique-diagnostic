@@ -1,0 +1,298 @@
+[
+ {
+  "strategy": "a",
+  "feature": "template",
+  "labels": "orig",
+  "split": "file",
+  "all": {
+   "n": 2038,
+   "identical_any": 0.2281648675171737,
+   "identical_same_label": 0.03434739941118744
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.005649717514124294,
+   "identical_same_label": 0.0
+  },
+  "background": {
+   "n": 1861,
+   "identical_any": 0.2493283181085438,
+   "identical_same_label": 0.037614185921547555
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "template",
+  "labels": "orig",
+  "split": "random",
+  "all": {
+   "n": 2038,
+   "identical_any": 0.2512266928361138,
+   "identical_same_label": 0.10058881256133465
+  },
+  "background": {
+   "n": 1861,
+   "identical_any": 0.2735088662009672,
+   "identical_same_label": 0.1090811391724879
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.01694915254237288,
+   "identical_same_label": 0.011299435028248588
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "template",
+  "labels": "refined_drop",
+  "split": "file",
+  "all": {
+   "n": 177,
+   "identical_any": 0.0,
+   "identical_same_label": 0.0
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.0,
+   "identical_same_label": 0.0
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "template",
+  "labels": "refined_drop",
+  "split": "random",
+  "all": {
+   "n": 177,
+   "identical_any": 0.022598870056497175,
+   "identical_same_label": 0.022598870056497175
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.022598870056497175,
+   "identical_same_label": 0.022598870056497175
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "eid",
+  "labels": "orig",
+  "split": "file",
+  "all": {
+   "n": 2038,
+   "identical_any": 0.44259077526987245,
+   "identical_same_label": 0.07998037291462218
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.3050847457627119,
+   "identical_same_label": 0.07344632768361582
+  },
+  "background": {
+   "n": 1861,
+   "identical_any": 0.45566899516389037,
+   "identical_same_label": 0.08060182697474476
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "eid",
+  "labels": "orig",
+  "split": "random",
+  "all": {
+   "n": 2038,
+   "identical_any": 0.49116781157998035,
+   "identical_same_label": 0.25858684985279684
+  },
+  "background": {
+   "n": 1861,
+   "identical_any": 0.5067168189145621,
+   "identical_same_label": 0.27028479312197745
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.327683615819209,
+   "identical_same_label": 0.13559322033898305
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "eid",
+  "labels": "refined_drop",
+  "split": "file",
+  "all": {
+   "n": 177,
+   "identical_any": 0.22598870056497175,
+   "identical_same_label": 0.062146892655367235
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.22598870056497175,
+   "identical_same_label": 0.062146892655367235
+  }
+ },
+ {
+  "strategy": "a",
+  "feature": "eid",
+  "labels": "refined_drop",
+  "split": "random",
+  "all": {
+   "n": 177,
+   "identical_any": 0.288135593220339,
+   "identical_same_label": 0.1638418079096045
+  },
+  "attack": {
+   "n": 177,
+   "identical_any": 0.288135593220339,
+   "identical_same_label": 0.1638418079096045
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "template",
+  "labels": "orig",
+  "split": "file",
+  "all": {
+   "n": 3177,
+   "identical_any": 0.1397544853635505,
+   "identical_same_label": 0.021403840100723954
+  },
+  "background": {
+   "n": 2739,
+   "identical_any": 0.16173786053304126,
+   "identical_same_label": 0.02482657904344651
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.00228310502283105,
+   "identical_same_label": 0.0
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "template",
+  "labels": "orig",
+  "split": "random",
+  "all": {
+   "n": 3177,
+   "identical_any": 0.1706011960969468,
+   "identical_same_label": 0.07271010387157696
+  },
+  "background": {
+   "n": 2739,
+   "identical_any": 0.19605695509309967,
+   "identical_same_label": 0.08287696239503468
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.01141552511415525,
+   "identical_same_label": 0.0091324200913242
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "template",
+  "labels": "refined_drop",
+  "split": "file",
+  "all": {
+   "n": 438,
+   "identical_any": 0.0,
+   "identical_same_label": 0.0
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.0,
+   "identical_same_label": 0.0
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "template",
+  "labels": "refined_drop",
+  "split": "random",
+  "all": {
+   "n": 438,
+   "identical_any": 0.0091324200913242,
+   "identical_same_label": 0.0091324200913242
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.0091324200913242,
+   "identical_same_label": 0.0091324200913242
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "eid",
+  "labels": "orig",
+  "split": "file",
+  "all": {
+   "n": 3177,
+   "identical_any": 0.32514951211835064,
+   "identical_same_label": 0.059490084985835696
+  },
+  "background": {
+   "n": 2739,
+   "identical_any": 0.35669952537422417,
+   "identical_same_label": 0.06462212486308871
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.1278538812785388,
+   "identical_same_label": 0.0273972602739726
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "eid",
+  "labels": "orig",
+  "split": "random",
+  "all": {
+   "n": 3177,
+   "identical_any": 0.3559962228517469,
+   "identical_same_label": 0.19672647151400693
+  },
+  "background": {
+   "n": 2739,
+   "identical_any": 0.3899233296823658,
+   "identical_same_label": 0.21759766338079592
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.14383561643835616,
+   "identical_same_label": 0.06621004566210045
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "eid",
+  "labels": "refined_drop",
+  "split": "file",
+  "all": {
+   "n": 438,
+   "identical_any": 0.0867579908675799,
+   "identical_same_label": 0.02511415525114155
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.0867579908675799,
+   "identical_same_label": 0.02511415525114155
+  }
+ },
+ {
+  "strategy": "b",
+  "feature": "eid",
+  "labels": "refined_drop",
+  "split": "random",
+  "all": {
+   "n": 438,
+   "identical_any": 0.11187214611872145,
+   "identical_same_label": 0.06164383561643835
+  },
+  "attack": {
+   "n": 438,
+   "identical_any": 0.11187214611872145,
+   "identical_same_label": 0.06164383561643835
+  }
+ }
+]

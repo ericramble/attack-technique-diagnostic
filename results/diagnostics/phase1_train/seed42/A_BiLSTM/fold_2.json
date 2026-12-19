@@ -1,0 +1,17 @@
+{
+ "scenario": "A_BiLSTM",
+ "seed": 42,
+ "fold": 2,
+ "epoch": 80,
+ "n_train": 1725,
+ "n_classes_present": 34,
+ "loss_weighted": 1.0521042346954346,
+ "loss_unweighted": 1.4408749341964722,
+ "top1": 0.5130434782608696,
+ "top3": 0.7773913043478261,
+ "macro_f1_present": 0.5268332675525986,
+ "macro_f1_evaluable12": 0.540534847179991,
+ "n_evaluable_present": 12,
+ "device": "cpu",
+ "runtime_s": 6.263879776000977
+}

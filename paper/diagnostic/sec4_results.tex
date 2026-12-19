@@ -1,0 +1,121 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Data audit}
+\label{sec:res:audit}
+
+\paragraph{Duplicate recordings} \nDuplicatePairs{} pairs of files in the pool were byte-identical: the same recording of T1003.001 and of T1003.002 had been published twice under different names. A scan of all file pairs for shared events found no further full or partial duplicates. The grouped folds had placed the two copies of a pair in different folds (both pairs under Strategy~A, one under Strategy~B), so that some test sequences had exact twins in the training data. Excluding these \nLeakedA{} Strategy~A test sequences (\pctLeakedA\% of all Strategy~A sequences) roughly halved the Strategy~A Macro-F1 of our previously released models~\cite{release-checkpoints}: BiLSTM from \pubABiLSTMBefore{} to \pubABiLSTMAfter{}, Mamba from \pubAMambaBefore{} to \pubAMambaAfter{} and Transformer from \pubATransformerBefore{} to \pubATransformerAfter{}. Strategy~B, with \nLeakedB{} leaked sequences, changed little (Appendix Table~\ref{tab:published}). For the simple models, excluding the leaked sequences and retraining without the copies gave Macro-F1 values that differed by \dedupDiffRange{}, so the leak-excluded evaluation of the deep models is a close substitute for retraining.
+
+\paragraph{Technique identifiers and ATT\&CK version} Section~\ref{sec:met:features} described the identifier residue in the templates. Under a split grouped by recording, a residual file name such as \texttt{t1055.dll} occurs only in the recording that produced it, so the model cannot have seen it in training; re-running the simple models with masked templates changed no conclusion. We checked the \nTechniques{} identifiers against ATT\&CK Enterprise v19 (STIX bundle released \vNineteenModified{})~\cite{mitre-attack-v19}, the version fixed in the plan: \nCurrentVNineteen{} are current, and T1562.004 (Disable or Modify System Firewall) has been revoked and replaced by T1686 of the same name. A re-check against v20.1 (released \vTwentyModified{}), added to the plan at the supervisor's request, found the same status, names and tactics for all \nTechniques{} identifiers (\nDiffVNineteenVTwenty{} differences). Labels keep the identifiers of the corpus.
+
+\paragraph{Recordings without attack processes} The two Covenant recordings for which no anchor could be found both contain the attack, but it ran in memory inside the Covenant agent and produced no process-creation event. In the Startup-folder recording, the only trace is a single file-creation event by the agent process, which does not form a sequence. In the WMI-persistence recording, the event subscription appears in Sysmon WMI events that carry no process field; they fall into one Strategy~B time-window sequence that the refinement rule cannot attribute and therefore labels as background. We report this known miss rather than change the labels after seeing the results.
+
+\subsection{Label audit}
+\label{sec:res:labels}
+
+Agreement between the AI-assisted first rating and the first lab member on the \nDoubleRated{} double-rated sequences was $\kappa=\kappaAiMemberOne$ (unrelated versus other; bootstrap 95\% CI \kappaAiMemberOneLo--\kappaAiMemberOneHi), below the pre-specified 0.60, so the AI-assisted ratings are not used for estimation. The two lab members agreed with $\kappa=\kappaMembers$ (\kappaMembersLo--\kappaMembersHi), also below 0.60. The disagreement was confined to one boundary: on whether a sequence belongs to the attack's process tree (related versus other), $\kappa$ was \kappaMembersRelated{} between the two members, and \kappaAiMemberOneRelated{} between the AI-assisted rating and the first member. The disagreements concerned processes that ran close in time to the attack command but had no parent-child relation to it; in the consensus discussion, \consTimeOnlyToUnrelated{} of these were judged unrelated.
+
+\begin{table}[!htbp]
+\centering
+\caption{Share of sampled Strategy~A sequences judged unrelated to the technique of their recording, among the \nDoubleRated{} sequences rated by humans. ``Weighted'' applies the sampling weights to estimate the share among all Strategy~A sequences. The consensus is the primary estimate.}
+\label{tab:audit}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_audit.tex}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:audit} gives the estimates. By consensus, \consUnrelatedN{} of \nDoubleRated{} sequences (\consUnrelated\%; Wilson 95\% CI \consUnrelatedLo--\consUnrelatedHi\%) were unrelated to the technique of their recording, \consUnrelatedWeighted\% after weighting to all Strategy~A sequences; only \consRelatedN{} (\consRelated\%, \consRelatedLo--\consRelatedHi\%) contained the technique's action. The first member alone, who more often judged nearby processes possibly related, gives \memOneUnrelated\% (weighted \memOneUnrelatedWeighted\%), which bounds the estimate from below. Either way, most training labels in this corpus describe background activity rather than the technique, which is what the refined labels were designed to remove: the refinement keeps \keptPctA\% of Strategy~A and \keptPctB\% of Strategy~B sequences.
+
+The consensus label of every one of the \nDisagreeFour{} disputed items coincided with the second member's original rating, so the consensus estimate equals the second member's. \nAuthorDecided{} of these items were decided by the first author, and only \nDecidedUnrelated{} of them as unrelated. Setting each of the three to unrelated or not, in all combinations, moves the unrelated count between \sensUnrelLoN{} and \sensUnrelHiN{} of \nDoubleRated{} (\sensUnrelLo--\sensUnrelHi\%; weighted \sensUnrelWLo--\sensUnrelWHi\%); taking the first member's ratings for these three items gives \sensMemberOneN{} of \nDoubleRated{}. The author's decisions therefore change the estimate by a few percentage points at most, well inside its interval.
+
+\subsection{Is there a signal above chance?}
+\label{sec:res:gate}
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Macro-F1 over the evaluable techniques, original labels, leak-excluded evaluation; mean (standard deviation) over five folds grouped by recording. Random and majority are the expected baseline values. EID: event identifier and channel. $^\dagger$Template cells of the deep models were trained before technique identifiers were masked in the templates (affected sequences: \tidChangedPctA\% under A and \tidChangedPctB\% under B); all other cells use masked templates.}
+\label{tab:main}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_main_f1.tex}
+\end{adjustbox}
+\end{table}
+
+Table~\ref{tab:main} shows the main results. All scores are low: the best cell, \bestMain{}, is logistic regression on templates with the \nEvaluable{} evaluable techniques under Strategy~A, to be read against the random baseline of the same row. Whether such numbers reflect any learnable signal is what the gate tests (Table~\ref{tab:gates}, Fig.~\ref{fig:gates}).
+
+In the main analysis, with the fixed five folds and corrected intervals, no sub-technique setting passed the gate (\subGateFixedPass{} of \nSubSettings{}). The better model of each setting exceeded the better baseline by \subFixEffectAll{} Macro-F1, \subFixTimesAll{} times the random baseline; the largest effect, \subFixedBestEffect{} (95\% CI \subFixedBestLo{} to \subFixedBestHi{}), was about \subFixedBestTimes{} times random. The repeated grouped cross-validation, added to the plan before any result to gain power for the simple models, narrows the intervals. Under it the better simple model of each setting reached \subRepTimesAll{} times the random baseline, and \subGateRepPass{} of \nSubSettings{} settings passed the gate (both template settings with \nTechniques{} classes and the EID setting with \nTechniques{} classes under Strategy~B), with effects of \subRepEffectRange{} Macro-F1 (\subRepTimesRange{} times random) and lower bounds no higher than \subRepLowerMax{}. We read the two analyses together: at the sub-technique level the signal is at best weak, detectable in some settings only with the added power of repetition. At the parent level all \nParRepSettings{} settings passed under both fold schemes, with the passing models at \parRepTimesOrig{} times random for original labels and \parRepTimesLone{} times for refined labels. The effect sizes at the two levels are of the same order; the parent level passes more easily because it has fewer classes with more data each, which narrows the intervals.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Gate results. ``Fixed'': five fixed folds, all five models, Nadeau--Bengio interval; ``Repeated'': \nRepeats{} repetitions of grouped five-fold cross-validation, simple models, Bouckaert--Frank interval. Effect: Macro-F1 of the better simple model minus the better of the random and majority baselines, from the repeated cross-validation, with its 95\% interval; the last column gives that model's Macro-F1 as a multiple of the random baseline. Parent rows use models trained directly on parent techniques.}
+\label{tab:gates}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_gates.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{generated/fig_gate_effects.pdf}
+\caption{Effect over the better baseline for each sub-technique (circles) and parent-technique (diamonds) setting, repeated grouped cross-validation, better simple model; bars are 95\% intervals. Open markers: no model passed the gate. Generated by script from the result files.}
+\label{fig:gates}
+\end{figure}
+
+\subsection{Model capacity}
+\label{sec:res:models}
+
+Because no sub-technique setting passed the gate under the fixed folds, on which the deep models were trained, the architecture comparison is descriptive. Deep models reached Macro-F1 values of \deepFOneRange{} (Table~\ref{tab:main}). In fold-level comparisons with the random forest, \nArchHigher{} of \nArchComparisons{} comparisons showed a deep model significantly better and \nArchLower{} significantly worse, before any correction for multiple comparisons. No deep model outperformed the simple baselines, and architectures cannot be compared under these data conditions.
+
+Training-set performance points the same way. The best deep model on the training folds, Mamba, reached a training Top-1 of \fitTrainTopA{} under Strategy~A and \fitTrainTopB{} under B, against test Top-1 of \fitTestTopA{} and \fitTestTopB{}. With EID tokens, even memorizing every training sequence exactly would give a pooled training Top-1 of at most \memCeilA{} (A) and \memCeilB{} (B), because identical sequences carry different labels. The models fit part of the training data, and what they fit does not transfer to unseen recordings.
+
+\subsection{Label granularity}
+\label{sec:res:granularity}
+
+If sub-techniques were too fine to separate, training on parent techniques should help. We compared models trained directly on the \nParents{} parents with the predictions of the sub-technique models collapsed to parents, on the same test sequences (Table~\ref{tab:comparisons}). Under repeated cross-validation, none of the \nParRepOrig{} comparisons with original labels and none of the \nParRepLone{} with refined labels showed an improvement after Holm adjustment (smallest adjusted $p$ \pminParRepOrig{} and \pminParRepLone{}). Direct training can exclude improvements larger than \upperParRepOrig{} (original labels) and \upperParRepLone{} (refined labels); with the fixed folds the bounds were \upperParFixOrig{} and \upperParFixLone{}. Collapsing sub-technique predictions to parents alone raised Macro-F1 by \lenientOrig{} with original labels and \lenientLone{} with refined labels, so the higher parent-level scores can be explained by more lenient scoring.
+
+Errors of the sub-technique models rarely stayed within a parent: only \withinParentErr\% of misclassifications predicted a sibling sub-technique. Among sequences that have an exact duplicate labelled with another technique, the duplicate belonged to the same parent in only \collideSameParent\% of pairs. Sub-technique confusion is a small part of the error. Collapsing predictions further to tactics, as a descriptive supplement, gave hit rates of \tacticHitRange{} against \tacticRandomRange{} for random guessing under the same rule.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Paired comparisons of training choices. $n$: comparisons in the Holm family (settings $\times$ models $\times$ metrics); $>0$: comparisons with a positive mean difference; Sig.: significant improvements after Holm adjustment. The last two columns give the largest upper bound of the 95\% interval of the difference, that is, the largest improvement the data cannot exclude, separately for Macro-F1 and Top-1. Label comparisons are made on the common attack test sequences.}
+\label{tab:comparisons}
+\begin{adjustbox}{max width=\textwidth}
+\input{generated/tab_comparisons.tex}
+\end{adjustbox}
+\end{table}
+
+\subsection{Label quality}
+\label{sec:res:quality}
+
+Refined labels remove most of the noise found in the audit, but they also remove most of the training data. On the common attack test sequences, refined labels (L1) showed no improvement over original labels in any of the \nLfacRep{} comparisons under repeated cross-validation (mean differences \loLfacRep{} to \hiLfacRep{}). Attack test sequences are few, so the interval bound is loose: improvements up to \upperLfacRep{} cannot be excluded.
+
+To separate label quality from data quantity, we drew \equalDraws{} random subsets of the original-label training folds with the same number of sequences per technique as L1 and compared L1 with these equal-size sets. L1 had the higher mean in \posEqualLone{} of \nEqualLone{} comparisons (largest \hiEqualLone{}, in \equalBestMetric{}), but none was significant after Holm adjustment (smallest adjusted $p$ \pminEqualLone{}); improvements larger than \upperEqualLone{} can be excluded. Shrinking the original-label training set to the L1 size lowered the mean in \the\numexpr\nEqualFull-\posEqualFull\relax{} of \nEqualFull{} comparisons (down to \loEqualFull{}), again without a significant difference. These comparisons share the same data and are not independent, so the count of positive directions is descriptive, not evidence. The directions are consistent with both label quality and data quantity mattering, but at this sample size neither effect can be distinguished from zero.
+
+\subsection{Features}
+\label{sec:res:features}
+
+Event templates make sequences easier to tell apart: the share of Strategy~A sequences with an exact duplicate labelled with another technique falls from \collideEidA\% with event identifiers to \collideTplA\% with templates (\collideEidB\% to \collideTplB\% under B), and templates are the primary representation in Table~\ref{tab:main}. They did not, however, produce a detectable improvement in identification: none of the \nFeatRep{} template-versus-EID comparisons was significant under repeated cross-validation (mean differences \loFeatRep{} to \hiFeatRep{}), and improvements larger than \upperFeatRep{} can be excluded (\upperFOneFeatRep{} for Macro-F1; fixed folds: \sigFeatFix{} of \nFeatFix{} significant, bounds \upperFOneFeatFix{} and \upperTopFeatFix{}). That sequences become more distinguishable without becoming more identifiable points to the data and labels rather than the representation as the limitation. An apparent improvement of logistic regression under Strategy~A with \nTechniques{} classes (\hiFeatFix{} in the fixed folds) does not survive the correction. Under both strategies \unseenShareA\% of test template tokens did not occur in the training folds. Among the occurrences of the 50 most frequent unseen templates, \unseenSingleFileA\% (A) and \unseenSingleFileB\% (B) of occurrences came from templates that appear in a single recording, mostly registry and file activity of background processes, not from incomplete masking.
+
+\subsection{Recording-level leakage}
+\label{sec:res:leakage}
+
+Splitting sequences at random instead of by recording changed the picture (Fig.~\ref{fig:random}). With original labels, Macro-F1 rose \inflateOrig{} times across all \inflateOrigN{} combinations of feature, strategy, model and label level; the largest random-split score was \inflateExRandom{} against \inflateExFile{} for the same model under grouped folds. Every test sequence in the random split had other sequences of its recording in the training data.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{generated/fig_random_split.pdf}
+\caption{Macro-F1 over the evaluable classes with folds grouped by recording (circles) and with a random split of sequences (diamonds), logistic regression (LR) and random forest (RF); right: ratio of the two. Post hoc analysis. Generated by script from the result files.}
+\label{fig:random}
+\end{figure}
+
+One explanation is a file fingerprint: background sequences that recur within a recording let the model recognize it. Exact repetition supports this only in part. In the random split, \identBgA\% (A) and \identBgB\% (B) of background test sequences had an identical, identically labelled sequence in training, but only \identAttA\% and \identAttB\% of attack sequences did. With refined labels, which contain attack sequences only, exact repetition is rare (\identLoneA\% and \identLoneB\%), yet the random split still inflated Macro-F1 \inflateLone{} times. This post hoc result is consistent with attack sequences from the same recording being similar without being identical, so that a model can identify the recording, and thus its label, from near neighbors.
+
+\subsection{Data per technique}
+\label{sec:res:data}
+
+Training data per technique is the remaining candidate. A pre-specified control experiment removed all but one training recording of a technique, for techniques with at least two in the training folds, and retrained. With original labels, recall on that technique's test recording fell by \reduceLR{} for logistic regression (95\% CI \reduceLRLo{} to \reduceLRHi{}, \reduceLRPairs{} pairs) and by \reduceRF{} for random forests (\reduceRFLo{} to \reduceRFHi{}), so the number of training recordings had a measurable effect. The effect was concentrated in few techniques, the pairs are not independent, and only \reduceNTech{} techniques were eligible, so it cannot be generalized to all techniques.
